@@ -1,0 +1,90 @@
+{
+ "t": "2026-12-28T23:39:28+00:00",
+ "resumen": "Hay mucha tensión, pero casi todo se conocía ya con el mercado abierto y el Brent apenas se movió el lunes. Lo más nuevo es el ataque a Cuba, que pesa poco en el suministro mundial.",
+ "noticias": [
+  {
+   "titular": "EE. UU. ataca Cuba con misiles",
+   "pais": "CUB",
+   "categoria": "guerra",
+   "gravedad": 4,
+   "sorpresa": 0.8
+  },
+  {
+   "titular": "Irán afirma que cuatro petroleros chocaron con minas en Ormuz",
+   "pais": "IRN",
+   "categoria": "ruta_cerrada",
+   "gravedad": 5,
+   "sorpresa": 0.35
+  },
+  {
+   "titular": "Drones contra petroleros frente a Basora: 700 millones en daños",
+   "pais": "IRQ",
+   "categoria": "ataque_buque",
+   "gravedad": 5,
+   "sorpresa": 0.15
+  },
+  {
+   "titular": "Un proyectil alcanza un petrolero al norte de Sohar",
+   "pais": "OMN",
+   "categoria": "ataque_buque",
+   "gravedad": 4,
+   "sorpresa": 0.2
+  },
+  {
+   "titular": "Dos buques de GNL, atacados frente a Emiratos",
+   "pais": "ARE",
+   "categoria": "ataque_buque",
+   "gravedad": 4,
+   "sorpresa": 0.25
+  },
+  {
+   "titular": "Los hutíes atacan una subestación eléctrica en Yeda",
+   "pais": "SAU",
+   "categoria": "ataque_red",
+   "gravedad": 3,
+   "sorpresa": 0.4
+  },
+  {
+   "titular": "Más de 50.000 hogares sin luz en Zaporiyia",
+   "pais": "UKR",
+   "categoria": "ataque_red",
+   "gravedad": 3,
+   "sorpresa": 0.1
+  },
+  {
+   "titular": "Partisanos dicen haber saboteado un gasoducto en Portovaya",
+   "pais": "RUS",
+   "categoria": "ataque_instalacion",
+   "gravedad": 3,
+   "sorpresa": 0.4
+  },
+  {
+   "titular": "La UE veta desde el 1 de enero el GNL ruso de contratos largos",
+   "pais": "RUS",
+   "categoria": "sancion_nueva",
+   "gravedad": 4,
+   "sorpresa": 0.05
+  },
+  {
+   "titular": "Esperanza de conversaciones directas entre EE. UU. e Irán",
+   "pais": "IRN",
+   "categoria": "negociacion",
+   "gravedad": 4,
+   "sorpresa": 0.25
+  },
+  {
+   "titular": "Libia reabre el oleoducto Hamada–Zawiya",
+   "pais": "LBY",
+   "categoria": "ruta_abierta",
+   "gravedad": 2,
+   "sorpresa": 0.3
+  },
+  {
+   "titular": "El gasoducto transsahariano avanza hacia su decisión de inversión",
+   "pais": "DZA",
+   "categoria": "oferta_nueva",
+   "gravedad": 2,
+   "sorpresa": 0.3
+  }
+ ]
+}
