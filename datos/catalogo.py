@@ -1,0 +1,51 @@
+"""Catálogo de sucesos energéticos (dic-2024 a dic-2026), hecho a mano a partir de fuentes públicas.
+Campos: sesión en que reacciona el mercado, tipo, país ISO3, gravedad 1-5, titular propio, fuente.
+OJO: es una selección de sucesos que ya se sabía importantes (sesgo de selección)."""
+W="https://en.wikipedia.org/wiki/2026%E2%80%932028_world_oil_market_chronology"
+I="https://infocheck.me/oil_prices_2026"; C="https://crudeoilprice.org/oil-price-history/2026/"
+S="https://en.shana.ir/news/1276246/Shana"; R="https://www.rte.ie/news/business/2025/1231/1551018-world-oil-prices"
+J="https://jpost.com/opinion/article-880994"
+SUCESOS=[
+("2025-01-10","sanciones","RUS",4,"EE. UU. endurece las sanciones al petróleo ruso",R),
+("2025-03-04","oferta","SAU",3,"Ocho países de la OPEP+ empiezan a deshacer recortes",S),
+("2025-03-17","guerra","YEM",3,"EE. UU. bombardea a los hutíes en Yemen",S),
+("2025-04-03","economia","USA",5,"Aranceles «recíprocos» de EE. UU. y subida de producción de la OPEP+","https://fueloilnews.co.uk/2026/01/what-price-oil-2025-in-review/"),
+("2025-06-13","guerra","IRN",5,"Israel ataca Irán: empieza la guerra de los 12 días",J),
+("2025-06-23","guerra","IRN",5,"EE. UU. bombardea las instalaciones nucleares iraníes",J),
+("2025-06-24","desescalada","IRN",4,"Alto el fuego entre Israel e Irán",J),
+("2025-09-01","ataque_infra","YEM",2,"Los hutíes alcanzan el petrolero Scarlet Ray",S),
+("2025-09-09","guerra","QAT",3,"Ataque israelí en Doha",S),
+("2025-10-23","sanciones","RUS",4,"EE. UU. sanciona a Rosneft y Lukoil",S),
+("2026-01-05","guerra","VEN",4,"Intervención de EE. UU. en Venezuela; cae Maduro","https://en.wikipedia.org/wiki/2026_United_States_fuel_blockade_on_Cuba"),
+("2026-01-15","desescalada","IRN",3,"Se aleja el conflicto con Irán",W),
+("2026-02-05","desescalada","IRN",3,"EE. UU. e Irán acuerdan negociar",W),
+("2026-02-12","economia","USA",2,"La AIE rebaja la demanda y suben los inventarios de EE. UU.",W),
+("2026-02-18","guerra","IRN",3,"Crece el temor a un corte de suministro en Oriente Medio",W),
+("2026-03-02","guerra","IRN",5,"Primera sesión tras los ataques de EE. UU. e Israel a Irán",I),
+("2026-03-03","ataque_infra","QAT",5,"Ormuz, casi cerrado; drones contra instalaciones de gas cataríes",I),
+("2026-03-11","oferta","USA",4,"La AIE libera 400 millones de barriles de reservas",I),
+("2026-03-18","ataque_infra","IRN",5,"Israel ataca el yacimiento de gas de South Pars","https://mycrisiscost.com/oil-crisis-timeline/"),
+("2026-03-20","ataque_infra","IRQ",5,"Fuerza mayor en Irak y ataques a refinerías de Kuwait",W),
+("2026-03-23","desescalada","IRN",4,"Trump aplaza los ataques a la energía iraní",I),
+("2026-04-02","guerra","IRN",5,"Discurso de Trump: la guerra sigue",W),
+("2026-04-08","desescalada","IRN",5,"Alto el fuego entre EE. UU. e Irán",I),
+("2026-04-13","sanciones","IRN",5,"Fracasa Islamabad; bloqueo naval de los puertos iraníes",I),
+("2026-04-17","desescalada","IRN",5,"Irán declara abierto Ormuz (lo cierra al día siguiente)",I),
+("2026-04-29","sanciones","IRN",4,"Trump: el bloqueo seguirá hasta que haya acuerdo",I),
+("2026-05-04","guerra","IRN",4,"Nuevos ataques hacen tambalear el alto el fuego",W),
+("2026-05-06","desescalada","IRN",4,"Informaciones de un acuerdo cercano",W),
+("2026-05-27","desescalada","IRN",3,"Rubio da una oportunidad a las conversaciones",W),
+("2026-06-12","desescalada","IRN",3,"El acuerdo parece más probable",W),
+("2026-06-17","desescalada","IRN",5,"Firma del memorando de Islamabad",I),
+("2026-06-24","desescalada","IRN",4,"Los petroleros vuelven a cruzar Ormuz",I),
+("2026-07-08","guerra","IRN",5,"Se rompe la tregua; EE. UU. vuelve a atacar Irán",I),
+("2026-07-13","guerra","IRN",4,"Escalada de ataques y nuevo bloqueo","https://crudeoilprice.org/oil-price-history/2026/july/"),
+("2026-07-23","guerra","IRN",5,"EE. UU. e Irán amplían los ataques","https://crudeoilprice.org/oil-price-history/2026/july/"),
+("2026-07-27","desescalada","IRN",4,"EE. UU. e Irán pausan los ataques","https://www.ig.com/uk/trading-strategies/oil-price-today--why-brent-crude-fell-and-what-it-means-for-the--260727"),
+("2026-09-10","ataque_infra","SAU",5,"Drones contra el oleoducto Este-Oeste saudí y ola de ataques a buques","https://crudeoilprice.org/oil-price-history/2026/september/"),
+("2026-10-01","guerra","USA",4,"Tercer portaaviones a la zona; China frena la exportación de combustible","https://www.wam.ae/en/article/17gchjj-oil-jumps-4-brent-settles-10231"),
+("2026-10-22","ataque_infra","IRN",4,"Nuevos ataques a barcos en Ormuz",I),
+("2026-11-02","desescalada","QAT",4,"La mediación catarí rebaja el riesgo de guerra amplia",C),
+("2026-11-04","desescalada","USA",4,"Las legislativas de EE. UU. acercan el fin de la guerra","https://investing.one/learning-hub/market-news/oil-prices-fall-november-4-2026"),
+("2026-12-22","ataque_infra","IRQ",4,"Drones contra petroleros frente a Basora",C),
+]

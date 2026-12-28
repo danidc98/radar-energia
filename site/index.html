@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Radar energía</title>
+<meta name="claude:search" content="Radar de noticias de energía con un mapamundi interactivo: se amplía, se toca un país y se ven las noticias que pueden mover petróleo, gas y acciones. Incluye análisis propio con simulador de riesgo, lectura automática por empresa y un estudio de dos años de sucesos y precio del Brent. Aspecto azul hielo con acento rosa.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f4fa);--sua:light-dark(#3d5c69,#9dbecb);--pan:light-dark(#f4fbfd,#0c3140);--lin:light-dark(#b3d3de,#1f4a5b);--tie:light-dark(#b9d7e2,#1a4456);--hot:light-dark(#d8005c,#ff5c9a);--hotf:#ff2e7e;--baj:light-dark(#00689b,#5cc4f5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:24px}h2{font-size:clamp(28px,6vw,44px)}h3{font-size:20px}p{margin:.5em 0;max-width:68ch}small,.s{font-size:14px;color:var(--sua)}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{min-height:44px;cursor:pointer;border:1px solid var(--lin);background:var(--pan);border-radius:8px;padding:8px 14px}
+button.p{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}:focus-visible{outline:3px solid var(--hotf);outline-offset:2px}
+[hidden]{display:none!important}.w{max-width:1240px;margin:auto;padding-inline:16px}.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-block:12px 4px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--lin)}nav>div{display:flex;overflow-x:auto;scrollbar-width:none}
+nav button{flex:1 0 auto;border:0;background:none;border-radius:0;padding:10px 12px;border-bottom:3px solid transparent;font-weight:500}nav button[aria-selected=true]{border-color:var(--hotf)}
+</style>
+<header class="w"><h1>Radar energía</h1><span id="cab" class="s"></span></header>
+<nav aria-label="Secciones"><div class="w" role="tablist"><button role="tab" data-v="mapa">Mapa</button><button role="tab" data-v="bolsa">Bolsa</button><button role="tab" data-v="analisis">Mi análisis</button><button role="tab" data-v="prediccion">Predicción</button><button role="tab" data-v="estudio">Dos años</button></div></nav>
+<main>
+<section id="mapa">
+<style>
+#lienzo{position:relative;background:var(--bg)}#mundo{display:block;width:100%;height:clamp(290px,46vh,620px);touch-action:pan-y}
+#mundo path{stroke:var(--bg);stroke-width:.6;vector-effect:non-scaling-stroke;fill:var(--tie)}#mundo path.n{cursor:pointer}#mundo path.sel{stroke:var(--ink);stroke-width:2}
+#mundo circle{fill:var(--hotf);stroke:var(--bg);cursor:pointer}#mundo text{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--bg)}#mundo .paso{fill:none;stroke:var(--ink)}
+.zm{position:absolute;right:12px;bottom:12px;display:grid;gap:6px}.zm button{width:44px;padding:0;font-size:20px}
+.fil{display:flex;gap:8px;overflow-x:auto;padding-block:12px;scrollbar-width:none}.fil>*{flex:none}select,input,textarea{background:var(--pan);border:1px solid var(--lin);border-radius:8px;min-height:44px;padding:8px 10px;width:100%}.fil select{width:auto}
+.not{list-style:none;padding:0;margin:8px 0 32px}@media(min-width:900px){.not{columns:2;column-gap:40px}}
+.not li{padding:14px 0;border-top:1px solid var(--lin);break-inside:avoid}.not b{font-weight:600;font-size:17px;line-height:1.35;display:block;margin:4px 0}
+.met{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:14px;color:var(--sua)}.gr{letter-spacing:1px;color:var(--hot)}.up{color:var(--hot);font-weight:600}.dn{color:var(--baj);font-weight:600}
+.not button{margin-top:8px;font-size:14px}
+@media(max-width:700px){#mundo{height:78vw}h1{font-size:21px}}
+</style>
+<div id="lienzo"><svg id="mundo" role="img" aria-label="Mapamundi: los países más intensos tienen noticias más graves"></svg><div class="zm"><button id="mas" aria-label="Acercar">+</button><button id="men" aria-label="Alejar">−</button></div></div>
+<div class="w"><div class="fil"><select id="dia" aria-label="Día"></select><select id="ftipo" aria-label="Tipo de noticia"></select><button id="todo" hidden>Ver todo el mundo</button></div>
+<h2 id="tpais"></h2><p id="aviso" class="s"></p><ul class="not" id="lista"></ul></div>
+</section>
+<section id="bolsa" hidden>
+<style>
+.bo td{padding:11px 6px;font-size:15px}.bo td:first-child b{display:block;font-weight:600}.bo small{display:block;font-size:13px}.bo td b.v{font-size:17px}.fla{animation:fla .7s}@keyframes fla{from{background:color-mix(in srgb,var(--hotf) 35%,transparent)}}
+.con{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.con input{flex:1 1 200px}.con button{flex:none}
+</style>
+<div class="w dos"><div><h2>La energía en bolsa</h2><p id="best" role="status"></p><table class="bo"><thead><tr><th>Empresa</th><th>Precio</th><th>Hoy</th></tr></thead><tbody id="bt"></tbody></table></div>
+<div id="bcon"><h3>Conectar el tiempo real</h3><p>Usa una clave gratuita y personal de <a href="https://finnhub.io/register" target="_blank" rel="noopener">Finnhub</a>. Se guarda solo en este navegador: no la subas al repositorio ni la compartas.</p>
+<form id="bf" style="display:block"><label for="bk">Clave de Finnhub</label><div class="con"><input id="bk" type="password" autocomplete="off" spellcheck="false" required><button class="p">Conectar</button><button type="button" id="bx" hidden>Quitar clave</button></div></form>
+<h3 style="margin-top:28px">Qué es directo y qué no</h3><p><strong>En directo:</strong> las empresas de EE. UU. y la cotización en Nueva York de Shell, BP, TotalEnergies, Eni y Equinor, en dólares. Su mercado abre normalmente de 15:30 a 22:00, hora de Madrid.</p><p><strong>Con retraso:</strong> Repsol, Iberdrola, Engie, RWE y el futuro del Brent. El directo de las bolsas europeas es de pago.</p></div></div>
+</section>
+<section id="analisis" hidden>
+<style>
+.dos{display:grid;gap:24px;padding-block:20px 40px}@media(min-width:900px){.dos{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin-top:16px}form .a{grid-column:1/-1}label{font-size:14px;color:var(--sua);display:block}label>*{margin-top:4px;color:var(--ink);font-size:16px}
+input[type=range]{padding:0;accent-color:var(--hotf)}.sal{background:var(--ink);color:var(--bg);padding:16px;border-radius:8px}.sal div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.sal strong{text-align:right}
+.te{border-top:1px solid var(--lin);padding:14px 0}.te .met{margin:4px 0}.cie{display:flex;gap:8px;margin-top:8px}.cie input{flex:1}.kp{display:flex;flex-wrap:wrap;gap:8px 28px;margin:12px 0}.kp div{font-size:14px;color:var(--sua)}.kp b{display:block;font:500 30px/1.1 "Space Grotesk",system-ui,sans-serif;color:var(--ink)}
+</style>
+<div class="w dos"><div><h2>Tu lectura, puesta a prueba</h2><p class="s">Operaciones ficticias. Anota qué crees que pasará antes de saberlo; al cerrar verás si aciertas más que la app.</p>
+<form id="f"><label class="a">Noticia en la que te basas<select id="fn"></select></label><label>Activo<select id="fa"></select></label><label>Crees que…<select id="fl"><option value="1">Sube (largo)</option><option value="-1">Baja (corto)</option></select></label>
+<label>Precio de entrada<input id="fp" type="number" inputmode="decimal" step="any" min="0.0001" required></label><label>Plazo<select id="fh"><option value="0">Mismo día</option><option value="1">1 sesión</option><option value="5">5 sesiones</option><option value="20">20 sesiones</option></select></label>
+<label>Stop, %<input id="fs" type="number" inputmode="decimal" step="any" min="0.1" max="50" value="1.5" required></label><label>Objetivo, %<input id="ft" type="number" inputmode="decimal" step="any" min="0.1" max="100" value="2.5" required></label>
+<label>Dinero que pones, €<input id="fd" type="number" inputmode="decimal" step="any" min="1" value="500" required></label><label>Apalancamiento: <span id="ov"></span><input id="fv" type="range" min="1" max="5" value="1"></label>
+<label class="a">Tu confianza: <span id="oc"></span><input id="fc" type="range" min="50" max="95" step="5" value="60"></label><label class="a">Por qué<textarea id="fr" rows="3" maxlength="600"></textarea></label>
+<div class="a sal" id="calc" aria-live="polite"></div><button class="p a" id="fg">Guardar análisis</button><button type="button" class="a" id="fpv" hidden>Usar el precio en directo</button><p class="a s" id="fm" role="status"></p></form></div>
+<div><h2>Tu historial</h2><div class="kp" id="kp"></div><button id="stop" aria-pressed="false">Parada total</button><p class="s" id="stopt"></p><div id="tes"></div></div></div>
+</section>
+<section id="prediccion" hidden>
+<style>
+.est{background:var(--ink);color:var(--bg)}.est .w{padding-block:24px}.est .s{color:inherit;opacity:.85}.est ul{padding:0;list-style:none;margin:12px 0 0}.est li{padding:4px 0}
+.em{display:grid;grid-template-columns:108px minmax(0,1fr) 52px;gap:10px;align-items:center;width:100%;border:0;border-top:1px solid var(--lin);border-radius:0;background:none;text-align:left;padding:8px 0}.em b{font-weight:600;font-size:15px;line-height:1.2}
+.ba{height:18px;position:relative;background:linear-gradient(var(--lin),var(--lin)) center/1px 100% no-repeat}.ba i{position:absolute;top:2px;bottom:2px;background:var(--hotf)}.ba i.g{background:var(--baj)}.em span:last-child{text-align:right;font-weight:600}
+.por{padding:0 0 12px;font-size:14px}.por p{margin:4px 0}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:8px 6px;border-top:1px solid var(--lin);font-size:14px}th:first-child,td:first-child{text-align:left}th{font-weight:500;color:var(--sua)}
+.bl{padding-block:28px 8px}svg.g{display:block;width:100%;height:260px}
+</style>
+<style>.ac{padding-block:24px 8px}.ac h2{margin-bottom:6px}.pr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:0 32px;margin-top:12px}.pr>div{border-top:1px solid var(--lin);padding:12px 0}.pr b{font-size:17px;font-weight:600}.pr p{margin:4px 0;font-size:14px}.pr .met{justify-content:space-between;font-size:16px;color:var(--ink)}details{border-top:1px solid var(--lin);padding:12px 0}summary{cursor:pointer;min-height:32px;font-weight:500}</style>
+<div class="w ac" id="ac" aria-live="polite"></div>
+<div class="est"><div class="w" id="est"></div></div>
+<div class="w dos"><div><h3>Presión de las noticias de hoy por empresa</h3><p class="s">Suma transparente: gravedad × peso del país × sensibilidad al petróleo y al gas, menos el daño a sus propios activos. Es una lectura de las noticias, no una probabilidad ni una orden. Toca una empresa para ver el porqué.</p><div id="emp"></div></div>
+<div id="mod"></div></div>
+</section>
+<section id="estudio" hidden>
+<style>
+#bg{height:clamp(260px,46vh,420px)}#bg circle{cursor:pointer}#det{min-height:92px;padding:12px 0}.tb{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:14px}.tb h4{margin:0 0 4px;font-size:16px;font-weight:600}
+.fb{display:grid;grid-template-columns:84px minmax(0,1fr) 56px;gap:8px;align-items:center;font-size:14px;margin:3px 0}.fb span:last-child{text-align:right;font-weight:600}
+</style>
+<div class="w"><div class="bl"><h2>La noticia mueve el precio el mismo día. Después apenas queda ventaja.</h2><p id="inp"></p></div></div>
+<svg id="bg" class="g" role="img" aria-label="Precio del Brent en dos años con los sucesos marcados"></svg>
+<div class="w"><div class="fil" id="ft2"></div><div id="det" aria-live="polite"></div>
+<div class="dos"><div><h3>Qué hizo el Brent según el tipo de noticia</h3><p class="s">«Ese día»: del cierre anterior al de la sesión. «Al siguiente»: lo que quedaba para quien entró después.</p><div class="tb" id="tb"></div></div>
+<div><h3>Cuanto más grave, mayor el golpe</h3><div id="gv"></div><h3 style="margin-top:32px">¿Y si sigues el golpe?</h3><p class="s">Regla sin elegir a posteriori: cada vez que el Brent se mueve más del doble de lo habitual, entrar en esa dirección y salir en la sesión siguiente.</p><div class="scroll"><table id="rg"></table></div><p id="rgt"></p>
+<h3 style="margin-top:32px">Límites de este estudio</h3><p>El catálogo son sucesos que ya se sabía que fueron importantes, así que el efecto medio «ese día» sale inflado. Muchos se solapan en la misma guerra. La gravedad la asigné yo leyendo las fuentes.</p><p>El precio es el Brent al contado (EIA), no el futuro con el que se opera; en 2026 llegaron a separarse más de 20 $.</p></div></div></div>
+</section></main>
+<script src="vendor/d3.min.js"></script><script src="vendor/topojson-client.min.js"></script><script src="app.js"></script>
+</body></html>
