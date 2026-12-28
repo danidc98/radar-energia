@@ -87,8 +87,8 @@ def test_intradia():
     q=t[(t.t<=k)&(t.s=="XOM")].iloc[-1]; viv=I.tabla(v[v.t<q.t],x,{"XOM":(int(q.t),q.o)},dia).iloc[0]
     for c in F: assert abs(float(viv[c])-float(q[c]))<1e-9 or (pd.isna(viv[c]) and pd.isna(q[c])),(c,viv[c],q[c])
 def test_actualizacion():
-    from radar import intradia as I
-    tmp=Path(tempfile.mkdtemp()); I.REG,I.WEB,I.BLO,I.VEL,I.DATOS=tmp/"r.json",tmp,tmp/"b",tmp/"v.csv",tmp
+    from radar import intradia as I,motor as Q
+    tmp=Path(tempfile.mkdtemp()); Q.WEB=tmp; Q.DATOS=tmp; Q.TIT=tmp/"t"; Q.ESTADO=tmp/"m.npz"; I.REG,I.WEB,I.BLO,I.VEL,I.DATOS=tmp/"r.json",tmp,tmp/"b",tmp/"v.csv",tmp
     ahora=int(datetime.now(timezone.utc).timestamp()); vel=lambda n:pd.DataFrame([dict(t=ahora-3600*(40-i),o=100+i,h=101+i,l=99+i,c=100.5+i,d="x",s=s) for s in("XOM","IBE.MC") for i in range(n)])
     I.actualiza_velas=lambda completo=False:vel(40)
     n=dict(id="a1",pais="IRN",titulo="Tankers hit mines",url="https://x.com",medio="x",tipo="ataque_infra",gravedad=5,dir=[1,1])
@@ -136,6 +136,10 @@ def test_motor():
     assert len(L["noticias"])==1; w=Q.vivo(L,None,a); e={x["s"]:x for x in w["empresas"]}; assert w["entrenado"] and e["OXY"]["esperado"]>e["IBE.MC"]["esperado"] and abs(e["OXY"]["esperado"]-sum(z["v"] for z in e["OXY"]["aporta"]))<.02 and e["OXY"]["bajo"]<e["OXY"]["esperado"]<e["OXY"]["alto"]
     assert any(p["s"]=="OXY" and p["lado"]==1 for p in Q.predicciones(w)) and Q.valida_lectura(dict(t="2020-01-01T00:00:00+00:00"),c,a) is None
     v0=max(abs(x["esperado"]) for x in Q.vivo(None,None,a)["empresas"]); assert v0==0      # sin noticias no inventa movimiento
+def test_calendario():
+    import run; tmp=Path(tempfile.mkdtemp()); C.DATOS=tmp; u=timezone.utc; run.config.DATOS=tmp
+    assert not run.toca("aprender",datetime(2026,12,29,15,tzinfo=u)) and run.toca("aprender",datetime(2026,12,29,22,40,tzinfo=u)) and not run.toca("aprender",datetime(2026,12,29,23,tzinfo=u))
+    assert run.toca("aprender",datetime(2026,12,31,1,tzinfo=u)) and run.toca("estudiar",datetime(2027,1,3,9,tzinfo=u)) and not run.toca("estudiar",datetime(2027,1,3,10,tzinfo=u))
 if __name__=="__main__":
     for k,f in list(globals().items()):
         if k.startswith("test_"): f(); print("ok",k)

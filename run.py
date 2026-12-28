@@ -12,8 +12,16 @@ import sys,json,time
 from radar import config
 def exporta():
     config.WEB.joinpath("empresas.json").write_text(json.dumps(dict(empresas=config.EMPRESAS,riesgo=config.RIESGO,critico=config.CRITICO),ensure_ascii=False))
+def toca(que,ahora=None):
+    """¿Queda pendiente la tarea periódica? No depende de que GitHub arranque puntual."""
+    from datetime import datetime,timezone
+    f=config.DATOS/"marcas.json"; m=json.loads(f.read_text()) if f.exists() else {}; ahora=ahora or datetime.now(timezone.utc); h=(ahora-datetime.fromisoformat(m[que])).total_seconds()/3600 if que in m else 1e9
+    si=(h>=12 and (ahora.hour>=22 or ahora.hour<5)) if que=="aprender" else (h>=72 and ahora.weekday()==6)
+    if si: m[que]=ahora.isoformat(); f.write_text(json.dumps(m))
+    return si
 def main(a):
     exporta(); o=a[0] if a else ""
+    if "--si-toca" in a and not toca(o): return
     if o=="escuchar":
         from radar import gdelt,lector_ia,precios,intradia
         while True:
