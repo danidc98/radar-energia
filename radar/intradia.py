@@ -1,12 +1,13 @@
 """Predicción en cada actualización: noticias recién llegadas → próximas 2 horas de mercado.
-Dos métodos, siempre registrados y puntuados por separado:
+Tres métodos, siempre registrados y puntuados por separado:
+  claude: un modelo de lenguaje lee las noticias con el precio delante y razona. Necesita clave; solo se puede evaluar hacia delante.
   reglas: lectura directa de los titulares nuevos. Funciona desde el primer minuto; NO está validada.
   modelo: LightGBM entrenado con dos años de bloques de 30 minutos. Solo da señal si supera la validación."""
 import gzip,json,time,urllib.request,urllib.parse
 from datetime import datetime,timezone,timedelta
 from math import tanh
 import numpy as np,pandas as pd
-from . import precios
+from . import precios,lector_ia
 from .config import DATOS,WEB,EMPRESAS,CRITICO,DIRECCION,MODELO as M,RIESGO
 BLO=DATOS/"bloques"; VEL=DATOS/"velas.csv"; REG=DATOS/"actualizaciones.json"
 FUERTES=["guerra","ataque_infra","sanciones","oferta","desescalada","protesta","clima"]
@@ -199,11 +200,33 @@ def actualizar(nuevas):
                 p=lgb.Booster(model_file=str(DATOS/"intradia.txt")).predict(n[PREC+NOT]); ld=lado(p)
                 for r,q,k in zip(n.itertuples(),p,ld):
                     if k and abiertas.get(("modelo",r.s))!=int(k): pred.append(dict(s=r.s,metodo="modelo",lado=int(k),fuerza=int(round(max(q[0],q[2])*100)),valida=bool(val),por=[],neto=None))
-    reg.append(dict(t=ahora.isoformat(timespec="seconds"),ids=[n["id"] for n in nuevas],
+    # Claude lee lo llegado desde su última consulta; si falla, lo reintenta en la siguiente pasada
+    extra={}; hoy=ahora.date().isoformat(); pend=[]; ctx=[]; lim24=(ahora-timedelta(hours=24)).isoformat(); leido=False
+    for a in reversed(reg):
+        if a["t"]<lim24: break
+        leido=leido or bool(a.get("claude")); (ctx if leido else pend).extend(a["nuevas"])
+    pend=sorted(nuevas+pend,key=lambda n:-n["gravedad"])[:25]
+    if any(n["gravedad"]>=3 for n in pend) and not RIESGO["parada_total"] and lector_ia.toca(ahora,sum(bool(a.get("claude")) and a["t"][:10]==hoy for a in reg)):
+        mer={}
+        if v is not None:
+            for s,g in v.groupby("s"):
+                g=g.sort_values("t"); u=g.iloc[-1]; k=g[g.d==u.d]; pv=g[g.d<u.d].c
+                mer[s]=dict(precio=round(float(u.c),3),abierto=bool(ts-u.t<5400),cambio_hoy_pct=round(float(u.c/pv.iloc[-1]-1)*100,2) if len(pv) else None,ultima_hora_pct=round(float(u.c/u.o-1)*100,2))
+        rx=json.loads(f.read_text()).get("reacciones",[]) if f.exists() else []
+        r=lector_ia.predecir(pend,sorted(ctx,key=lambda n:-n["gravedad"])[:15],EMPRESAS,mer,[z for z in rx if abs(z["t"])>=2][:25],ahora)
+        if r is not None:
+            extra=dict(claude=True,resumen=r[1]); pred+=[q for q in r[0] if abiertas.get(("claude",q["s"]))!=q["lado"]]
+            tit={n["id"]:n["titulo"] for n in pend}
+            for q in r[0]: q["titulares"]=[tit[i] for i in q["por"]]
+    b=lector_ia.buzon(DATOS/"claude.json",EMPRESAS,ahora,next((a["buzon"] for a in reversed(reg) if a.get("buzon")),None))
+    if b and not RIESGO["parada_total"]:
+        ya={q["s"] for q in pred if q["metodo"]=="claude"}
+        pred+=[q for q in b[1] if q["s"] not in ya and abiertas.get(("claude",q["s"]))!=q["lado"]]; extra.update(buzon=b[0],resumen=b[2] or extra.get("resumen",""))
+    reg.append(dict(t=ahora.isoformat(timespec="seconds"),ids=[n["id"] for n in nuevas],**extra,
         nuevas=[{k:n[k] for k in("id","pais","titulo","url","medio","tipo","gravedad","dir")} for n in sorted(nuevas,key=lambda n:-n["gravedad"])[:25]],pred=pred))
     cer=[q for a in reg for q in a["pred"] if q.get("neto") is not None]; marc={}
-    for m in("reglas","modelo"):
+    for m in("claude","modelo","reglas"):
         w=[q["neto"] for q in cer if q["metodo"]==m]; marc[m]=dict(n=len(w),aciertos=round(100*sum(z>0 for z in w)/len(w)) if w else None,media=round(sum(w)/len(w),2) if w else None)
-    lim=(ahora-timedelta(days=60)).isoformat(); REG.write_text(json.dumps(reg)); con=[a for a in reg if a["pred"] or a["nuevas"]]
+    lim=(ahora-timedelta(days=60)).isoformat(); REG.write_text(json.dumps(reg)); con=[a for a in reg if a["pred"] or a["nuevas"] or a.get("resumen")]
     WEB.joinpath("actualizaciones.json").write_text(json.dumps(dict(ultima=reg[-1]["t"],validado=bool(val),marcador=marc,lista=[{k:q for k,q in a.items() if k!="ids"} for a in con[-60:]]),ensure_ascii=False))
     print(f"Actualización: {len(nuevas)} noticias nuevas, {len(pred)} predicciones, {len(cer)} puntuadas"); return pred

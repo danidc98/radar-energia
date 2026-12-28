@@ -14,6 +14,8 @@ jobs:
     environment: {name: github-pages, url: "${{ steps.pub.outputs.page_url }}"}
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      MODELO_ANALISTA: ${{ vars.MODELO_ANALISTA }}
+      MAX_CONSULTAS_DIA: ${{ vars.MAX_CONSULTAS_DIA }}
       MODO: ${{ inputs.modo || 'escuchar' }}
     steps:
       - uses: actions/checkout@v4
@@ -26,6 +28,8 @@ jobs:
             git fetch --depth 1 origin datos
             git archive FETCH_HEAD | tar x
           fi
+          # predicciones que deja la tarea programada de Claude
+          if git fetch -q --depth 1 origin claude 2>/dev/null; then git show FETCH_HEAD:prediccion.json > datos/claude.json || rm -f datos/claude.json; fi
       - name: Histórico de noticias
         if: env.MODO == 'historico'
         run: python run.py historico 290
