@@ -9,3 +9,9 @@ datos/velas.csv
 datos/actualizaciones.json
 datos/intradia.txt
 datos/claude.json
+datos/titulares/
+datos/motor.npz
+datos/categorias.json
+datos/intentos.json
+datos/lectura.json
+datos/candidata.json

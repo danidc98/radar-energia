@@ -1,6 +1,6 @@
 """Predicción en cada actualización: noticias recién llegadas → próximas 2 horas de mercado.
-Tres métodos, siempre registrados y puntuados por separado:
-  claude: un modelo de lenguaje lee las noticias con el precio delante y razona. Necesita clave; solo se puede evaluar hacia delante.
+Tres métodos, siempre registrados y puntuados por separado (los dos últimos sirven de comparación):
+  claude: el motor de radar/motor.py (categorías y pesos de Claude, corregidos por los datos). Es el predictor principal.
   reglas: lectura directa de los titulares nuevos. Funciona desde el primer minuto; NO está validada.
   modelo: LightGBM entrenado con dos años de bloques de 30 minutos. Solo da señal si supera la validación."""
 import gzip,json,time,urllib.request,urllib.parse
@@ -177,9 +177,10 @@ def puntua(reg,v,ahora):
             if not len(f): continue
             e=f.iloc[0]; q["entrada"]=round(float(e.o),3); q["t_entrada"]=int(e.t); w=f[f.d==e.d].head(VELAS); fin=e.t+3600*VELAS
             if len(w)==VELAS and ahora>=fin or ahora>e.t+3600*10:
-                u=w.iloc[-1]; q["salida"]=round(float(u.c),3); q["neto"]=round((q["lado"]*(u.c/e.o-1)-RIESGO["coste"])*100,2)
+                u=w.iloc[-1]; q["real"]=round((u.c/e.o-1)*100,2); q["salida"]=round(float(u.c),3); q["neto"]=round((q["lado"]*(u.c/e.o-1)-RIESGO["coste"])*100,2)
 def actualizar(nuevas):
     """nuevas: fichas de titulares llegados en esta pasada."""
+    from . import motor
     ahora=datetime.now(UTC); ts=ahora.timestamp(); reg=json.loads(REG.read_text()) if REG.exists() else []
     v=actualiza_velas(); puntua(reg,v,ts); f=WEB/"intradia.json"; val=f.exists() and json.loads(f.read_text())["validado"]
     abiertas={(q["metodo"],q["s"]):q["lado"] for a in reg for q in a["pred"] if q.get("neto") is None}; pred=[]
@@ -187,17 +188,19 @@ def actualizar(nuevas):
     if nuevas and not RIESGO["parada_total"]:
         for s,(p,ids) in reglas(nuevas).items():
             if abs(p)>=UMBRAL and abiertas.get(("reglas",s))!=(1 if p>0 else -1): pred.append(dict(s=s,metodo="reglas",lado=1 if p>0 else -1,fuerza=abs(p),por=ids,neto=None))
-    if v is not None and (DATOS/"intradia.txt").exists() and not RIESGO["parada_total"]:
+    ahora_px=None
+    if v is not None and not RIESGO["parada_total"]:
         x=lee_bloques(30); viv={}
         for s,g in v.groupby("s"):
             u=g.sort_values("t").iloc[-1]
             if s in EMPRESAS and ts-u.t<5400: viv[s]=(ts,float(u.c))   # solo mercados abiertos
         if viv and x is not None:
-            import lightgbm as lgb; from .modelo import lado
+            from .modelo import lado
             # rejilla hasta ahora: si falta GDELT, los factores quedan vacíos y el modelo lo sabe
             x=x.reindex(pd.date_range(x.index[0],pd.Timestamp(ahora).floor("30min"),freq="30min")); n=tabla(v,x,viv,precios.leer() if precios.F.exists() else None)
-            if len(n):
-                p=lgb.Booster(model_file=str(DATOS/"intradia.txt")).predict(n[PREC+NOT]); ld=lado(p)
+            if len(n): ahora_px=n.set_index("s")
+            if len(n) and (DATOS/"intradia.txt").exists():
+                import lightgbm as lgb; p=lgb.Booster(model_file=str(DATOS/"intradia.txt")).predict(n[PREC+NOT]); ld=lado(p)
                 for r,q,k in zip(n.itertuples(),p,ld):
                     if k and abiertas.get(("modelo",r.s))!=int(k): pred.append(dict(s=r.s,metodo="modelo",lado=int(k),fuerza=int(round(max(q[0],q[2])*100)),valida=bool(val),por=[],neto=None))
     # Claude lee lo llegado desde su última consulta; si falla, lo reintenta en la siguiente pasada
@@ -212,16 +215,13 @@ def actualizar(nuevas):
             for s,g in v.groupby("s"):
                 g=g.sort_values("t"); u=g.iloc[-1]; k=g[g.d==u.d]; pv=g[g.d<u.d].c
                 mer[s]=dict(precio=round(float(u.c),3),abierto=bool(ts-u.t<5400),cambio_hoy_pct=round(float(u.c/pv.iloc[-1]-1)*100,2) if len(pv) else None,ultima_hora_pct=round(float(u.c/u.o-1)*100,2))
-        rx=json.loads(f.read_text()).get("reacciones",[]) if f.exists() else []
-        r=lector_ia.predecir(pend,sorted(ctx,key=lambda n:-n["gravedad"])[:15],EMPRESAS,mer,[z for z in rx if abs(z["t"])>=2][:25],ahora)
-        if r is not None:
-            extra=dict(claude=True,resumen=r[1]); pred+=[q for q in r[0] if abiertas.get(("claude",q["s"]))!=q["lado"]]
-            tit={n["id"]:n["titulo"] for n in pend}
-            for q in r[0]: q["titulares"]=[tit[i] for i in q["por"]]
-    b=lector_ia.buzon(DATOS/"claude.json",EMPRESAS,ahora,next((a["buzon"] for a in reversed(reg) if a.get("buzon")),None))
-    if b and not RIESGO["parada_total"]:
-        ya={q["s"] for q in pred if q["metodo"]=="claude"}
-        pred+=[q for q in b[1] if q["s"] not in ya and abiertas.get(("claude",q["s"]))!=q["lado"]]; extra.update(buzon=b[0],resumen=b[2] or extra.get("resumen",""))
+        r=lector_ia.leer(pend,sorted(ctx,key=lambda n:-n["gravedad"])[:15],mer,motor.carga()["categorias"],ahora)
+        if r is not None: extra=dict(claude=True); (DATOS/"lectura.json").write_text(json.dumps(r,ensure_ascii=False))
+    # motor de Claude: pesos aprendidos × intensidad de cada categoría = % esperado
+    fl=DATOS/"lectura.json"; lec=motor.valida_lectura(json.loads(fl.read_text()),motor.carga(),ahora) if fl.exists() else None
+    if not RIESGO["parada_total"]:
+        o=motor.vivo(lec,ahora_px,ahora); extra["resumen"]=o["resumen"]
+        pred=[q for q in motor.predicciones(o) if abiertas.get(("claude",q["s"]))!=q["lado"]]+pred
     reg.append(dict(t=ahora.isoformat(timespec="seconds"),ids=[n["id"] for n in nuevas],**extra,
         nuevas=[{k:n[k] for k in("id","pais","titulo","url","medio","tipo","gravedad","dir")} for n in sorted(nuevas,key=lambda n:-n["gravedad"])[:25]],pred=pred))
     cer=[q for a in reg for q in a["pred"] if q.get("neto") is not None]; marc={}

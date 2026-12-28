@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime,timedelta,timezone
 from math import log1p
 from .config import DATOS,WEB,CRITICO,TIPOS
-from . import analisis as A,intradia
+from . import analisis as A,intradia,motor
 csv.field_size_limit(10**8)
 RAIZ="http://data.gdeltproject.org/gdeltv2/"
 FIPS=json.loads((DATOS/"fips.json").read_text())
@@ -116,7 +116,7 @@ def historico(anios=2,minutos=300,hilos=24):
     with ThreadPoolExecutor(hilos) as ex:
         while d>=primero and time.time()<fin:
             dia=d.isoformat()
-            if not (AGR/f"{dia}.json").exists() or not (DATOS/f"bloques/{dia}.json.gz").exists():
+            if not (AGR/f"{dia}.json").exists() or not (DATOS/f"titulares/{dia}.json.gz").exists():
                 fin_j=datetime(d.year,d.month,d.day,CORTE_UTC,tzinfo=UTC)
                 tx=list(ex.map(lambda t:baja(t.strftime("%Y%m%d%H%M%S")+".export.CSV.zip"),ms:=list(marcas(fin_j-timedelta(days=1),fin_j))))
                 if sum(x is None for x in tx)>10: print(dia,"incompleto, se reintentará"); d-=timedelta(days=1); continue
@@ -127,7 +127,7 @@ def historico(anios=2,minutos=300,hilos=24):
                     for e in ev:
                         if e["energia"] and e["titulo"]: todos.setdefault(e["url"],e)
                 top=sorted(todos.values(),key=lambda e:-e["m"])[:400]
-                (DATOS/f"bloques/{dia}.json.gz").unlink(missing_ok=True); intradia.anota(dia,tro); guarda_agr(dia,ag)
+                (DATOS/f"bloques/{dia}.json.gz").unlink(missing_ok=True); (DATOS/f"titulares/{dia}.json.gz").unlink(missing_ok=True); intradia.anota(dia,tro); motor.anota(dia,tro); guarda_agr(dia,ag)
                 if not (WEB/f"dias/{dia}.json").exists():
                     guarda_dia(dia,[ficha(n,dia) for n in agrupar([{**e,"medios":max(1,e["m"]//4)} for e in top])],"historico")
                 hechos+=1; print(dia,len(todos),"artículos",flush=True)
@@ -147,7 +147,7 @@ def escuchar(max_gkg=4):
         if x is None: fallo=t; break
         ev=eventos(x); acumula(vivos[jornada(t)],ev); e["ultimo"]=t.isoformat()
         if x: tro[jornada(t)].append((t,ev))
-    for d,l in tro.items(): intradia.anota(d,l)
+    for d,l in tro.items(): intradia.anota(d,l); motor.anota(d,l)
     hechas=[t for t in ms if fallo is None or t<fallo]; nuevos=[]
     for t in hechas[-max_gkg:]:
         for suf in("",".translation"):

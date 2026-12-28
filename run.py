@@ -4,6 +4,7 @@
   python run.py historico [min]     descarga dos años de noticias; retomable
   python run.py precios             actualiza cotizaciones
   python run.py estudiar            estudio de dos años y validación del modelo
+  python run.py aprender            el motor de Claude reaprende sus pesos
   python run.py predecir            predicción de hoy (solo antes de abrir) y puntuación de las anteriores
   python run.py servir              abre la app en http://localhost:8000
 """
@@ -24,7 +25,12 @@ def main(a):
     elif o=="precios":
         from radar import precios; precios.actualizar()
     elif o=="estudiar":
-        from radar import modelo,intradia,estudio_brent; estudio_brent.main(True); modelo.estudiar(); intradia.estudiar()
+        from radar import modelo,intradia,motor,estudio_brent; estudio_brent.main(True); 
+        for n,f in(("diario",modelo.estudiar),("intradía",intradia.estudiar),("motor de Claude",motor.aprende)):
+            try: f()
+            except (SystemExit,Exception) as e: print("Pendiente,",n+":",e)
+    elif o=="aprender":
+        from radar import motor; motor.aprende()
     elif o=="predecir":
         from radar import modelo; modelo.predecir()
     elif o=="servir":

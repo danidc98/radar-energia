@@ -1,0 +1,224 @@
+{
+ "version": 1,
+ "autor": "Claude",
+ "fecha": "2026-12-29",
+ "nota": "Primera versión. Los pesos iniciales son pequeños a propósito: el estudio del Brent indica que casi todo el movimiento ocurre antes de poder entrar.",
+ "categorias": {
+  "alto_fuego": {
+   "nombre": "Alto el fuego o acuerdo de paz",
+   "patron": "cease.?fire|truce|peace (?:deal|agreement|accord)|memorandum|alto el fuego|tregua|end(?:s|ing)? (?:the )?war",
+   "petroleo": -0.12,
+   "gas": -0.06,
+   "directo": 0.04,
+   "duda": 0.12,
+   "vida_h": 1.5
+  },
+  "ruta_abierta": {
+   "nombre": "Reapertura de rutas y puertos",
+   "patron": "(?:hormuz|strait|red sea|suez|port|canal|pipeline).{0,50}(?:reopen|resum|open)|(?:reopen|resum).{0,50}(?:hormuz|strait|red sea|suez|port|canal|pipeline)",
+   "petroleo": -0.1,
+   "gas": -0.08,
+   "directo": 0.04,
+   "duda": 0.12,
+   "vida_h": 1.5
+  },
+  "ruta_cerrada": {
+   "nombre": "Cierre o minado de rutas marítimas",
+   "patron": "(?:hormuz|strait|red sea|bab el|suez|ormuz).{0,60}(?:clos|block|shut|min(?:e|es|ing)\\b|halt|threat|cierr|bloque)|(?:clos|block|shut|mines?|halt|threat).{0,60}(?:hormuz|strait|red sea|bab el|suez|ormuz)",
+   "petroleo": 0.12,
+   "gas": 0.12,
+   "directo": -0.05,
+   "duda": 0.12,
+   "vida_h": 2.0
+  },
+  "ataque_buque": {
+   "nombre": "Ataque a petroleros o metaneros",
+   "patron": "(?:attack|strike|struck|drone|missile|hit|sabotag|explo|fire|blaze|bomb|seiz|mine|ataque|ataca|dron|incendi).{0,60}(?:tanker|vessel|ship\\b|ships\\b|carrier|petrolero)|(?:tanker|vessel|ship\\b|ships\\b|petrolero).{0,60}(?:attack|strike|struck|drone|missile|hit|sabotag|explo|fire|blaze|bomb|seiz|mine|ataque|ataca|dron|incendi)",
+   "petroleo": 0.08,
+   "gas": 0.05,
+   "directo": -0.04,
+   "duda": 0.1,
+   "vida_h": 1.5
+  },
+  "ataque_red": {
+   "nombre": "Ataque o apagón en la red eléctrica",
+   "patron": "(?:attack|strike|struck|drone|missile|hit|sabotag|explo|fire|blaze|bomb|seiz|mine|ataque|ataca|dron|incendi).{0,50}(?:power|grid|electric|substation|energy facilit)|(?:power|grid|electric|substation).{0,50}(?:(?:attack|strike|struck|drone|missile|hit|sabotag|explo|fire|blaze|bomb|seiz|mine|ataque|ataca|dron|incendi)|outage)|blackout|apagon",
+   "petroleo": 0.01,
+   "gas": 0.03,
+   "directo": -0.05,
+   "duda": 0.06,
+   "vida_h": 1.5
+  },
+  "ataque_instalacion": {
+   "nombre": "Ataque a refinerías, campos u oleoductos",
+   "patron": "(?:attack|strike|struck|drone|missile|hit|sabotag|explo|fire|blaze|bomb|seiz|mine|ataque|ataca|dron|incendi).{0,60}(?:refiner|pipeline|oil|gas|terminal|depot|field|lng|petrol|oleoducto|gasoducto)|(?:refiner|pipeline|oil|gas|terminal|depot|oleoducto|gasoducto).{0,60}(?:attack|strike|struck|drone|missile|hit|sabotag|explo|fire|blaze|bomb|seiz|mine|ataque|ataca|dron|incendi)",
+   "petroleo": 0.1,
+   "gas": 0.08,
+   "directo": -0.1,
+   "duda": 0.12,
+   "vida_h": 1.5
+  },
+  "sancion_alivio": {
+   "nombre": "Alivio de sanciones",
+   "patron": "(?:eas|lift|waiv|relax|suspend|remov)\\w*.{0,40}(?:sanction|embargo|blockade)|(?:sanction|embargo|blockade)\\w*.{0,30}(?:eas|lift|waiv|relief)",
+   "petroleo": -0.07,
+   "gas": -0.04,
+   "directo": 0.03,
+   "duda": 0.09,
+   "vida_h": 3.0
+  },
+  "sancion_nueva": {
+   "nombre": "Sanciones, vetos y bloqueos",
+   "patron": "sanction|embargo|blockade|price cap|\\bban(?:s|ned)?\\b|sancion|bloqueo",
+   "petroleo": 0.06,
+   "gas": 0.05,
+   "directo": -0.04,
+   "duda": 0.09,
+   "vida_h": 3.0
+  },
+  "opep_recorta": {
+   "nombre": "La OPEP+ recorta o retrasa subidas",
+   "patron": "opec.{0,60}(?:cut|pause|delay|extend|curb)|(?:cut|pause|delay|curb).{0,40}opec",
+   "petroleo": 0.09,
+   "gas": 0,
+   "directo": 0,
+   "duda": 0.1,
+   "vida_h": 2.5
+  },
+  "opep_sube": {
+   "nombre": "La OPEP+ sube producción",
+   "patron": "opec.{0,60}(?:hike|increas|boost|rais|unwind|more)",
+   "petroleo": -0.09,
+   "gas": 0,
+   "directo": 0,
+   "duda": 0.1,
+   "vida_h": 2.5
+  },
+  "reservas": {
+   "nombre": "Liberación de reservas estratégicas",
+   "patron": "strategic (?:petroleum )?reserve|\\bspr\\b|stock release|release.{0,30}(?:reserve|stock)|emergency (?:stock|oil)",
+   "petroleo": -0.05,
+   "gas": 0,
+   "directo": 0,
+   "duda": 0.09,
+   "vida_h": 2.5
+  },
+  "parada": {
+   "nombre": "Parada, avería o fuerza mayor",
+   "patron": "force majeure|outage|shut(?:s|down| down|ting)|halt|suspend|disrupt|shortage|leak|fuerza mayor|averia|escasez",
+   "petroleo": 0.06,
+   "gas": 0.07,
+   "directo": -0.07,
+   "duda": 0.09,
+   "vida_h": 2.0
+  },
+  "reanuda": {
+   "nombre": "Vuelta de la producción",
+   "patron": "resum|restart|restor|back online|return(?:s|ed)? to (?:service|normal)|reanuda",
+   "petroleo": -0.05,
+   "gas": -0.06,
+   "directo": 0.05,
+   "duda": 0.09,
+   "vida_h": 2.0
+  },
+  "inventario_baja": {
+   "nombre": "Bajan los inventarios",
+   "patron": "(?:inventor|stockpile|crude stocks|storage).{0,40}(?:fall|fell|drop|draw|declin|low|shrink)|\\bdraw\\b",
+   "petroleo": 0.05,
+   "gas": 0.05,
+   "directo": 0,
+   "duda": 0.07,
+   "vida_h": 1.0
+  },
+  "inventario_sube": {
+   "nombre": "Suben los inventarios o hay exceso",
+   "patron": "(?:inventor|stockpile|crude stocks|storage).{0,40}(?:ris|rose|build|increas|high|jump)|glut|oversuppl|surplus",
+   "petroleo": -0.05,
+   "gas": -0.05,
+   "directo": 0,
+   "duda": 0.07,
+   "vida_h": 1.0
+  },
+  "arancel": {
+   "nombre": "Aranceles y guerra comercial",
+   "patron": "tariff|trade war|arancel",
+   "petroleo": -0.07,
+   "gas": -0.03,
+   "directo": -0.02,
+   "duda": 0.09,
+   "vida_h": 2.5
+  },
+  "demanda_debil": {
+   "nombre": "Demanda débil o recesión",
+   "patron": "(?:demand|consumption).{0,40}(?:weak|fall|drop|slow|declin|cut)|recession|slowdown|recesion",
+   "petroleo": -0.06,
+   "gas": -0.04,
+   "directo": 0,
+   "duda": 0.08,
+   "vida_h": 2.0
+  },
+  "demanda_fuerte": {
+   "nombre": "Demanda fuerte",
+   "patron": "(?:demand|consumption|imports).{0,40}(?:ris|rose|grow|surg|record|strong|jump)",
+   "petroleo": 0.05,
+   "gas": 0.05,
+   "directo": 0,
+   "duda": 0.08,
+   "vida_h": 2.0
+  },
+  "clima": {
+   "nombre": "Clima extremo",
+   "patron": "hurricane|cyclone|typhoon|cold snap|freeze|winter storm|heat ?wave|huracan|ola de (?:frio|calor)",
+   "petroleo": 0.03,
+   "gas": 0.09,
+   "directo": -0.05,
+   "duda": 0.09,
+   "vida_h": 3.0
+  },
+  "oferta_nueva": {
+   "nombre": "Nuevos proyectos y descubrimientos",
+   "patron": "discover|new field|first oil|final investment|record (?:output|production)|expand.{0,30}(?:pipeline|terminal|capacity|output)|descubr",
+   "petroleo": -0.02,
+   "gas": -0.02,
+   "directo": 0.03,
+   "duda": 0.06,
+   "vida_h": 3.0
+  },
+  "renovables": {
+   "nombre": "Política e impulso renovable",
+   "patron": "solar|wind (?:farm|power|energy)|renewable|offshore wind|renovable|eolica",
+   "petroleo": 0,
+   "gas": -0.01,
+   "directo": 0.02,
+   "duda": 0.05,
+   "vida_h": 3.0
+  },
+  "negociacion": {
+   "nombre": "Negociaciones en marcha",
+   "patron": "talks|negotiat|mediat|diplomac|envoy|summit|negocia",
+   "petroleo": -0.06,
+   "gas": -0.03,
+   "directo": 0.02,
+   "duda": 0.09,
+   "vida_h": 1.5
+  },
+  "huelga": {
+   "nombre": "Huelgas y protestas",
+   "patron": "protest|walkout|labou?r strike|workers strike|unrest|riot|coup\\b|huelga",
+   "petroleo": 0.03,
+   "gas": 0.02,
+   "directo": -0.04,
+   "duda": 0.07,
+   "vida_h": 2.0
+  },
+  "guerra": {
+   "nombre": "Guerra y tensión militar",
+   "patron": "\\bwar\\b|airstrike|air strike|missile|bomb|troops|military|offensive|attack|strikes?\\b|houthi|invasion|guerra|misil|ataque",
+   "petroleo": 0.05,
+   "gas": 0.04,
+   "directo": -0.04,
+   "duda": 0.09,
+   "vida_h": 2.0
+  }
+ }
+}

@@ -28,8 +28,10 @@ jobs:
             git fetch --depth 1 origin datos
             git archive FETCH_HEAD | tar x
           fi
-          # predicciones que deja la tarea programada de Claude
-          if git fetch -q --depth 1 origin claude 2>/dev/null; then git show FETCH_HEAD:prediccion.json > datos/claude.json || rm -f datos/claude.json; fi
+          # lo que deja Claude en su rama: lectura de noticias y nuevas categorías
+          if git fetch -q --depth 1 origin claude 2>/dev/null; then
+            for f in lectura candidata; do git show FETCH_HEAD:$f.json > /tmp/$f.json 2>/dev/null && cp /tmp/$f.json datos/$f.json || true; done
+          fi
       - name: Histórico de noticias
         if: env.MODO == 'historico'
         run: python run.py historico 290
@@ -41,12 +43,16 @@ jobs:
       - name: Estudio y validación (domingos o a petición)
         run: |
           if [ "$MODO" != escuchar ] || { [ "$(date -u +%u%H%M)" -ge 70500 ] && [ "$(date -u +%u%H%M)" -lt 70520 ]; }; then python run.py estudiar || echo "Todavía faltan datos"; fi
+      - name: Aprender del día (tras el cierre de Nueva York)
+        if: env.MODO == 'escuchar'
+        run: |
+          if [ "$(date -u +%H%M)" -ge 2200 ] && [ "$(date -u +%H%M)" -lt 2220 ]; then python run.py aprender || echo "Todavía faltan datos"; fi
       - run: python run.py predecir || echo "Todavía faltan datos"
       - name: Guardar datos (una sola versión, para no engordar el repositorio)
         run: |
           T=$(mktemp -d); mkdir -p $T/datos $T/site
           cp -r site/data $T/site/
-          for f in agregados bloques velas.csv actualizaciones.json intradia.txt estado.json precios.csv predicciones.json brent.csv; do [ -e datos/$f ] && cp -r datos/$f $T/datos/; done
+          for f in agregados bloques titulares motor.npz categorias.json intentos.json velas.csv actualizaciones.json intradia.txt estado.json precios.csv predicciones.json brent.csv; do [ -e datos/$f ] && cp -r datos/$f $T/datos/; done
           cd $T; git init -q -b datos; git add -A
           git -c user.name=radar -c user.email=radar@users.noreply.github.com commit -qm "datos $(date -u +%FT%H:%M)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" datos
