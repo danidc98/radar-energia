@@ -137,7 +137,7 @@ def historico(anios=2,minutos=300,hilos=24):
 def escuchar(max_gkg=4):
     """Una pasada: procesa lo publicado desde la última vez."""
     e=estado(); ahora=datetime.now(UTC)-timedelta(minutes=5)
-    ini=datetime.fromisoformat(e["ultimo"])+timedelta(minutes=15) if e.get("ultimo") else ahora-timedelta(hours=6)
+    ini=datetime.fromisoformat(e["ultimo"])+timedelta(minutes=15) if e.get("ultimo") else datetime.fromisoformat(jornada(ahora)).replace(hour=CORTE_UTC,tzinfo=UTC)-timedelta(days=1)   # la primera vez, la jornada entera
     ini=max(ini,ahora-timedelta(days=3)); vivos=defaultdict(lambda:defaultdict(lambda:[0,0.,0.,0.,0]))
     for d,l in e.get("vivos",{}).items():
         for p,t,*v in l: vivos[d][(p,t)]=v
