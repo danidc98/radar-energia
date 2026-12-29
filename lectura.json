@@ -1,41 +1,6 @@
-{
- "t": "2026-12-28T23:40:36+00:00",
- "resumen": "No se ha encontrado nada confirmado de la última hora: siguen los ataques a petroleros junto a Ormuz y el ataque de EE. UU. a Cuba. El precio ya lo ha recogido: el Brent borró el alza inicial y ronda los 90 dólares.",
- "noticias": [
-  {
-   "titular": "EE. UU. ataca Cuba; el crudo sube brevemente y luego borra el alza",
-   "pais": "CUB",
-   "categoria": "guerra",
-   "gravedad": 3,
-   "sorpresa": 0.05
-  },
-  {
-   "titular": "Irán afirma que otros tres petroleros ardieron tras chocar con minas junto a Ormuz",
-   "pais": "IRN",
-   "categoria": "ruta_cerrada",
-   "gravedad": 5,
-   "sorpresa": 0.08
-  },
-  {
-   "titular": "La esperanza de conversaciones entre EE. UU. e Irán compensa los ataques a petroleros",
-   "pais": "IRN",
-   "categoria": "negociacion",
-   "gravedad": 4,
-   "sorpresa": 0.08
-  },
-  {
-   "titular": "Trump afirma que EE. UU. tiene el «control total» de Ormuz",
-   "pais": "IRN",
-   "categoria": "guerra",
-   "gravedad": 3,
-   "sorpresa": 0.05
-  },
-  {
-   "titular": "Enviados de EE. UU. plantearon a Europa recuperar gas ruso un 30 % más barato, según el WSJ",
-   "pais": "RUS",
-   "categoria": "sancion_alivio",
-   "gravedad": 3,
-   "sorpresa": 0.1
-  }
- ]
-}
+{"t":"2026-12-29T07:41:58+00:00","resumen":"Dos petroleros alcanzados por proyectiles cerca de Omán y un dron naval supuestamente iraní destruido por EE. UU. reavivan el temor por Ormuz. El Brent ya ha subido por ello en la sesión asiática, así que queda poca sorpresa; no se ha encontrado nada relevante de la última hora.","noticias":[
+{"titular":"Dos petroleros alcanzados por proyectiles cerca de Omán al cruzar Ormuz, según UKMTO","pais":"OMN","categoria":"ataque_buque","gravedad":4,"sorpresa":0.15},
+{"titular":"EE. UU. destruye un dron naval supuestamente iraní que minaba el estrecho de Ormuz","pais":"IRN","categoria":"guerra","gravedad":3,"sorpresa":0.15},
+{"titular":"Irán afirma que tres petroleros chocaron con minas en Ormuz","pais":"IRN","categoria":"ruta_cerrada","gravedad":5,"sorpresa":0.03},
+{"titular":"Ataques rusos provocan nuevos apagones en Ucrania","pais":"UKR","categoria":"ataque_red","gravedad":2,"sorpresa":0.05}
+]}
