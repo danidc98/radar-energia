@@ -129,8 +129,8 @@ def test_motor():
     g,W,D=Q.intensidades(d,c); cut=g[int(len(g)*.7)]; d2={h:(l if pd.Timestamp(h)<=cut else [["IRN","Iran closes Strait of Hormuz",500,-10.]]*9) for h,l in d.items()}; g2,W2,D2=Q.intensidades(d2,c); n=list(g).index(cut)+1
     assert np.allclose(W[:n],W2[:n]) and np.allclose(D[:n],D2[:n])
     # aprende, guarda y rechaza una candidata peor
-    Q.lee=lambda dias=None:d; I.lee_bloques=lambda dias=None:x; q=json.loads(json.dumps(c)); q["version"]=2; q["categorias"]["ataque_instalacion"]["patron"]="zzzz"; q["categorias"]["ataque_buque"]["patron"]="zzzz"; (tmp/"candidata.json").write_text(json.dumps(q))
-    o=Q.aprende(v); assert o["version"]==1 and o["versiones"][0]["adoptada"] is False and o["fallos"] and o["sin_categoria"]
+    Q.lee=lambda dias=None:d; I.lee_bloques=lambda dias=None:x; q=json.loads(json.dumps(c)); q["version"]=c["version"]+1; q["categorias"]["ataque_instalacion"]["patron"]="zzzz"; q["categorias"]["ataque_buque"]["patron"]="zzzz"; (tmp/"candidata.json").write_text(json.dumps(q))
+    o=Q.aprende(v); assert o["version"]==c["version"] and o["versiones"][0]["adoptada"] is False and o["fallos"] and o["sin_categoria"]
     # en vivo: el % esperado es la suma de sus partes
     Q.lee=lambda dias=None:{}; a=datetime.now(timezone.utc); L=Q.valida_lectura(dict(t=a.isoformat(),resumen="r",noticias=[dict(titular="x",pais="SAU",categoria="ataque_instalacion",gravedad=5,sorpresa=1),dict(titular="y",pais="SAU",categoria="inventada",gravedad=5,sorpresa=1),dict(titular="z",pais="SAU",categoria="guerra",gravedad=9,sorpresa=1)]),c,a)
     assert len(L["noticias"])==1; w=Q.vivo(L,None,a); e={x["s"]:x for x in w["empresas"]}; assert w["entrenado"] and e["OXY"]["esperado"]>e["IBE.MC"]["esperado"] and abs(e["OXY"]["esperado"]-sum(z["v"] for z in e["OXY"]["aporta"]))<.02 and e["OXY"]["bajo"]<e["OXY"]["esperado"]<e["OXY"]["alto"]
