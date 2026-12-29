@@ -1,6 +1,48 @@
-{"t":"2026-12-29T07:41:58+00:00","resumen":"Dos petroleros alcanzados por proyectiles cerca de Omán y un dron naval supuestamente iraní destruido por EE. UU. reavivan el temor por Ormuz. El Brent ya ha subido por ello en la sesión asiática, así que queda poca sorpresa; no se ha encontrado nada relevante de la última hora.","noticias":[
-{"titular":"Dos petroleros alcanzados por proyectiles cerca de Omán al cruzar Ormuz, según UKMTO","pais":"OMN","categoria":"ataque_buque","gravedad":4,"sorpresa":0.15},
-{"titular":"EE. UU. destruye un dron naval supuestamente iraní que minaba el estrecho de Ormuz","pais":"IRN","categoria":"guerra","gravedad":3,"sorpresa":0.15},
-{"titular":"Irán afirma que tres petroleros chocaron con minas en Ormuz","pais":"IRN","categoria":"ruta_cerrada","gravedad":5,"sorpresa":0.03},
-{"titular":"Ataques rusos provocan nuevos apagones en Ucrania","pais":"UKR","categoria":"ataque_red","gravedad":2,"sorpresa":0.05}
-]}
+{
+ "t": "2026-12-29T08:42:16+00:00",
+ "resumen": "Sin hechos nuevos confirmados en la última hora: siguen dominando los ataques a petroleros en Ormuz y el estancamiento entre EE. UU. e Irán. El Brent ya sube algo más de un 1 % y recoge casi todo.",
+ "noticias": [
+  {
+   "titular": "Zelenski avisa de que Rusia prepara nuevos ataques a infraestructuras antes de la tregua de Año Nuevo",
+   "pais": "UKR",
+   "categoria": "guerra",
+   "gravedad": 2,
+   "sorpresa": 0.08
+  },
+  {
+   "titular": "Trump dice que Irán está en su «periodo final» y sugiere un posible ataque a un emplazamiento nuclear",
+   "pais": "IRN",
+   "categoria": "guerra",
+   "gravedad": 4,
+   "sorpresa": 0.08
+  },
+  {
+   "titular": "Dos petroleros alcanzados por proyectiles cerca de Omán al cruzar Ormuz, según UKMTO",
+   "pais": "OMN",
+   "categoria": "ataque_buque",
+   "gravedad": 4,
+   "sorpresa": 0.05
+  },
+  {
+   "titular": "EE. UU. destruye un dron naval supuestamente iraní que minaba el estrecho de Ormuz",
+   "pais": "IRN",
+   "categoria": "guerra",
+   "gravedad": 3,
+   "sorpresa": 0.05
+  },
+  {
+   "titular": "Irán afirma que tres petroleros chocaron con minas en Ormuz; sin confirmar",
+   "pais": "IRN",
+   "categoria": "ruta_cerrada",
+   "gravedad": 5,
+   "sorpresa": 0.02
+  },
+  {
+   "titular": "Ataques rusos provocan nuevos apagones en Ucrania",
+   "pais": "UKR",
+   "categoria": "ataque_red",
+   "gravedad": 2,
+   "sorpresa": 0.02
+  }
+ ]
+}
