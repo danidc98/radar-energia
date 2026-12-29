@@ -5,6 +5,7 @@
   python run.py precios             actualiza cotizaciones
   python run.py estudiar            estudio de dos años y validación del modelo
   python run.py aprender            el motor de Claude reaprende sus pesos
+  python run.py minutos             ¿queda algo en los primeros minutos? (necesita claves de Alpaca)
   python run.py predecir            predicción de hoy (solo antes de abrir) y puntuación de las anteriores
   python run.py servir              abre la app en http://localhost:8000
 """
@@ -18,9 +19,9 @@ def toca(que,ahora=None):
     f=config.DATOS/"marcas.json"; m=json.loads(f.read_text()) if f.exists() else {}; ahora=ahora or datetime.now(timezone.utc); h=(ahora-datetime.fromisoformat(m[que])).total_seconds()/3600 if que in m else 1e9
     noche=ahora.hour>=21 or ahora.hour<8
     if que=="aprender":
-        from radar import motor
+        from radar import motor,recorrido
         import numpy as np
-        nuevo=motor.ESTADO.exists() and int(np.load(motor.ESTADO)["version"])!=motor.carga()["version"]      # categorías nuevas: aprende ya
+        nuevo=motor.ESTADO.exists() and (not recorrido.F.exists() or int(np.load(motor.ESTADO)["version"])!=motor.carga()["version"])      # categorías nuevas: aprende ya
         si=nuevo or (h>=12 and (ahora.hour>=22 or ahora.hour<8))
     elif que=="precios": si=h>=10 and noche or not (config.DATOS/"precios.csv").exists()
     else: si=h>=72 and ahora.weekday()==6
@@ -46,6 +47,8 @@ def main(a):
             except (SystemExit,Exception) as e: print("Pendiente,",n+":",e)
     elif o=="aprender":
         from radar import motor; motor.aprende()
+    elif o=="minutos":
+        from radar import minutos; minutos.estudiar()
     elif o=="predecir":
         from radar import modelo; modelo.predecir()
     elif o=="servir":

@@ -26,6 +26,11 @@ Las categorías y los pesos iniciales se escribieron conociendo parte de 2025-20
 
 **Lectura por API (opcional, se cobra aparte):** guarda `ANTHROPIC_API_KEY` en Settings → Secrets and variables → Actions. Lee de lunes a viernes, de 05 a 20 UTC, si hay noticias de gravedad 3 o más, hasta 24 veces al día (`MAX_CONSULTAS_DIA`).
 
+## Por qué no acertaba la dirección, y qué sí predice
+- **La fuente llega tarde.** Un modelo de texto entrenado con los titulares de GDELT sabe qué hizo el Brent 6-12 horas ANTES (correlación 0,09 en desarrollo, t=7; 0,14 en el examen final, t=6) y nada de las 2 horas siguientes (−0,01 y 0,02).
+- **Recorrido (`radar/recorrido.py`):** cuánto se moverá cada acción en 2 horas. R² 0,53 con datos no vistos, frente a 0,29 de la media reciente. Usa solo precios: las noticias no lo mejoran.
+- **Primeros minutos (`radar/minutos.py`):** estudio con noticias de hora exacta y velas de un minuto. Guarda `ALPACA_KEY` y `ALPACA_SECRET` en Settings → Secrets and variables → Actions y lanza Radar en modo `minutos`. Las reglas de aprobado están escritas en el archivo y se fijaron antes de ver los datos.
+
 ## Bolsa en directo
 En la pestaña **Bolsa**, pega una clave gratuita de https://finnhub.io/register. Se queda en tu navegador; **no la guardes en el repositorio**. Da en directo las acciones de EE. UU. y las cotizaciones en Nueva York de Shell, BP, TotalEnergies, Eni y Equinor. El resto llega con retraso: cada 15 minutos en GitHub, cada minuto con `python run.py servir`. El plan gratuito es para uso personal.
 

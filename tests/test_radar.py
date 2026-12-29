@@ -141,6 +141,31 @@ def test_precios_falsos():
     v=pd.DataFrame([dict(s=s,d="2026-07-08",t=1000+3600*i,o=o,h=o+1,l=o-1,c=o) for s,l in(("SHEL.L",[85,100,101]),("XOM",[100,101,102])) for i,o in enumerate(l)]); dia=pd.DataFrame([dict(s=s,fecha="2026-07-08",o=100.,h=104.,l=80.,c=101.) for s in("SHEL.L","XOM")])
     assert set(I.limpia(v,dia).s)=={"XOM"}
     reg=[dict(t="1970-01-01T00:00:10+00:00",pred=[dict(s=s,lado=1,neto=None) for s in("SHEL.L","XOM")])]; I.puntua(reg,v,1e5,dia); a,b=reg[0]["pred"]; assert a.get("nula") and a["neto"] is None and abs(b["neto"]-.88)<.01,reg
+def test_recorrido():
+    from radar import recorrido as Z
+    g=np.random.default_rng(4); fil=[]
+    for j,s in enumerate(["XOM","IBE.MC","BZ=F"]):
+        c=100.; vv=.004
+        for d in pd.bdate_range("2025-01-01",periods=260):
+            vv=np.exp(.9*np.log(vv)+.1*np.log(.004)+g.normal(0,.25))
+            for h in range(7):
+                o=c; c=o*np.exp(g.normal(0,vv)); fil.append((int((d+pd.Timedelta(hours=14+h)).timestamp()),o,max(o,c)*(1+vv/3),min(o,c)*(1-vv/3),c,str(d.date()),s))
+    v=pd.DataFrame(fil,columns=["t","o","h","l","c","d","s"]); Z.F=Path(tempfile.mkdtemp())/"r.json"; k=Z.aprende(v); assert k["valido"] and 72<=k["dentro80"]<=88 and k["ruido"][0][1]>k["ruido"][-1][1]
+    a,_=Z.ahora(v); assert set(a)=={"XOM","IBE.MC"} and all(l<m<h for m,l,h in a.values())
+    w=Z.base(v); v2=v.copy(); m=v2.t>=v2.t.quantile(.6); v2.loc[m,["h","l","c"]]*=[1.2,.8,1.1]; w2=Z.base(v2); q=w.t<=v.t.quantile(.6); assert np.allclose(w[q][Z.NOM[:4]],w2[w2.t<=v.t.quantile(.6)][Z.NOM[:4]],equal_nan=True)   # sin futuro
+def test_minutos():
+    from radar import minutos as U
+    U.SIM=["XOM","USO"]; g=np.random.default_rng(8); dd=pd.bdate_range("2024-01-01","2026-06-30")
+    def crea(der):
+        vel=[]; no=[]
+        for s in U.SIM:
+            for d in dd:
+                r=g.normal(0,.0004,390); q=g.integers(80,120,390).astype(float); m=int(g.integers(70,250)); z=g.choice([-1,1]); r[m]+=z*.006; q[m:m+3]*=9; r[m+2:m+32]+=z*der/30; c=100*np.exp(np.cumsum(r)); t0=pd.Timestamp(f"{d.date()} 09:30",tz="America/New_York").tz_convert("UTC")
+                vel.append(pd.DataFrame(dict(s=s,t=t0+pd.to_timedelta(np.arange(390),unit="min"),o=np.r_[100,c[:-1]],c=c,v=q))); no.append((t0+pd.Timedelta(minutes=m,seconds=5),("Company wins contract" if z>0 else "Refinery fire reported")+f" {m}",[s])); no.append((t0+pd.Timedelta(minutes=m+3),"Why shares are trading higher",[s]))
+        return pd.concat(vel),pd.DataFrame(no,columns=["t","titular","simbolos"])
+    a=U.analiza(*crea(.006)); assert a["eventos"]==2*len(dd) and a["superado"] and a["metodos"]["texto"]["superado"] and a["metodos"]["ola"]["superado"],a["metodos"]
+    b=U.analiza(*crea(0)); assert not b["superado"],b["metodos"]            # si el salto ya ocurrió entero, no hay ventaja
+    json.dumps(a,default=float)
 def test_calendario():
     import run; tmp=Path(tempfile.mkdtemp()); C.DATOS=tmp; u=timezone.utc; run.config.DATOS=tmp
     from radar import motor as Q; Q.ESTADO=tmp/"m.npz"

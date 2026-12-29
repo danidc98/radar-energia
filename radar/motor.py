@@ -9,7 +9,7 @@ from datetime import datetime,timezone,timedelta
 from math import log1p,erf,sqrt
 import numpy as np,pandas as pd
 from .config import BASE,DATOS,WEB,EMPRESAS,CRITICO,RIESGO
-from . import analisis as A,intradia as I
+from . import analisis as A,intradia as I,recorrido
 UTC=timezone.utc; TIT=DATOS/"titulares"; ESTADO=DATOS/"motor.npz"; EMP=list(EMPRESAS); PAIS=sorted(set(CRITICO)|{p for e in EMPRESAS.values() for p in e["paises"]})
 IP={p:i for i,p in enumerate(PAIS)}; SO=np.array([e["petroleo"] for e in EMPRESAS.values()]); SG=np.array([e["gas"] for e in EMPRESAS.values()])
 EXP=np.array([[e["paises"].get(p,0) for p in PAIS] for e in EMPRESAS.values()]); CR=np.array([CRITICO.get(p,.1) for p in PAIS])
@@ -118,6 +118,7 @@ def aprende(v=None):
     d=lee()
     if not d: raise SystemExit("Aún no hay titulares históricos")
     v=v if v is not None else I.actualiza_velas(); dia=precios.leer() if precios.F.exists() else None; blo=I.lee_bloques(); c=carga(); t,X,y,var,fx=datos(v,d,c,dia,blo); r,z=examina(t,X,y,var,c)
+    recorrido.aprende(v,dia)
     fi=DATOS/"intentos.json"; hist=json.loads(fi.read_text()) if fi.exists() else []; fc=DATOS/"candidata.json"
     if fc.exists():
         try:
@@ -156,7 +157,7 @@ def valida_lectura(j,c,ahora,horas=12):
             if q["categoria"] in c["categorias"] and re.fullmatch("[A-Z]{3}",str(q["pais"])) and 1<=q["gravedad"]<=5 and 0<=q["sorpresa"]<=1: ns.append(q)
         return dict(t=j["t"],resumen=str(j.get("resumen",""))[:500],noticias=ns[:40])
     except Exception as e: print("Lectura descartada:",repr(e)); return None
-def vivo(lectura=None,precio=None,ahora=None):
+def vivo(lectura=None,precio=None,ahora=None,rec=None):
     """Estado actual del motor: % esperado por empresa y de dónde sale. precio: fila de I.tabla con lo último de cada bolsa abierta."""
     ahora=ahora or datetime.now(UTC); c=carga(); ks=list(c["categorias"]); K=len(ks); mu,_=previa(c); m=mu; vol=np.full(len(EMP),1.1); V=None; ent=val=False
     if ESTADO.exists():
@@ -184,7 +185,10 @@ def vivo(lectura=None,precio=None,ahora=None):
             r=precio.loc[s]; co=np.nan_to_num(np.array([1,r.r1h*100,r.rdia*100,r.br1h*100*SO[j]],float))
         x=np.r_[W*SO[j],W*SG[j],D[j],co]; e=float(x@m); sd=sqrt(vol[j]**2+(float(x@V@x) if V is not None else 0)); ap=[(k,float(W[k]*SO[j]*m[k]+W[k]*SG[j]*m[K+k]+D[j,k]*m[2*K+k])) for k in range(K)]
         emp.append(dict(s=s,esperado=round(e,2),bajo=round(e-1.28*sd,2),alto=round(e+1.28*sd,2),prob=round(50*(1+erf(e/sd/sqrt(2)))),inercia=round(float(co@m[3*K:]),2),aporta=[dict(k=ks[k],v=round(q,2)) for k,q in sorted(ap,key=lambda q:-abs(q[1]))[:4] if abs(q)>=.01]))
-    out=dict(t=ahora.isoformat(timespec="seconds"),version=c["version"],entrenado=ent,validado=val,umbral=round(UMBRAL,2),resumen=(lectura or {}).get("resumen",""),lectura=(lectura or {}).get("t"),
+    rx,rk=rec or ({},None)
+    for e in emp:
+        if e["s"] in rx: e["recorrido"]=rx[e["s"]]
+    out=dict(recorrido={k:rk[k] for k in("r2","r2_simple","n","dentro80","valido","ruido","tabla")} if rk else None,t=ahora.isoformat(timespec="seconds"),version=c["version"],entrenado=ent,validado=val,umbral=round(UMBRAL,2),resumen=(lectura or {}).get("resumen",""),lectura=(lectura or {}).get("t"),
       activas=[dict(k=ks[k],nombre=c["categorias"][ks[k]]["nombre"],intensidad=round(float(max(W[k],D[:,k].max())),2),peso=[round(float(m[k+q*K]),3) for q in range(3)],titulares=tit[k]) for k in np.argsort(-np.maximum(W,D.max(0))) if max(W[k],D[:,k].max())>=.2],empresas=sorted(emp,key=lambda e:-e["esperado"]),
       categorias=[dict(k=n,nombre=c["categorias"][n]["nombre"],inicial=[round(float(mu[k+q*K]),3) for q in range(3)],peso=[round(float(m[k+q*K]),3) for q in range(3)],vida=c["categorias"][n]["vida_h"]) for k,n in enumerate(ks)])
     WEB.joinpath("motor.json").write_text(json.dumps(out,ensure_ascii=False)); return out

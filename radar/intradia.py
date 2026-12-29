@@ -235,7 +235,7 @@ def actualizar(nuevas):
     # motor de Claude: pesos aprendidos × intensidad de cada categoría = % esperado
     fl=DATOS/"lectura.json"; lec=motor.valida_lectura(json.loads(fl.read_text()),motor.carga(),ahora) if fl.exists() else None
     if not RIESGO["parada_total"]:
-        o=motor.vivo(lec,ahora_px,ahora); extra["resumen"]=o["resumen"]
+        from . import recorrido; o=motor.vivo(lec,ahora_px,ahora,recorrido.ahora(v,precios.leer() if precios.F.exists() else None)); extra["resumen"]=o["resumen"]
         pred=[q for q in motor.predicciones(o) if abiertas.get(("claude",q["s"]))!=q["lado"]]+pred
     reg.append(dict(t=ahora.isoformat(timespec="seconds"),ids=[n["id"] for n in nuevas],**extra,
         nuevas=[{k:n[k] for k in("id","pais","titulo","url","medio","tipo","gravedad","dir")} for n in sorted(nuevas,key=lambda n:-n["gravedad"])[:25]],pred=pred))
