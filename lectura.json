@@ -1,47 +1,40 @@
 {
- "t": "2026-12-29T15:42:10+00:00",
- "resumen": "Sin novedades confirmadas de la última hora: siguen los ataques a petroleros en Ormuz y el diálogo entre EE. UU. e Irán está atascado. El Brent sube solo un 0,5 %, hasta unos 88,4 dólares, así que el precio parece haberlo recogido ya.",
+ "t": "2026-12-29T16:41:57+00:00",
+ "resumen": "No se han encontrado hechos nuevos de la última hora: siguen los ataques a petroleros en Ormuz y el bloqueo del diálogo entre EE. UU. e Irán. El precio ya lo recoge, con el Brent subiendo solo un 0,4 % hoy.",
  "noticias": [
   {
-   "titular": "Un petrolero se incendia tras impactar un proyectil en Ormuz, según Middle East Eye; hora sin confirmar",
-   "pais": "OMN",
-   "categoria": "ataque_buque",
-   "gravedad": 4,
-   "sorpresa": 0.08
-  },
-  {
-   "titular": "Trump afirma tener «control total» de Ormuz e Irán cuestiona el compromiso de Washington con las negociaciones",
+   "titular": "Irán rechaza el diálogo directo ofrecido por EE. UU. y exige antes levantar sanciones y bloqueo naval",
    "pais": "IRN",
    "categoria": "negociacion",
    "gravedad": 3,
-   "sorpresa": 0.08
+   "sorpresa": 0.05
   },
   {
-   "titular": "Muere un marinero indio en un ataque con dron en plena crisis de Ormuz, según Gulf News",
+   "titular": "Dos petroleros alcanzados cerca de Omán al cruzar Ormuz, según la agencia británica UKMTO; ocurrió el lunes",
    "pais": "OMN",
    "categoria": "ataque_buque",
-   "gravedad": 3,
-   "sorpresa": 0.06
+   "gravedad": 4,
+   "sorpresa": 0.04
   },
   {
-   "titular": "Irán afirma que tres petroleros chocaron con minas en Ormuz; el origen de los daños sigue sin confirmarse",
+   "titular": "La Guardia Revolucionaria iraní afirma que tres petroleros chocaron con minas en Ormuz; sin confirmar",
    "pais": "IRN",
    "categoria": "ruta_cerrada",
    "gravedad": 4,
-   "sorpresa": 0.03
+   "sorpresa": 0.02
   },
   {
-   "titular": "El metanero catarí Bu Samra, de Nakilat, sufrió daños en Ormuz",
-   "pais": "QAT",
-   "categoria": "ataque_buque",
-   "gravedad": 4,
-   "sorpresa": 0.03
-  },
-  {
-   "titular": "El veto europeo al GNL ruso entra en vigor esta semana",
-   "pais": "RUS",
-   "categoria": "sancion_nueva",
+   "titular": "EE. UU. dice haber destruido un dron marítimo iraní sospechoso de colocar minas en Ormuz",
+   "pais": "IRN",
+   "categoria": "guerra",
    "gravedad": 3,
+   "sorpresa": 0.03
+  },
+  {
+   "titular": "El petróleo apenas reacciona al ataque de EE. UU. contra Cuba",
+   "pais": "CUB",
+   "categoria": "guerra",
+   "gravedad": 2,
    "sorpresa": 0.02
   }
  ]
