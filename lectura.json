@@ -1,33 +1,26 @@
 {
- "t": "2026-12-29T08:42:16+00:00",
- "resumen": "Sin hechos nuevos confirmados en la última hora: siguen dominando los ataques a petroleros en Ormuz y el estancamiento entre EE. UU. e Irán. El Brent ya sube algo más de un 1 % y recoge casi todo.",
+ "t": "2026-12-29T09:42:05+00:00",
+ "resumen": "Lo más reciente es la confirmación de Catar de daños en su metanero Bu Samra en Ormuz, con alcance aún sin evaluar; no hay novedades claras de la última hora. El Brent ya sube cerca del 1 % y recoge en gran parte los ataques.",
  "noticias": [
   {
-   "titular": "Zelenski avisa de que Rusia prepara nuevos ataques a infraestructuras antes de la tregua de Año Nuevo",
-   "pais": "UKR",
-   "categoria": "guerra",
+   "titular": "Catar confirma que su metanero Bu Samra fue alcanzado por objetos no identificados en Ormuz; daños sin evaluar",
+   "pais": "OMN",
+   "categoria": "ataque_buque",
+   "gravedad": 4,
+   "sorpresa": 0.12
+  },
+  {
+   "titular": "La reserva estratégica de crudo de EE. UU. cae a su nivel más bajo registrado",
+   "pais": "USA",
+   "categoria": "inventario_baja",
    "gravedad": 2,
    "sorpresa": 0.08
   },
   {
-   "titular": "Trump dice que Irán está en su «periodo final» y sugiere un posible ataque a un emplazamiento nuclear",
-   "pais": "IRN",
-   "categoria": "guerra",
-   "gravedad": 4,
-   "sorpresa": 0.08
-  },
-  {
-   "titular": "Dos petroleros alcanzados por proyectiles cerca de Omán al cruzar Ormuz, según UKMTO",
+   "titular": "El petróleo sube cerca del 1 % por los ataques a buques en Ormuz",
    "pais": "OMN",
-   "categoria": "ataque_buque",
-   "gravedad": 4,
-   "sorpresa": 0.05
-  },
-  {
-   "titular": "EE. UU. destruye un dron naval supuestamente iraní que minaba el estrecho de Ormuz",
-   "pais": "IRN",
-   "categoria": "guerra",
-   "gravedad": 3,
+   "categoria": "precio_sube",
+   "gravedad": 2,
    "sorpresa": 0.05
   },
   {
@@ -38,7 +31,14 @@
    "sorpresa": 0.02
   },
   {
-   "titular": "Ataques rusos provocan nuevos apagones en Ucrania",
+   "titular": "Dos petroleros alcanzados por proyectiles cerca de Omán al cruzar Ormuz, según UKMTO",
+   "pais": "OMN",
+   "categoria": "ataque_buque",
+   "gravedad": 4,
+   "sorpresa": 0.02
+  },
+  {
+   "titular": "Ataques rusos dejan cuatro muertos en Ucrania y apagones en Kiev",
    "pais": "UKR",
    "categoria": "ataque_red",
    "gravedad": 2,
