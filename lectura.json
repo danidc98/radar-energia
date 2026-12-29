@@ -1,48 +1,5 @@
-{
- "t": "2026-12-29T11:42:13+00:00",
- "resumen": "No se han encontrado noticias relevantes de la última hora: siguen dominando los ataques a buques en Ormuz ya conocidos. El Brent sube cerca del 1 % y el precio ya parece recogerlos en gran parte.",
- "noticias": [
-  {
-   "titular": "Medios informan de una fuerte subida del gas en Europa tras el ataque en el estrecho de Ormuz",
-   "pais": "QAT",
-   "categoria": "precio_sube",
-   "gravedad": 3,
-   "sorpresa": 0.1
-  },
-  {
-   "titular": "Ataques rusos en Ucrania dejan 4 muertos y nuevos apagones en Kiev",
-   "pais": "UKR",
-   "categoria": "ataque_red",
-   "gravedad": 2,
-   "sorpresa": 0.08
-  },
-  {
-   "titular": "El Brent mantiene una subida cercana al 1 % por los ataques a buques en Ormuz",
-   "pais": "OMN",
-   "categoria": "precio_sube",
-   "gravedad": 2,
-   "sorpresa": 0.03
-  },
-  {
-   "titular": "Metanero catarí alcanzado por objetos no identificados en Ormuz",
-   "pais": "OMN",
-   "categoria": "ataque_buque",
-   "gravedad": 4,
-   "sorpresa": 0.03
-  },
-  {
-   "titular": "Las conversaciones entre EE. UU. e Irán siguen estancadas, según la prensa financiera",
-   "pais": "IRN",
-   "categoria": "guerra",
-   "gravedad": 2,
-   "sorpresa": 0.03
-  },
-  {
-   "titular": "Irán afirma que tres petroleros chocaron con minas en Ormuz; sin confirmar",
-   "pais": "IRN",
-   "categoria": "ruta_cerrada",
-   "gravedad": 5,
-   "sorpresa": 0.02
-  }
- ]
-}
+{"t":"2026-12-29T12:42:13+00:00","resumen":"Sin hechos nuevos confirmados en la última hora: siguen dominando los ataques a buques en Ormuz y la subida del gas europeo, ya recogidos en buena parte por el precio. El Brent modera su avance al 0,2 % según los datos de la app, a la espera de los inventarios del API de esta noche.","noticias":[
+{"titular":"Medios elevan a dos los metaneros alcanzados cerca de Ormuz; el gas europeo sube con fuerza","pais":"OMN","categoria":"ataque_buque","gravedad":4,"sorpresa":0.08},
+{"titular":"Irán afirma que varios petroleros chocaron con minas en Ormuz; el centro marítimo JMIC no lo ha verificado","pais":"IRN","categoria":"ruta_cerrada","gravedad":4,"sorpresa":0.02},
+{"titular":"Irán exige el fin del bloqueo naval y alivio de sanciones para negociar con EE. UU.","pais":"IRN","categoria":"guerra","gravedad":2,"sorpresa":0.03},
+{"titular":"Ataques rusos en Ucrania dejan 4 muertos y nuevos apagones en Kiev","pais":"UKR","categoria":"ataque_red","gravedad":2,"sorpresa":0.02}]}
