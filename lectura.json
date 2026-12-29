@@ -1,48 +1,48 @@
 {
- "t": "2026-12-29T14:42:02+00:00",
- "resumen": "No he encontrado sucesos nuevos de la última hora: lo principal sigue siendo Ormuz, con el metanero catarí Bu Samra dañado y la versión iraní de tres petroleros alcanzados por minas. Ambas noticias son de esta mañana o anteriores y el precio ya ha tenido tiempo de recogerlas.",
+ "t": "2026-12-29T15:42:10+00:00",
+ "resumen": "Sin novedades confirmadas de la última hora: siguen los ataques a petroleros en Ormuz y el diálogo entre EE. UU. e Irán está atascado. El Brent sube solo un 0,5 %, hasta unos 88,4 dólares, así que el precio parece haberlo recogido ya.",
  "noticias": [
   {
-   "titular": "La naviera catarí Nakilat confirma daños en su metanero Bu Samra por objetos no identificados en Ormuz",
-   "pais": "QAT",
-   "categoria": "ataque_buque",
-   "gravedad": 4,
-   "sorpresa": 0.08
-  },
-  {
-   "titular": "Irán afirma que tres petroleros chocaron con minas en Ormuz; el origen de los daños no está confirmado",
-   "pais": "IRN",
-   "categoria": "ruta_cerrada",
-   "gravedad": 4,
-   "sorpresa": 0.08
-  },
-  {
-   "titular": "Dos petroleros alcanzados cerca de Omán el lunes por proyectiles desconocidos, según UKMTO",
+   "titular": "Un petrolero se incendia tras impactar un proyectil en Ormuz, según Middle East Eye; hora sin confirmar",
    "pais": "OMN",
    "categoria": "ataque_buque",
    "gravedad": 4,
-   "sorpresa": 0.02
+   "sorpresa": 0.08
   },
   {
-   "titular": "El veto europeo al GNL ruso entra en vigor esta semana con las reservas de gas en mínimos de cinco años",
+   "titular": "Trump afirma tener «control total» de Ormuz e Irán cuestiona el compromiso de Washington con las negociaciones",
+   "pais": "IRN",
+   "categoria": "negociacion",
+   "gravedad": 3,
+   "sorpresa": 0.08
+  },
+  {
+   "titular": "Muere un marinero indio en un ataque con dron en plena crisis de Ormuz, según Gulf News",
+   "pais": "OMN",
+   "categoria": "ataque_buque",
+   "gravedad": 3,
+   "sorpresa": 0.06
+  },
+  {
+   "titular": "Irán afirma que tres petroleros chocaron con minas en Ormuz; el origen de los daños sigue sin confirmarse",
+   "pais": "IRN",
+   "categoria": "ruta_cerrada",
+   "gravedad": 4,
+   "sorpresa": 0.03
+  },
+  {
+   "titular": "El metanero catarí Bu Samra, de Nakilat, sufrió daños en Ormuz",
+   "pais": "QAT",
+   "categoria": "ataque_buque",
+   "gravedad": 4,
+   "sorpresa": 0.03
+  },
+  {
+   "titular": "El veto europeo al GNL ruso entra en vigor esta semana",
    "pais": "RUS",
    "categoria": "sancion_nueva",
    "gravedad": 3,
-   "sorpresa": 0.03
-  },
-  {
-   "titular": "El ataque de EE. UU. a Cuba apenas afecta al suministro y el petróleo devuelve la subida inicial",
-   "pais": "CUB",
-   "categoria": "guerra",
-   "gravedad": 2,
-   "sorpresa": 0.03
-  },
-  {
-   "titular": "Cortes eléctricos de emergencia en Odesa y alrededores, según DTEK y Ukrenergo",
-   "pais": "UKR",
-   "categoria": "ataque_red",
-   "gravedad": 2,
-   "sorpresa": 0.03
+   "sorpresa": 0.02
   }
  ]
 }
