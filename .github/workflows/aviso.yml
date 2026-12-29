@@ -1,0 +1,11 @@
+name: Aviso de lectura
+# Cuando Claude sube una lectura a la rama «claude», pone en marcha Radar al momento, sin esperar al horario de GitHub.
+on:
+  push: {branches: [claude]}
+permissions: {actions: write}
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run radar.yml --ref main -f modo=escuchar -R "$GITHUB_REPOSITORY"
+        env: {GH_TOKEN: "${{ github.token }}"}

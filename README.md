@@ -6,7 +6,7 @@ Mapa mundial de noticias de energía, análisis propio con dinero ficticio y un 
 1. Sube esta carpeta a un repositorio.
 2. **Settings → Pages → Source: GitHub Actions**.
 3. **Actions → Radar → Run workflow → `historico`**. Descarga dos años de noticias (unos 70.000 ficheros). Tiene un límite de unas 5 horas; si queda algo pendiente, vuelve a lanzarlo y continúa donde lo dejó. Al terminar entrena y valida el modelo.
-4. Desde entonces escucha y **predice cada 15 minutos con las noticias recién llegadas** (GitHub a veces se retrasa). Además hace una predicción diaria a las 06 UTC de lunes a viernes, puntúa tras el cierre y repite la validación cada domingo.
+4. Desde entonces **predice cada vez que Claude sube una lectura** (de lunes a viernes, cada hora). El horario propio de GitHub es solo un refuerzo: está puesto cada 15 minutos, pero se salta la mayoría. Además hace una predicción diaria a las 06 UTC de lunes a viernes, puntúa tras el cierre y repite la validación cada domingo.
 
 ## El motor de Claude (predictor principal)
 `noticia → categoría → intensidad (0-3) → pesos → % esperado de cada empresa en 2 horas`
@@ -19,6 +19,8 @@ Mapa mundial de noticias de energía, análisis propio con dinero ficticio y un 
 Formato de la lectura:
 
     {"t": "2026-12-29T07:40:00+00:00", "resumen": "…", "noticias": [{"titular": "…", "pais": "IRQ", "categoria": "ataque_buque", "gravedad": 4, "sorpresa": 0.6}]}
+
+**Resultado del 29-12-2026 (dos años reales):** sin ventaja. +0,013 % por operación (entre −0,20 % y +0,25 %), peor que mirar solo el precio e igual que con noticias de otra semana. Una versión anterior parecía ganar un 0,23 % por operación, pero venía de aperturas falsas de Yahoo en Shell y BP; `intradia.limpia` las descarta.
 
 Las categorías y los pesos iniciales se escribieron conociendo parte de 2025-2026, así que el examen histórico es algo optimista. El juez definitivo es el marcador en vivo.
 

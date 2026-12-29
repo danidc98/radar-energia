@@ -88,6 +88,13 @@ def reacciones(t):
             if len(q)>=10:
                 m=q.y.mean()-g.y.mean(); out.append(dict(tipo=tp,s=s,n=len(q),media=round(m*100,2),sube=round((q.y>0).mean()*100),t=round(float(m/(q.y.std()/len(q)**.5+1e-9)),1)))
     return sorted(out,key=lambda r:-abs(r["t"]))
+def limpia(v,diario):
+    """Quita los días-empresa cuyas velas horarias no cuadran con el dato diario. Yahoo da a veces aperturas falsas
+    (Shell, junio y julio de 2026) que crean ganancias imposibles."""
+    if diario is None: return v
+    q=v.merge(diario.rename(columns={"fecha":"d","o":"od","h":"hd","l":"ld"})[["s","d","od","hd","ld"]],on=["s","d"],how="left"); pri=q.t==q.groupby(["s","d"]).t.transform("min")
+    malo=(pri&((q.o/q.od-1).abs()>.003))|(q.o>q.hd*1.002)|(q.o<q.ld*.998)|(q.c>q.hd*1.002)|(q.c<q.ld*.998); m=set(zip(q.s[malo&(q.s!="BZ=F")],q.d[malo&(q.s!="BZ=F")]))
+    return v[[k not in m for k in zip(v.s,v.d)]] if m else v
 PREC=["r1h","rdia","rayer","vol","br1h","br1d","hora","petroleo","gas"]+DIAR
 NOT=[f"{t}_{h}" for t in FUERTES for h in("1h","4h")]+["propia_"+t for t in("guerra","ataque_infra","sanciones","desescalada")]+["choque"]
 def tabla(v,x,vivo=None,diario=None):
@@ -145,7 +152,7 @@ def resumen(v):
 def estudiar():
     x=lee_bloques()
     if x is None: raise SystemExit("Aún no hay histórico por bloques")
-    v=actualiza_velas(True); dia=precios.leer() if precios.F.exists() else None; t=tabla(v,x,diario=dia); con=avanza(t,PREC+NOT); a=resumen(con); b=resumen(avanza(t,PREC)); c=resumen(con.assign(lado=1))
+    v=actualiza_velas(True); dia=precios.leer() if precios.F.exists() else None; t=tabla(limpia(v,dia),x,diario=dia); t=t[t.t>=x.index[0].timestamp()+25*86400]; con=avanza(t,PREC+NOT); a=resumen(con); b=resumen(avanza(t,PREC)); c=resumen(con.assign(lado=1))
     req=[["Al menos 200 operaciones con datos no vistos",a["operaciones"]>=200],["Gana dinero después de costes",a["media"]>0],
       ["No se explica por azar",bool(a["ic"] and a["ic"][0]>0)],["Las noticias mejoran a mirar solo el precio",a["media"]>b["media"] or b["operaciones"]==0],["Mejora a comprar siempre",a["media"]>c["media"]]]
     r=dict(generado=str(datetime.now(UTC).date()),desde=str(con.d.min()),hasta=str(con.d.max()),requisitos=[[n,bool(q)] for n,q in req],validado=all(bool(q) for _,q in req),con=a,sin=b,siempre=c,reacciones=reacciones(t)[:40],cobertura=cobertura(v,x,dia))
@@ -166,24 +173,32 @@ def reglas(ns):
     return out
 
 # ---------- cada actualización ----------
-def puntua(reg,v,ahora):
+def puntua(reg,v,ahora,diario=None):
     if v is None: return
+    ofi=diario.set_index(["s","fecha"]).o if diario is not None else None
     por={s:g.sort_values("t") for s,g in v.groupby("s")}
     for a in reg:
         t0=datetime.fromisoformat(a["t"]).timestamp()
         for q in a["pred"]:
-            if q.get("neto") is not None or q["s"] not in por: continue
+            if q.get("neto") is not None or q.get("nula") or q["s"] not in por: continue
             g=por[q["s"]]; f=g[g.t>=t0]                       # entra en la primera vela que ABRE después de predecir
             if not len(f): continue
-            e=f.iloc[0]; q["entrada"]=round(float(e.o),3); q["t_entrada"]=int(e.t); w=f[f.d==e.d].head(VELAS); fin=e.t+3600*VELAS
+            e=f.iloc[0]
+            if e.t==g[g.d==e.d].t.iloc[0] and ofi is not None:      # entrada en la apertura: espera al precio oficial del día y descarta los falsos
+                k=(q["s"],e.d)
+                if k not in ofi.index:
+                    if ahora-e.t>4*86400: q["nula"]=True
+                    continue
+                if abs(e.o/ofi[k]-1)>.003: q["nula"]=True; continue
+            q["entrada"]=round(float(e.o),3); q["t_entrada"]=int(e.t); w=f[f.d==e.d].head(VELAS); fin=e.t+3600*VELAS
             if len(w)==VELAS and ahora>=fin or ahora>e.t+3600*10:
                 u=w.iloc[-1]; q["real"]=round((u.c/e.o-1)*100,2); q["salida"]=round(float(u.c),3); q["neto"]=round((q["lado"]*(u.c/e.o-1)-RIESGO["coste"])*100,2)
 def actualizar(nuevas):
     """nuevas: fichas de titulares llegados en esta pasada."""
     from . import motor
     ahora=datetime.now(UTC); ts=ahora.timestamp(); reg=json.loads(REG.read_text()) if REG.exists() else []
-    v=actualiza_velas(); puntua(reg,v,ts); f=WEB/"intradia.json"; val=f.exists() and json.loads(f.read_text())["validado"]
-    abiertas={(q["metodo"],q["s"]):q["lado"] for a in reg for q in a["pred"] if q.get("neto") is None}; pred=[]
+    v=actualiza_velas(); puntua(reg,v,ts,precios.leer() if precios.F.exists() else None); f=WEB/"intradia.json"; val=f.exists() and json.loads(f.read_text())["validado"]
+    abiertas={(q["metodo"],q["s"]):q["lado"] for a in reg for q in a["pred"] if q.get("neto") is None and not q.get("nula")}; pred=[]
     vistos={i for a in reg[-200:] for i in a["ids"]}; nuevas=[n for n in nuevas if n["id"] not in vistos]
     if nuevas and not RIESGO["parada_total"]:
         for s,(p,ids) in reglas(nuevas).items():

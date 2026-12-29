@@ -1,7 +1,7 @@
 name: Radar
 on:
   schedule:
-    - cron: "6,21,36,51 * * * *"   # escucha y predice cada 15 minutos (GitHub puede retrasarla)
+    - cron: "6,21,36,51 * * * *"   # de relleno: GitHub se salta muchas. Lo fiable es aviso.yml
   workflow_dispatch:
     inputs:
       modo: {description: "Qué hacer", type: choice, default: escuchar, options: [escuchar, historico, estudiar]}
@@ -11,7 +11,7 @@ jobs:
   radar:
     runs-on: ubuntu-latest
     timeout-minutes: 350
-    environment: {name: github-pages, url: "${{ steps.pub.outputs.page_url }}"}
+    environment: {name: github-pages, url: "${{ steps.pub1.outputs.page_url || steps.pub2.outputs.page_url }}"}
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       MODELO_ANALISTA: ${{ vars.MODELO_ANALISTA }}
@@ -37,9 +37,7 @@ jobs:
         run: python run.py historico 290
       - run: python run.py escuchar
       - name: Precios (de madrugada, tras el cierre y al estudiar)
-        run: |
-          H=$(date -u +%H)
-          if [ "$MODO" != escuchar ] || [ ! -f datos/precios.csv ] || [ "$H" = 04 ] || [ "$H" = 22 ]; then python run.py precios || true; fi
+        run: if [ "$MODO" != escuchar ]; then python run.py precios || true; else python run.py precios --si-toca || true; fi
       - name: Estudio y validación (domingos o a petición)
         run: |
           if [ "$MODO" != escuchar ]; then python run.py estudiar || echo "Todavía faltan datos"; else python run.py estudiar --si-toca || echo "Todavía faltan datos"; fi
@@ -58,5 +56,12 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: {path: site}
-      - id: pub
+      # GitHub a veces no encuentra el paquete recién subido: segundo intento
+      - id: pub1
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.pub1.outcome == 'failure'
+        run: sleep 45
+      - id: pub2
+        if: steps.pub1.outcome == 'failure'
         uses: actions/deploy-pages@v4

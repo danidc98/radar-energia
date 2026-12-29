@@ -45,8 +45,10 @@ def publicar(f):
     else: raise SystemExit("Solo lectura.json o candidata.json")
     c=rama("claude"); ar={}
     for l in (git("ls-tree",c) if c else "").splitlines(): x,nom=l.split("\t"); ar[nom]=x.split()[2]
-    ar[n]=git("hash-object","-w",str(p)).strip(); ar={k:h for k,h in ar.items() if k in("lectura.json","candidata.json")}
-    t=git("mktree",entrada="".join(f"100644 blob {h}\t{k}\n" for k,h in sorted(ar.items()))).strip()
+    ar[n]=git("hash-object","-w",str(p)).strip(); sube({k:h for k,h in ar.items() if k in("lectura.json","candidata.json")},c,n,ah)
+def sube(ar,c,n,ah):
+    # la rama lleva también .github: así cada subida avisa a la app (aviso.yml)
+    gh=git("rev-parse","HEAD:.github").strip(); t=git("mktree",entrada=f"040000 tree {gh}\t.github\n"+"".join(f"100644 blob {h}\t{k}\n" for k,h in sorted(ar.items()))).strip()
     k=git("-c","user.name=Claude","-c","user.email=noreply@anthropic.com","commit-tree",t,*(["-p",c] if c else []),"-m",f"{n} {ah.isoformat(timespec='minutes')}").strip()
     git("push","-q","origin",f"{k}:refs/heads/claude"); print("Subido a la rama claude:",n)
 if __name__=="__main__":

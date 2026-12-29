@@ -40,11 +40,15 @@ def revisa(c):
     for k,x in c["categorias"].items():
         assert re.fullmatch(r"[a-z_]{3,30}",k) and len(x["patron"])<900 and .5<=x["vida_h"]<=72 and .01<=x["duda"]<=.5 and all(abs(x[z])<=.5 for z in("petroleo","gas","directo")),k
         re.compile(x["patron"])
+    for z in (c.get("filtro") or {}).values(): assert len(z)<2500; re.compile(z)
     return c
 def clasificador(c):
-    ks=list(c["categorias"]); ps=[re.compile(r"\b(?:"+c["categorias"][k]["patron"]+")") for k in ks]; memo={}
+    """Categoría de un titular: -1 si es relevante pero no encaja en ninguna, -2 si no tiene que ver con la energía."""
+    ks=list(c["categorias"]); ps=[re.compile(r"\b(?:"+c["categorias"][k]["patron"]+")") for k in ks]; memo={}; fi=c.get("filtro") or {}
+    si,no=(re.compile(r"\b(?:"+fi[z]+")") if fi.get(z) else None for z in("si","no"))
     def f(t):
-        if t not in memo: l=A.llano(t); memo[t]=next((i for i,p in enumerate(ps) if p.search(l)),-1)
+        if t not in memo:
+            l=A.llano(t); memo[t]=-2 if (si and not si.search(l)) or (no and no.search(l)) else next((i for i,p in enumerate(ps) if p.search(l)),-1)
         return memo[t]
     return ks,f
 
@@ -58,7 +62,9 @@ def intensidades(d,c):
         if i is None: continue
         hay[i]=True
         for p,t,m,gs in l:
-            w=min(1.5,log1p(m)/3)*(1.3 if gs<=-9 else 1); tot[i]+=w; k=cl(t)
+            k=cl(t)
+            if k==-2: continue
+            w=min(1.5,log1p(m)/3)*(1.3 if gs<=-9 else 1); tot[i]+=w
             if k>=0: j=IP.get(p); M[i,0,k]+=w*(CR[j] if j is not None else .1); 
             if k>=0 and j is not None: M[i,1:,k]+=w*EXP[:,j]
     M[~hay]=np.nan; tot[~hay]=np.nan; X=np.zeros_like(M)
@@ -83,7 +89,7 @@ def ajusta(X,y,var,edad,c):
 
 # ---------- examen y aprendizaje ----------
 def datos(v,d,c,diario=None,bloques=None):
-    t=I.tabla(v,bloques if bloques is not None else I.lee_bloques(),diario=diario).dropna(subset=["y","vol"]).reset_index(drop=True); g,W,D=intensidades(d,c)
+    t=I.tabla(I.limpia(v,diario),bloques if bloques is not None else I.lee_bloques(),diario=diario).dropna(subset=["y","vol"]); t=t[t.t>=pd.Timestamp(min(d)).timestamp()+25*86400].reset_index(drop=True); g,W,D=intensidades(d,c)   # solo desde que hay noticias con que comparar
     X=filas(t,g,W,D); y=np.clip(t.y.values*100,-8,8); var=np.maximum(t.vol.values*100,.15)**2*I.VELAS; return t,X,y,var,(g,W,D)
 def examina(t,X,y,var,c):
     """Aprende con el pasado, predice el mes siguiente, avanza."""
@@ -96,9 +102,16 @@ def examina(t,X,y,var,c):
         r["mejora"]=round(float(1-((z.yy-p)**2).sum()/(z.yy**2).sum())*100,3); r["relacion"]=round(float(np.corrcoef(p,z.yy)[0,1]),3) if p.std()>0 else 0; return r
     ap=nota(z.p); ini=nota(z.p0); siempre=I.resumen(z.assign(lado=1))
     return dict(aprendido=ap,inicial=ini,siempre=siempre,desde=str(z.d.min()),hasta=str(z.d.max())),z
+def controles(r,z,t,X,y,var,c,fx,semanas=(5,8,11,14,17,20)):
+    """Intenta desmontar el resultado: sin noticias, con las noticias de otra fecha y sin sus 5 mejores días."""
+    K=len(c["categorias"]); X0=X.copy(); X0[:,:3*K]=0; r["solo_precio"]=examina(t,X0,y,var,c)[0]["aprendido"]; g,W,D=fx
+    r["placebos"]=[float(examina(t,filas(t,g,np.roll(W,s*336,0),np.roll(D,s*336,0)),y,var,c)[0]["aprendido"]["media"]) for s in semanas]
+    o=I.sin_solape(z.assign(lado=np.where(abs(z.p)>=UMBRAL,np.sign(z.p),0).astype(int))).copy(); o["neto"]=(o.lado*o.y-RIESGO["coste"])*100
+    dias=o.groupby("d").neto.sum().sort_values(ascending=False).index[:5] if len(o) else []; q=o[~o.d.isin(dias)]; r["sin5"]=round(float(q.neto.mean()),3) if len(q) else 0.; return r
 def requisitos(r):
     a=r["aprendido"]; return [["Al menos 200 operaciones con datos no vistos",a["operaciones"]>=200],["Gana dinero después de costes",a["media"]>0],["No se explica por azar",bool(a["ic"] and a["ic"][0]>0)],
-      ["Acierta el % mejor que decir «no se moverá»",a["mejora"]>0],["Aprender mejora los pesos iniciales de Claude",a["mejora"]>r["inicial"]["mejora"]],["Mejora a comprar siempre",a["media"]>r["siempre"]["media"]]]
+      ["Acierta el % mejor que decir «no se moverá»",a["mejora"]>0],["Mejora a comprar siempre",a["media"]>r["siempre"]["media"]],
+      ["Las noticias aportan: gana más que mirando solo el precio",a["media"]>r["solo_precio"]["media"]],["Importa la fecha: gana más que con noticias de otra semana",a["media"]>max(r["placebos"])],["No depende de sus 5 mejores días",r["sin5"]>0]]
 def aprende(v=None):
     """Reaprende con todo el histórico y, si Claude ha propuesto otra versión de categorías, la enfrenta a la actual."""
     from . import precios
@@ -114,12 +127,13 @@ def aprende(v=None):
                 hist.append(dict(version=q["version"],fecha=str(datetime.now(UTC).date()),nota=str(q.get("nota",""))[:300],mejora=b["mejora"],antes=a["mejora"],adoptada=bool(gana)))
                 if gana: (DATOS/"categorias.json").write_text(json.dumps(q,ensure_ascii=False)); c,t,X,y,var,fx,r,z=q,t2,X2,y2,var2,fx2,r2,z2
         except Exception as e: print("Candidata descartada:",repr(e))
-    fi.write_text(json.dumps(hist,ensure_ascii=False)); dias=np.sort(t.d.unique()); m,V=ajusta(X,y,var,len(dias)-np.searchsorted(dias,t.d.values),c); mu,_=previa(c); ks=list(c["categorias"]); K=len(ks); sd=np.sqrt(np.diag(V))
+    r=controles(r,z,t,X,y,var,c,fx); fi.write_text(json.dumps(hist,ensure_ascii=False)); dias=np.sort(t.d.unique()); m,V=ajusta(X,y,var,len(dias)-np.searchsorted(dias,t.d.values),c); mu,_=previa(c); ks=list(c["categorias"]); K=len(ks); sd=np.sqrt(np.diag(V))
     vol=t.groupby("s").vol.last().reindex(EMP)*100*sqrt(I.VELAS); req=requisitos(r); val=all(q[1] for q in req)
     np.savez(ESTADO,m=m,V=V,vol=vol.fillna(1).values,version=c["version"],val=val); g,W,D=fx; cat=[]; ej={}; otros={}; cl=clasificador(c)[1]
     for h in sorted(d)[-48*30:]:
         for p,ti,me,gs in d[h]:
-            k=cl(ti); (ej.setdefault(k,{}) if k>=0 else otros)[ti]=me
+            k=cl(ti)
+            if k>-2: (ej.setdefault(k,{}) if k>=0 else otros)[ti]=me
     dd=pd.Series(g.strftime("%Y-%m-%d"))
     for k,n in enumerate(ks): cat.append(dict(k=n,nombre=c["categorias"][n]["nombre"],inicial=[round(float(mu[k+j*K]),3) for j in range(3)],peso=[round(float(m[k+j*K]),3) for j in range(3)],duda=round(float(sd[k]),3),dias=int(dd[W[:,k]>1].nunique()),ejemplos=[a for a,_ in sorted(ej.get(k,{}).items(),key=lambda q:-q[1])[:3]]))
     # fallos gordos: para que Claude los estudie en su revisión

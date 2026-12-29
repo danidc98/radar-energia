@@ -16,7 +16,14 @@ def toca(que,ahora=None):
     """¿Queda pendiente la tarea periódica? No depende de que GitHub arranque puntual."""
     from datetime import datetime,timezone
     f=config.DATOS/"marcas.json"; m=json.loads(f.read_text()) if f.exists() else {}; ahora=ahora or datetime.now(timezone.utc); h=(ahora-datetime.fromisoformat(m[que])).total_seconds()/3600 if que in m else 1e9
-    si=(h>=12 and (ahora.hour>=22 or ahora.hour<5)) if que=="aprender" else (h>=72 and ahora.weekday()==6)
+    noche=ahora.hour>=21 or ahora.hour<8
+    if que=="aprender":
+        from radar import motor
+        import numpy as np
+        nuevo=motor.ESTADO.exists() and int(np.load(motor.ESTADO)["version"])!=motor.carga()["version"]      # categorías nuevas: aprende ya
+        si=nuevo or (h>=12 and (ahora.hour>=22 or ahora.hour<8))
+    elif que=="precios": si=h>=10 and noche or not (config.DATOS/"precios.csv").exists()
+    else: si=h>=72 and ahora.weekday()==6
     if si: m[que]=ahora.isoformat(); f.write_text(json.dumps(m))
     return si
 def main(a):

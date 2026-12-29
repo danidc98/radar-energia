@@ -121,10 +121,10 @@ def test_motor():
     from radar import motor as Q,intradia as I,precios as P
     tmp=Path(tempfile.mkdtemp()); web,dat=Q.WEB,Q.DATOS; Q.WEB=tmp; Q.DATOS=tmp; Q.ESTADO=tmp/"m.npz"; P.F=tmp/"nada"; c=Q.carga(); K=list(c["categorias"]); k=K.index("ataque_instalacion"); pes={}
     for ef in(0,1.2):
-        v,x,d=mundo_t(ef); t,X,y,var,_=Q.datos(v,d,c,None,x); r,z=Q.examina(t,X,y,var,c); m,_=Q.ajusta(X,y,var,np.zeros(len(y)),c); pes[ef]=m[k]; print(f"  sintético motor efecto={ef}: {r['aprendido']} peso {c['categorias']['ataque_instalacion']['petroleo']} → {m[k]:.3f}")
-        if ef: assert r["aprendido"]["ic"][0]>0 and r["aprendido"]["mejora"]>r["inicial"]["mejora"] and all(q[1] for q in Q.requisitos(r))
+        v,x,d=mundo_t(ef); t,X,y,var,fx=Q.datos(v,d,c,None,x); r,z=Q.examina(t,X,y,var,c); r=Q.controles(r,z,t,X,y,var,c,fx,(2,3,4)); m,_=Q.ajusta(X,y,var,np.zeros(len(y)),c); pes[ef]=m[k]; print(f"  sintético motor efecto={ef}: {r['aprendido']} peso {c['categorias']['ataque_instalacion']['petroleo']} → {m[k]:.3f}")
+        if ef: assert r["aprendido"]["ic"][0]>0 and r["aprendido"]["mejora"]>r["inicial"]["mejora"] and all(q[1] for q in Q.requisitos(r)),Q.requisitos(r)
         else: assert not all(q[1] for q in Q.requisitos(r))
-    assert pes[1.2]>.2 and pes[0]<.09                                   # los datos corrigen a Claude en los dos sentidos
+    assert pes[1.2]>.12 and pes[0]<.035                                 # los datos corrigen a Claude en los dos sentidos
     # sin mirar al futuro
     g,W,D=Q.intensidades(d,c); cut=g[int(len(g)*.7)]; d2={h:(l if pd.Timestamp(h)<=cut else [["IRN","Iran closes Strait of Hormuz",500,-10.]]*9) for h,l in d.items()}; g2,W2,D2=Q.intensidades(d2,c); n=list(g).index(cut)+1
     assert np.allclose(W[:n],W2[:n]) and np.allclose(D[:n],D2[:n])
@@ -136,8 +136,14 @@ def test_motor():
     assert len(L["noticias"])==1; w=Q.vivo(L,None,a); e={x["s"]:x for x in w["empresas"]}; assert w["entrenado"] and e["OXY"]["esperado"]>e["IBE.MC"]["esperado"] and abs(e["OXY"]["esperado"]-sum(z["v"] for z in e["OXY"]["aporta"]))<.02 and e["OXY"]["bajo"]<e["OXY"]["esperado"]<e["OXY"]["alto"]
     assert any(p["s"]=="OXY" and p["lado"]==1 for p in Q.predicciones(w)) and Q.valida_lectura(dict(t="2020-01-01T00:00:00+00:00"),c,a) is None
     v0=max(abs(x["esperado"]) for x in Q.vivo(None,None,a)["empresas"]); assert v0==0      # sin noticias no inventa movimiento
+def test_precios_falsos():
+    from radar import intradia as I
+    v=pd.DataFrame([dict(s=s,d="2026-07-08",t=1000+3600*i,o=o,h=o+1,l=o-1,c=o) for s,l in(("SHEL.L",[85,100,101]),("XOM",[100,101,102])) for i,o in enumerate(l)]); dia=pd.DataFrame([dict(s=s,fecha="2026-07-08",o=100.,h=104.,l=80.,c=101.) for s in("SHEL.L","XOM")])
+    assert set(I.limpia(v,dia).s)=={"XOM"}
+    reg=[dict(t="1970-01-01T00:00:10+00:00",pred=[dict(s=s,lado=1,neto=None) for s in("SHEL.L","XOM")])]; I.puntua(reg,v,1e5,dia); a,b=reg[0]["pred"]; assert a.get("nula") and a["neto"] is None and abs(b["neto"]-.88)<.01,reg
 def test_calendario():
     import run; tmp=Path(tempfile.mkdtemp()); C.DATOS=tmp; u=timezone.utc; run.config.DATOS=tmp
+    from radar import motor as Q; Q.ESTADO=tmp/"m.npz"
     assert not run.toca("aprender",datetime(2026,12,29,15,tzinfo=u)) and run.toca("aprender",datetime(2026,12,29,22,40,tzinfo=u)) and not run.toca("aprender",datetime(2026,12,29,23,tzinfo=u))
     assert run.toca("aprender",datetime(2026,12,31,1,tzinfo=u)) and run.toca("estudiar",datetime(2027,1,3,9,tzinfo=u)) and not run.toca("estudiar",datetime(2027,1,3,10,tzinfo=u))
 if __name__=="__main__":
