@@ -1,5 +1,48 @@
-{"t":"2026-12-29T12:42:13+00:00","resumen":"Sin hechos nuevos confirmados en la última hora: siguen dominando los ataques a buques en Ormuz y la subida del gas europeo, ya recogidos en buena parte por el precio. El Brent modera su avance al 0,2 % según los datos de la app, a la espera de los inventarios del API de esta noche.","noticias":[
-{"titular":"Medios elevan a dos los metaneros alcanzados cerca de Ormuz; el gas europeo sube con fuerza","pais":"OMN","categoria":"ataque_buque","gravedad":4,"sorpresa":0.08},
-{"titular":"Irán afirma que varios petroleros chocaron con minas en Ormuz; el centro marítimo JMIC no lo ha verificado","pais":"IRN","categoria":"ruta_cerrada","gravedad":4,"sorpresa":0.02},
-{"titular":"Irán exige el fin del bloqueo naval y alivio de sanciones para negociar con EE. UU.","pais":"IRN","categoria":"guerra","gravedad":2,"sorpresa":0.03},
-{"titular":"Ataques rusos en Ucrania dejan 4 muertos y nuevos apagones en Kiev","pais":"UKR","categoria":"ataque_red","gravedad":2,"sorpresa":0.02}]}
+{
+ "t": "2026-12-29T13:42:07+00:00",
+ "resumen": "Sin grandes novedades en la última hora: siguen los ataques en Ormuz y el bloqueo del diálogo entre EE. UU. e Irán. El Brent subió más de un 1% y a las 11:38 UTC ya había devuelto el alza, así que el precio parece haberlo recogido.",
+ "noticias": [
+  {
+   "titular": "Dos petroleros alcanzados cerca de Omán el lunes; el Brent ya ha devuelto la subida inicial",
+   "pais": "OMN",
+   "categoria": "ataque_buque",
+   "gravedad": 4,
+   "sorpresa": 0.03
+  },
+  {
+   "titular": "EE. UU. afirma haber destruido un dron marino iraní sospechoso de intentar minar Ormuz",
+   "pais": "IRN",
+   "categoria": "guerra",
+   "gravedad": 3,
+   "sorpresa": 0.06
+  },
+  {
+   "titular": "Irán insiste en no negociar sin alivio de sanciones y fin del bloqueo naval",
+   "pais": "IRN",
+   "categoria": "guerra",
+   "gravedad": 2,
+   "sorpresa": 0.02
+  },
+  {
+   "titular": "Cortes eléctricos de emergencia en Odesa y alrededores, según DTEK y Ukrenergo",
+   "pais": "UKR",
+   "categoria": "ataque_red",
+   "gravedad": 2,
+   "sorpresa": 0.08
+  },
+  {
+   "titular": "La reserva estratégica de EE. UU. baja a 255,7 millones de barriles, mínimo desde 1982",
+   "pais": "USA",
+   "categoria": "inventario_baja",
+   "gravedad": 2,
+   "sorpresa": 0.05
+  },
+  {
+   "titular": "Un medio italiano informa de ataques frustrados contra el proyecto petrolero de Sonatrach en Níger",
+   "pais": "NER",
+   "categoria": "ataque_instalacion",
+   "gravedad": 1,
+   "sorpresa": 0.08
+  }
+ ]
+}
