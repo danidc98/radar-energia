@@ -1,46 +1,39 @@
 {
- "t": "2026-12-29T10:42:08+00:00",
- "resumen": "Lo más reciente es la condena de India por la muerte de un marinero en un ataque a un buque en Ormuz; no hay cortes de suministro nuevos confirmados. El Brent ya sube cerca del 1 % y recoge en gran parte los ataques.",
+ "t": "2026-12-29T11:42:13+00:00",
+ "resumen": "No se han encontrado noticias relevantes de la última hora: siguen dominando los ataques a buques en Ormuz ya conocidos. El Brent sube cerca del 1 % y el precio ya parece recogerlos en gran parte.",
  "noticias": [
   {
-   "titular": "India condena el ataque con dron que mató a un marinero indio en un buque comercial en Ormuz",
-   "pais": "OMN",
-   "categoria": "ataque_buque",
+   "titular": "Medios informan de una fuerte subida del gas en Europa tras el ataque en el estrecho de Ormuz",
+   "pais": "QAT",
+   "categoria": "precio_sube",
    "gravedad": 3,
    "sorpresa": 0.1
   },
   {
-   "titular": "EE. UU. destruye un presunto dron naval minador de la Guardia Revolucionaria iraní en Ormuz",
-   "pais": "IRN",
-   "categoria": "guerra",
-   "gravedad": 3,
-   "sorpresa": 0.08
-  },
-  {
-   "titular": "Los ministros de Exteriores de Omán e Irán hablan de rebajar la tensión regional",
-   "pais": "IRN",
-   "categoria": "negociacion",
+   "titular": "Ataques rusos en Ucrania dejan 4 muertos y nuevos apagones en Kiev",
+   "pais": "UKR",
+   "categoria": "ataque_red",
    "gravedad": 2,
    "sorpresa": 0.08
   },
   {
-   "titular": "Medios hutíes afirman que ataques saudíes dejan 15 muertos en Moca, Yemen; sin confirmar",
-   "pais": "YEM",
-   "categoria": "guerra",
-   "gravedad": 3,
-   "sorpresa": 0.06
+   "titular": "El Brent mantiene una subida cercana al 1 % por los ataques a buques en Ormuz",
+   "pais": "OMN",
+   "categoria": "precio_sube",
+   "gravedad": 2,
+   "sorpresa": 0.03
   },
   {
-   "titular": "Metanero catarí alcanzado por objetos no identificados en Ormuz; daños sin evaluar",
+   "titular": "Metanero catarí alcanzado por objetos no identificados en Ormuz",
    "pais": "OMN",
    "categoria": "ataque_buque",
    "gravedad": 4,
    "sorpresa": 0.03
   },
   {
-   "titular": "El Brent sube cerca del 1 % por los ataques a buques en Ormuz",
-   "pais": "OMN",
-   "categoria": "precio_sube",
+   "titular": "Las conversaciones entre EE. UU. e Irán siguen estancadas, según la prensa financiera",
+   "pais": "IRN",
+   "categoria": "guerra",
    "gravedad": 2,
    "sorpresa": 0.03
   },
