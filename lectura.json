@@ -1,8 +1,6 @@
-{"t": "2026-12-29T17:42:06+00:00", "resumen": "No aparece ningún suceso claramente nuevo en la última hora: siguen los ataques a petroleros en Ormuz, y Trump afirma tener el «control total» del estrecho. El Brent apenas se mueve (87,7 dólares, -0,3 %), así que el precio parece haberlo recogido ya.", "noticias": [
-{"titular": "Trump afirma que EE. UU. tiene el «control total» de Ormuz; Irán cuestiona el compromiso de Washington con el diálogo", "pais": "IRN", "categoria": "guerra", "gravedad": 3, "sorpresa": 0.06},
-{"titular": "Un ataque en Yemen causa 28 muertos, según la prensa; sin efecto confirmado sobre el transporte de crudo", "pais": "YEM", "categoria": "guerra", "gravedad": 2, "sorpresa": 0.08},
-{"titular": "Muere un marinero indio en un ataque con dron a un barco en Ormuz, según la prensa", "pais": "ARE", "categoria": "ataque_buque", "gravedad": 3, "sorpresa": 0.05},
-{"titular": "Dos petroleros alcanzados cerca de Omán al cruzar Ormuz; ocurrió el lunes", "pais": "OMN", "categoria": "ataque_buque", "gravedad": 4, "sorpresa": 0.02},
-{"titular": "La Guardia Revolucionaria iraní afirma que tres petroleros chocaron con minas en Ormuz; sin confirmar", "pais": "IRN", "categoria": "ruta_cerrada", "gravedad": 4, "sorpresa": 0.01},
-{"titular": "El crudo ruso Urals cae por debajo de 50 dólares con descuento récord, según la prensa", "pais": "RUS", "categoria": "precio_baja", "gravedad": 2, "sorpresa": 0.05}
-]}
+{"t":"2026-12-29T18:41:51+00:00","resumen":"No he encontrado novedades de la última hora; siguen dominando los ataques a petroleros en Ormuz, ya conocidos. El Brent apenas se mueve (-0,4 % en la app) y las petroleras ya suben, así que el precio parece haberlo recogido.","noticias":[
+{"titular":"Un metanero de Catar habría sufrido daños en la zona de Ormuz, según Arab Times; hora sin confirmar","pais":"QAT","categoria":"ataque_buque","gravedad":3,"sorpresa":0.08},
+{"titular":"La Guardia Revolucionaria iraní afirma que tres petroleros chocaron con minas en Ormuz; sin confirmar","pais":"IRN","categoria":"ruta_cerrada","gravedad":4,"sorpresa":0.01},
+{"titular":"Emergencia en la red eléctrica de cinco estados de EE. UU. para evitar apagones, según la prensa","pais":"USA","categoria":"ataque_red","gravedad":2,"sorpresa":0.06},
+{"titular":"Trump descartó una acción militar inmediata contra Irán; noticia de días anteriores","pais":"IRN","categoria":"negociacion","gravedad":3,"sorpresa":0.01},
+{"titular":"El crudo ruso Urals cae por debajo de 50 dólares con descuento récord, según la prensa","pais":"RUS","categoria":"precio_baja","gravedad":2,"sorpresa":0.02}]}
