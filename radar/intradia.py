@@ -63,7 +63,7 @@ def actualiza_velas(completo=False):
     ant=pd.read_csv(VEL) if VEL.exists() else None
     ds=[v for s in [*EMPRESAS,"BZ=F"] if (v:=_una(s,"730d" if completo or ant is None else "5d")) is not None]
     if not ds: return ant
-    t=pd.concat([x for x in(ant,*ds) if x is not None]).drop_duplicates(["s","t"],keep="last").sort_values(["s","t"]); t.to_csv(VEL,index=False); return t
+    t=pd.concat([x for x in(ant,*ds) if x is not None]).drop_duplicates(["s","t"],keep="last").sort_values(["s","t"]).reset_index(drop=True); t.to_csv(VEL,index=False); return t
 
 DIAR=["d1","d5","d20","dvol","dmax"]
 def contexto(diario):

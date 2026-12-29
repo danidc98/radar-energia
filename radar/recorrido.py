@@ -9,7 +9,7 @@ F=DATOS/"recorrido.json"; NOM=["m35","mh","m7","ult","br"]; NH=9
 def base(v):
     """Una fila por vela con lo que se sabía al abrirla y, si existe, el recorrido de esas 2 horas (y)."""
     b=v[v.s=="BZ=F"].sort_values("t"); br=pd.Series((b.h.values/b.l.values-1)*100,b.t.values+3600).rolling(6,min_periods=2).mean()
-    w=v[v.s!="BZ=F"].sort_values(["s","t"]).copy(); w["ran"]=(w.h/w.l-1)*100
+    w=v[v.s!="BZ=F"].sort_values(["s","t"]).reset_index(drop=True); w["ran"]=(w.h/w.l-1)*100
     # una fila más por empresa: la próxima vela, de la que aún no se sabe nada
     u=w.groupby("s").tail(1).copy(); u["n0"]=w.groupby(["s","d"]).cumcount().loc[u.index]; u["futura"]=True; w["futura"]=False
     u["t"]+=3600; fin=u.n0>=w.groupby(["s","d"]).cumcount().groupby(w.s).max().reindex(u.s).values-1

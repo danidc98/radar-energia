@@ -150,7 +150,7 @@ def test_recorrido():
             vv=np.exp(.9*np.log(vv)+.1*np.log(.004)+g.normal(0,.25))
             for h in range(7):
                 o=c; c=o*np.exp(g.normal(0,vv)); fil.append((int((d+pd.Timedelta(hours=14+h)).timestamp()),o,max(o,c)*(1+vv/3),min(o,c)*(1-vv/3),c,str(d.date()),s))
-    v=pd.DataFrame(fil,columns=["t","o","h","l","c","d","s"]); Z.F=Path(tempfile.mkdtemp())/"r.json"; k=Z.aprende(v); assert k["valido"] and 72<=k["dentro80"]<=88 and k["ruido"][0][1]>k["ruido"][-1][1]
+    v=pd.DataFrame(fil,columns=["t","o","h","l","c","d","s"]); v.index=np.arange(len(v))%7; Z.F=Path(tempfile.mkdtemp())/"r.json"; k=Z.aprende(v); assert k["valido"] and 72<=k["dentro80"]<=88 and k["ruido"][0][1]>k["ruido"][-1][1]
     a,_=Z.ahora(v); assert set(a)=={"XOM","IBE.MC"} and all(l<m<h for m,l,h in a.values())
     w=Z.base(v); v2=v.copy(); m=v2.t>=v2.t.quantile(.6); v2.loc[m,["h","l","c"]]*=[1.2,.8,1.1]; w2=Z.base(v2); q=w.t<=v.t.quantile(.6); assert np.allclose(w[q][Z.NOM[:4]],w2[w2.t<=v.t.quantile(.6)][Z.NOM[:4]],equal_nan=True)   # sin futuro
 def test_minutos():
