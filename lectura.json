@@ -1,6 +1,55 @@
-{"t":"2026-12-29T18:41:51+00:00","resumen":"No he encontrado novedades de la última hora; siguen dominando los ataques a petroleros en Ormuz, ya conocidos. El Brent apenas se mueve (-0,4 % en la app) y las petroleras ya suben, así que el precio parece haberlo recogido.","noticias":[
-{"titular":"Un metanero de Catar habría sufrido daños en la zona de Ormuz, según Arab Times; hora sin confirmar","pais":"QAT","categoria":"ataque_buque","gravedad":3,"sorpresa":0.08},
-{"titular":"La Guardia Revolucionaria iraní afirma que tres petroleros chocaron con minas en Ormuz; sin confirmar","pais":"IRN","categoria":"ruta_cerrada","gravedad":4,"sorpresa":0.01},
-{"titular":"Emergencia en la red eléctrica de cinco estados de EE. UU. para evitar apagones, según la prensa","pais":"USA","categoria":"ataque_red","gravedad":2,"sorpresa":0.06},
-{"titular":"Trump descartó una acción militar inmediata contra Irán; noticia de días anteriores","pais":"IRN","categoria":"negociacion","gravedad":3,"sorpresa":0.01},
-{"titular":"El crudo ruso Urals cae por debajo de 50 dólares con descuento récord, según la prensa","pais":"RUS","categoria":"precio_baja","gravedad":2,"sorpresa":0.02}]}
+{
+ "t": "2026-12-30T07:42:21+00:00",
+ "resumen": "Los inventarios de crudo de EE. UU. suben 8,5 millones de barriles según el API y pesan más que los ataques que los hutíes afirman haber lanzado contra instalaciones saudíes. El Brent ya cedía un 1,1 % a las 04:20 UTC, así que el precio lo ha recogido en gran parte, aunque las bolsas europeas aún no han abierto.",
+ "noticias": [
+  {
+   "titular": "Los inventarios de crudo de EE. UU. suben 8,5 millones de barriles, según el API; falta el dato oficial",
+   "pais": "USA",
+   "categoria": "inventario_sube",
+   "gravedad": 3,
+   "sorpresa": 0.3
+  },
+  {
+   "titular": "Los hutíes afirman haber atacado instalaciones energéticas saudíes, incluida una estación de Aramco; Riad no lo confirma",
+   "pais": "SAU",
+   "categoria": "ataque_instalacion",
+   "gravedad": 4,
+   "sorpresa": 0.25
+  },
+  {
+   "titular": "Un petrolero, alcanzado por un proyectil junto a Jazán, según la prensa",
+   "pais": "SAU",
+   "categoria": "ataque_buque",
+   "gravedad": 3,
+   "sorpresa": 0.2
+  },
+  {
+   "titular": "Un petrolero, alcanzado por un proyectil desconocido en Ormuz; tripulación a salvo, según UKMTO",
+   "pais": "IRN",
+   "categoria": "ataque_buque",
+   "gravedad": 3,
+   "sorpresa": 0.15
+  },
+  {
+   "titular": "El Brent cae un 1,1 %, a 88,35 dólares, por el aumento de inventarios en EE. UU.",
+   "pais": "USA",
+   "categoria": "precio_baja",
+   "gravedad": 2,
+   "sorpresa": 0.1
+  },
+  {
+   "titular": "Metaneros se desvían del estrecho de Florida tras el ataque de EE. UU. a Cuba",
+   "pais": "CUB",
+   "categoria": "guerra",
+   "gravedad": 3,
+   "sorpresa": 0.08
+  },
+  {
+   "titular": "Trump sopesa volver a los combates a gran escala con Irán, según la prensa",
+   "pais": "IRN",
+   "categoria": "guerra",
+   "gravedad": 4,
+   "sorpresa": 0.12
+  }
+ ]
+}
