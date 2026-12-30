@@ -1,9 +1,9 @@
-{"t":"2026-12-30T10:42:05+00:00","resumen":"No he encontrado noticias de la última hora: siguen los ataques y minas en Ormuz y el mar Rojo que ya se conocían de madrugada. El Brent baja un 1,6 % hoy, porque pesa más la subida de inventarios de EE. UU. y el riesgo parece ya recogido en el precio.","noticias":[
-{"titular":"La Armada iraní afirma que cuatro petroleros chocaron con minas en Ormuz de noche; la Guardia Revolucionaria suma dos más","pais":"IRN","categoria":"ruta_cerrada","gravedad":4,"sorpresa":0.08},
-{"titular":"Los hutíes piden evacuar siete puertos saudíes del mar Rojo, incluidos Yanbu y Yeda","pais":"SAU","categoria":"guerra","gravedad":4,"sorpresa":0.08},
-{"titular":"Los hutíes afirman haber atacado una estación de bombeo de Aramco cerca de Yanbu; Riad no lo confirma","pais":"SAU","categoria":"ataque_instalacion","gravedad":4,"sorpresa":0.05},
-{"titular":"Un petrolero, alcanzado por un proyectil en la refinería saudí de Jazán, según UKMTO; tripulación a salvo","pais":"SAU","categoria":"ataque_buque","gravedad":3,"sorpresa":0.03},
-{"titular":"Los inventarios de crudo de EE. UU. suben con fuerza y el Brent sigue a la baja","pais":"USA","categoria":"inventario_sube","gravedad":3,"sorpresa":0.03},
-{"titular":"Ataque ruso causa apagones masivos en Ucrania, con Krivói Rog sin luz","pais":"UKR","categoria":"ataque_red","gravedad":3,"sorpresa":0.03},
-{"titular":"El veto de la UE al GNL ruso entra en vigor el 1 de enero, como estaba previsto","pais":"RUS","categoria":"sancion_nueva","gravedad":3,"sorpresa":0.03}
+{"t":"2026-12-30T11:42:04+00:00","resumen":"Lo nuevo es menor: la coalición saudí dice haber interceptado dos misiles de crucero hutíes y la Liga Árabe propone una tregua para Ramadán. El Brent sigue cayendo por el aumento de inventarios en EE. UU. y ya recoge los ataques de la noche.","noticias":[
+{"titular":"La coalición liderada por Riad dice haber interceptado dos misiles de crucero hutíes","pais":"SAU","categoria":"guerra","gravedad":3,"sorpresa":0.12},
+{"titular":"La Liga Árabe propone un alto el fuego en Ramadán para Yemen e Irán, desde el 8 de febrero","pais":"YEM","categoria":"negociacion","gravedad":2,"sorpresa":0.12},
+{"titular":"La diplomacia con Irán sigue estancada por el alivio de sanciones y el bloqueo naval de EE. UU.","pais":"IRN","categoria":"guerra","gravedad":3,"sorpresa":0.05},
+{"titular":"La Armada iraní afirma que varios petroleros chocaron con minas cerca de Ormuz durante la noche","pais":"IRN","categoria":"ruta_cerrada","gravedad":4,"sorpresa":0.04},
+{"titular":"Los hutíes piden evacuar siete puertos saudíes del mar Rojo y afirman haber atacado instalaciones energéticas; Riad no lo confirma","pais":"SAU","categoria":"guerra","gravedad":4,"sorpresa":0.04},
+{"titular":"Un petrolero, alcanzado por un proyectil en la refinería saudí de Jazán; tripulación a salvo","pais":"SAU","categoria":"ataque_buque","gravedad":3,"sorpresa":0.02},
+{"titular":"Los inventarios de crudo de EE. UU. suben con fuerza y pesan sobre el Brent","pais":"USA","categoria":"inventario_sube","gravedad":3,"sorpresa":0.03}
 ]}
