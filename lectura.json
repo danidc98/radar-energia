@@ -1,55 +1,8 @@
-{
- "t": "2026-12-30T07:42:21+00:00",
- "resumen": "Los inventarios de crudo de EE. UU. suben 8,5 millones de barriles según el API y pesan más que los ataques que los hutíes afirman haber lanzado contra instalaciones saudíes. El Brent ya cedía un 1,1 % a las 04:20 UTC, así que el precio lo ha recogido en gran parte, aunque las bolsas europeas aún no han abierto.",
- "noticias": [
-  {
-   "titular": "Los inventarios de crudo de EE. UU. suben 8,5 millones de barriles, según el API; falta el dato oficial",
-   "pais": "USA",
-   "categoria": "inventario_sube",
-   "gravedad": 3,
-   "sorpresa": 0.3
-  },
-  {
-   "titular": "Los hutíes afirman haber atacado instalaciones energéticas saudíes, incluida una estación de Aramco; Riad no lo confirma",
-   "pais": "SAU",
-   "categoria": "ataque_instalacion",
-   "gravedad": 4,
-   "sorpresa": 0.25
-  },
-  {
-   "titular": "Un petrolero, alcanzado por un proyectil junto a Jazán, según la prensa",
-   "pais": "SAU",
-   "categoria": "ataque_buque",
-   "gravedad": 3,
-   "sorpresa": 0.2
-  },
-  {
-   "titular": "Un petrolero, alcanzado por un proyectil desconocido en Ormuz; tripulación a salvo, según UKMTO",
-   "pais": "IRN",
-   "categoria": "ataque_buque",
-   "gravedad": 3,
-   "sorpresa": 0.15
-  },
-  {
-   "titular": "El Brent cae un 1,1 %, a 88,35 dólares, por el aumento de inventarios en EE. UU.",
-   "pais": "USA",
-   "categoria": "precio_baja",
-   "gravedad": 2,
-   "sorpresa": 0.1
-  },
-  {
-   "titular": "Metaneros se desvían del estrecho de Florida tras el ataque de EE. UU. a Cuba",
-   "pais": "CUB",
-   "categoria": "guerra",
-   "gravedad": 3,
-   "sorpresa": 0.08
-  },
-  {
-   "titular": "Trump sopesa volver a los combates a gran escala con Irán, según la prensa",
-   "pais": "IRN",
-   "categoria": "guerra",
-   "gravedad": 4,
-   "sorpresa": 0.12
-  }
- ]
-}
+{"t":"2026-12-30T08:42:13+00:00","resumen":"Sin novedades de peso en la última hora: siguen los ataques a buques en Ormuz y Jazán, pero pesa más la subida de inventarios en EE. UU. El Brent cae en torno al 1 %, así que el precio ya lo ha recogido en gran parte.","noticias":[
+{"titular":"UKMTO confirma un petrolero alcanzado por un proyectil en la refinería de Jazán; tripulación a salvo y sin daño ambiental","pais":"SAU","categoria":"ataque_buque","gravedad":3,"sorpresa":0.09},
+{"titular":"Los hutíes afirman haber atacado instalaciones en Nachrán, Jazán y una estación de Aramco cerca de Yanbu; Riad no lo confirma","pais":"SAU","categoria":"ataque_instalacion","gravedad":4,"sorpresa":0.09},
+{"titular":"Los inventarios de crudo de EE. UU. suben con fuerza, según el API; falta el dato oficial","pais":"USA","categoria":"inventario_sube","gravedad":3,"sorpresa":0.09},
+{"titular":"La Guardia Revolucionaria iraní afirma que varios petroleros chocaron con minas en Ormuz; sin verificar","pais":"IRN","categoria":"ruta_cerrada","gravedad":4,"sorpresa":0.08},
+{"titular":"Un petrolero, alcanzado por un proyectil desconocido en Ormuz; tripulación a salvo, según UKMTO","pais":"IRN","categoria":"ataque_buque","gravedad":3,"sorpresa":0.05},
+{"titular":"El Brent cae en torno al 1 % por el aumento de inventarios en EE. UU.","pais":"USA","categoria":"precio_baja","gravedad":2,"sorpresa":0.05}
+]}
