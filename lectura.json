@@ -1,8 +1,8 @@
-{"t":"2026-12-30T08:42:13+00:00","resumen":"Sin novedades de peso en la última hora: siguen los ataques a buques en Ormuz y Jazán, pero pesa más la subida de inventarios en EE. UU. El Brent cae en torno al 1 %, así que el precio ya lo ha recogido en gran parte.","noticias":[
-{"titular":"UKMTO confirma un petrolero alcanzado por un proyectil en la refinería de Jazán; tripulación a salvo y sin daño ambiental","pais":"SAU","categoria":"ataque_buque","gravedad":3,"sorpresa":0.09},
-{"titular":"Los hutíes afirman haber atacado instalaciones en Nachrán, Jazán y una estación de Aramco cerca de Yanbu; Riad no lo confirma","pais":"SAU","categoria":"ataque_instalacion","gravedad":4,"sorpresa":0.09},
-{"titular":"Los inventarios de crudo de EE. UU. suben con fuerza, según el API; falta el dato oficial","pais":"USA","categoria":"inventario_sube","gravedad":3,"sorpresa":0.09},
-{"titular":"La Guardia Revolucionaria iraní afirma que varios petroleros chocaron con minas en Ormuz; sin verificar","pais":"IRN","categoria":"ruta_cerrada","gravedad":4,"sorpresa":0.08},
-{"titular":"Un petrolero, alcanzado por un proyectil desconocido en Ormuz; tripulación a salvo, según UKMTO","pais":"IRN","categoria":"ataque_buque","gravedad":3,"sorpresa":0.05},
-{"titular":"El Brent cae en torno al 1 % por el aumento de inventarios en EE. UU.","pais":"USA","categoria":"precio_baja","gravedad":2,"sorpresa":0.05}
+{"t":"2026-12-30T09:41:58+00:00","resumen":"La coalición liderada por Arabia Saudí dice haber derribado dos misiles y dos drones hutíes y promete responder; Ucrania sufre grandes apagones tras un ataque ruso. El Brent sigue cayendo cerca del 1,3 % por los inventarios de EE. UU., así que el precio ya recoge casi todo.","noticias":[
+{"titular":"La coalición saudí dice haber derribado dos misiles de crucero y dos drones hutíes y promete respuesta militar","pais":"SAU","categoria":"guerra","gravedad":3,"sorpresa":0.2},
+{"titular":"Ataque ruso causa apagones masivos en Ucrania; Krivói Rog, sin luz y con 223 mineros atrapados","pais":"UKR","categoria":"ataque_red","gravedad":3,"sorpresa":0.09},
+{"titular":"Un petrolero, alcanzado por un proyectil en la refinería saudí de Jazán, según UKMTO; Riad levanta la alerta","pais":"SAU","categoria":"ataque_buque","gravedad":3,"sorpresa":0.05},
+{"titular":"Los hutíes afirman haber atacado instalaciones energéticas en Arabia Saudí; daños sin confirmar","pais":"SAU","categoria":"ataque_instalacion","gravedad":4,"sorpresa":0.05},
+{"titular":"La Guardia Revolucionaria iraní afirma que dos petroleros chocaron con minas en Ormuz; sin verificar","pais":"IRN","categoria":"ruta_cerrada","gravedad":4,"sorpresa":0.05},
+{"titular":"Los inventarios de crudo de EE. UU. suben con fuerza y el Brent cae más del 1 %","pais":"USA","categoria":"inventario_sube","gravedad":3,"sorpresa":0.05}
 ]}
