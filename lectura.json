@@ -1,46 +1,46 @@
 {
- "t": "2026-12-30T14:42:14+00:00",
- "resumen": "Lo único nuevo respecto a la lectura anterior es un buque portavehículos alcanzado por un proyectil frente a Fuyaira, sin hora exacta comprobada. El Brent sigue cayendo cerca del 2,2 % por los inventarios de EE. UU., así que el precio ya parece recoger el resto.",
+ "t": "2026-12-30T15:42:16+00:00",
+ "resumen": "Lo nuevo es el dato oficial de la EIA: los inventarios de crudo de EE. UU. suben 4,96 millones de barriles, menos que los 8,5 del API. El Brent, cerca de 85 dólares (-2,5 %), ya recoge casi todo.",
  "noticias": [
   {
-   "titular": "Un proyectil alcanza e incendia un buque portavehículos frente a Fuyaira, según UKMTO; autor sin identificar",
-   "pais": "ARE",
-   "categoria": "ataque_buque",
+   "titular": "La EIA informa de una subida de 4,96 millones de barriles en crudo de EE. UU., inferior a la del API",
+   "pais": "USA",
+   "categoria": "inventario_sube",
    "gravedad": 3,
-   "sorpresa": 0.15
+   "sorpresa": 0.2
   },
   {
-   "titular": "La Liga Árabe propone una tregua de Ramadán desde el 8 de febrero para Yemen e Irán; nadie la ha aceptado",
-   "pais": "YEM",
-   "categoria": "negociacion",
-   "gravedad": 2,
-   "sorpresa": 0.06
+   "titular": "Irán afirma que varios petroleros chocaron con minas cerca de Ormuz y avisa a las navieras; sin confirmación independiente",
+   "pais": "IRN",
+   "categoria": "ataque_buque",
+   "gravedad": 4,
+   "sorpresa": 0.08
   },
   {
-   "titular": "La coalición saudí afirma haber interceptado misiles de crucero y drones hutíes; no informa de daños",
+   "titular": "Un proyectil sin identificar alcanza un petrolero junto a la refinería saudí de Jazán",
    "pais": "SAU",
-   "categoria": "guerra",
+   "categoria": "ataque_buque",
    "gravedad": 3,
    "sorpresa": 0.05
   },
   {
-   "titular": "El Brent cae cerca del 2,2 % por el fuerte aumento de inventarios de crudo en EE. UU.",
-   "pais": "USA",
-   "categoria": "inventario_sube",
+   "titular": "Un proyectil incendia un buque portavehículos frente a Fuyaira, según UKMTO",
+   "pais": "ARE",
+   "categoria": "ataque_buque",
    "gravedad": 3,
-   "sorpresa": 0.03
+   "sorpresa": 0.05
+  },
+  {
+   "titular": "Rusia ataca la red eléctrica ucraniana horas antes de la tregua de Año Nuevo",
+   "pais": "UKR",
+   "categoria": "ataque_red",
+   "gravedad": 3,
+   "sorpresa": 0.02
   },
   {
    "titular": "Metaneros cambian de rumbo cerca del estrecho de Florida tras los ataques de EE. UU. a Cuba",
    "pais": "USA",
    "categoria": "guerra",
-   "gravedad": 3,
-   "sorpresa": 0.05
-  },
-  {
-   "titular": "Rusia ataca la red eléctrica ucraniana antes de la tregua de Año Nuevo",
-   "pais": "UKR",
-   "categoria": "ataque_red",
    "gravedad": 3,
    "sorpresa": 0.03
   }
