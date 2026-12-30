@@ -1,34 +1,34 @@
 {
- "t": "2026-12-30T15:42:16+00:00",
- "resumen": "Lo nuevo es el dato oficial de la EIA: los inventarios de crudo de EE. UU. suben 4,96 millones de barriles, menos que los 8,5 del API. El Brent, cerca de 85 dólares (-2,5 %), ya recoge casi todo.",
+ "t": "2026-12-30T16:42:06+00:00",
+ "resumen": "Sin novedades de peso en la última hora: el Brent cae un 2,6 % y ya recoge la subida de inventarios de EE. UU. Lo único añadido es la parada temporal de una ruta de tránsito de gas en Ucrania, conocida desde hace más de dos horas.",
  "noticias": [
   {
-   "titular": "La EIA informa de una subida de 4,96 millones de barriles en crudo de EE. UU., inferior a la del API",
-   "pais": "USA",
-   "categoria": "inventario_sube",
+   "titular": "El operador ucraniano afirma que un ataque ruso detuvo temporalmente el tránsito de gas por una ruta transfronteriza",
+   "pais": "UKR",
+   "categoria": "ataque_instalacion",
    "gravedad": 3,
-   "sorpresa": 0.2
-  },
-  {
-   "titular": "Irán afirma que varios petroleros chocaron con minas cerca de Ormuz y avisa a las navieras; sin confirmación independiente",
-   "pais": "IRN",
-   "categoria": "ataque_buque",
-   "gravedad": 4,
    "sorpresa": 0.08
   },
   {
-   "titular": "Un proyectil sin identificar alcanza un petrolero junto a la refinería saudí de Jazán",
-   "pais": "SAU",
-   "categoria": "ataque_buque",
+   "titular": "La EIA informó de una subida de 4,96 millones de barriles en crudo de EE. UU.; el Brent ya cae",
+   "pais": "USA",
+   "categoria": "inventario_sube",
    "gravedad": 3,
+   "sorpresa": 0.07
+  },
+  {
+   "titular": "Irán afirma que seis petroleros arden tras chocar con minas en Ormuz; sin confirmación independiente",
+   "pais": "IRN",
+   "categoria": "ataque_buque",
+   "gravedad": 4,
    "sorpresa": 0.05
   },
   {
-   "titular": "Un proyectil incendia un buque portavehículos frente a Fuyaira, según UKMTO",
-   "pais": "ARE",
-   "categoria": "ataque_buque",
-   "gravedad": 3,
-   "sorpresa": 0.05
+   "titular": "Los hutíes amenazan los puertos saudíes del mar Rojo",
+   "pais": "SAU",
+   "categoria": "guerra",
+   "gravedad": 4,
+   "sorpresa": 0.04
   },
   {
    "titular": "Rusia ataca la red eléctrica ucraniana horas antes de la tregua de Año Nuevo",
@@ -36,13 +36,6 @@
    "categoria": "ataque_red",
    "gravedad": 3,
    "sorpresa": 0.02
-  },
-  {
-   "titular": "Metaneros cambian de rumbo cerca del estrecho de Florida tras los ataques de EE. UU. a Cuba",
-   "pais": "USA",
-   "categoria": "guerra",
-   "gravedad": 3,
-   "sorpresa": 0.03
   }
  ]
 }
