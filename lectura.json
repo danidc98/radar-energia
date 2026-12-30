@@ -1,8 +1,9 @@
-{"t":"2026-12-30T09:41:58+00:00","resumen":"La coalición liderada por Arabia Saudí dice haber derribado dos misiles y dos drones hutíes y promete responder; Ucrania sufre grandes apagones tras un ataque ruso. El Brent sigue cayendo cerca del 1,3 % por los inventarios de EE. UU., así que el precio ya recoge casi todo.","noticias":[
-{"titular":"La coalición saudí dice haber derribado dos misiles de crucero y dos drones hutíes y promete respuesta militar","pais":"SAU","categoria":"guerra","gravedad":3,"sorpresa":0.2},
-{"titular":"Ataque ruso causa apagones masivos en Ucrania; Krivói Rog, sin luz y con 223 mineros atrapados","pais":"UKR","categoria":"ataque_red","gravedad":3,"sorpresa":0.09},
-{"titular":"Un petrolero, alcanzado por un proyectil en la refinería saudí de Jazán, según UKMTO; Riad levanta la alerta","pais":"SAU","categoria":"ataque_buque","gravedad":3,"sorpresa":0.05},
-{"titular":"Los hutíes afirman haber atacado instalaciones energéticas en Arabia Saudí; daños sin confirmar","pais":"SAU","categoria":"ataque_instalacion","gravedad":4,"sorpresa":0.05},
-{"titular":"La Guardia Revolucionaria iraní afirma que dos petroleros chocaron con minas en Ormuz; sin verificar","pais":"IRN","categoria":"ruta_cerrada","gravedad":4,"sorpresa":0.05},
-{"titular":"Los inventarios de crudo de EE. UU. suben con fuerza y el Brent cae más del 1 %","pais":"USA","categoria":"inventario_sube","gravedad":3,"sorpresa":0.05}
+{"t":"2026-12-30T10:42:05+00:00","resumen":"No he encontrado noticias de la última hora: siguen los ataques y minas en Ormuz y el mar Rojo que ya se conocían de madrugada. El Brent baja un 1,6 % hoy, porque pesa más la subida de inventarios de EE. UU. y el riesgo parece ya recogido en el precio.","noticias":[
+{"titular":"La Armada iraní afirma que cuatro petroleros chocaron con minas en Ormuz de noche; la Guardia Revolucionaria suma dos más","pais":"IRN","categoria":"ruta_cerrada","gravedad":4,"sorpresa":0.08},
+{"titular":"Los hutíes piden evacuar siete puertos saudíes del mar Rojo, incluidos Yanbu y Yeda","pais":"SAU","categoria":"guerra","gravedad":4,"sorpresa":0.08},
+{"titular":"Los hutíes afirman haber atacado una estación de bombeo de Aramco cerca de Yanbu; Riad no lo confirma","pais":"SAU","categoria":"ataque_instalacion","gravedad":4,"sorpresa":0.05},
+{"titular":"Un petrolero, alcanzado por un proyectil en la refinería saudí de Jazán, según UKMTO; tripulación a salvo","pais":"SAU","categoria":"ataque_buque","gravedad":3,"sorpresa":0.03},
+{"titular":"Los inventarios de crudo de EE. UU. suben con fuerza y el Brent sigue a la baja","pais":"USA","categoria":"inventario_sube","gravedad":3,"sorpresa":0.03},
+{"titular":"Ataque ruso causa apagones masivos en Ucrania, con Krivói Rog sin luz","pais":"UKR","categoria":"ataque_red","gravedad":3,"sorpresa":0.03},
+{"titular":"El veto de la UE al GNL ruso entra en vigor el 1 de enero, como estaba previsto","pais":"RUS","categoria":"sancion_nueva","gravedad":3,"sorpresa":0.03}
 ]}
