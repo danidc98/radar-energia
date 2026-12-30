@@ -1,9 +1,69 @@
-{"t":"2026-12-30T11:42:04+00:00","resumen":"Lo nuevo es menor: la coalición saudí dice haber interceptado dos misiles de crucero hutíes y la Liga Árabe propone una tregua para Ramadán. El Brent sigue cayendo por el aumento de inventarios en EE. UU. y ya recoge los ataques de la noche.","noticias":[
-{"titular":"La coalición liderada por Riad dice haber interceptado dos misiles de crucero hutíes","pais":"SAU","categoria":"guerra","gravedad":3,"sorpresa":0.12},
-{"titular":"La Liga Árabe propone un alto el fuego en Ramadán para Yemen e Irán, desde el 8 de febrero","pais":"YEM","categoria":"negociacion","gravedad":2,"sorpresa":0.12},
-{"titular":"La diplomacia con Irán sigue estancada por el alivio de sanciones y el bloqueo naval de EE. UU.","pais":"IRN","categoria":"guerra","gravedad":3,"sorpresa":0.05},
-{"titular":"La Armada iraní afirma que varios petroleros chocaron con minas cerca de Ormuz durante la noche","pais":"IRN","categoria":"ruta_cerrada","gravedad":4,"sorpresa":0.04},
-{"titular":"Los hutíes piden evacuar siete puertos saudíes del mar Rojo y afirman haber atacado instalaciones energéticas; Riad no lo confirma","pais":"SAU","categoria":"guerra","gravedad":4,"sorpresa":0.04},
-{"titular":"Un petrolero, alcanzado por un proyectil en la refinería saudí de Jazán; tripulación a salvo","pais":"SAU","categoria":"ataque_buque","gravedad":3,"sorpresa":0.02},
-{"titular":"Los inventarios de crudo de EE. UU. suben con fuerza y pesan sobre el Brent","pais":"USA","categoria":"inventario_sube","gravedad":3,"sorpresa":0.03}
-]}
+{
+ "t": "2026-12-30T12:42:14+00:00",
+ "resumen": "Pocas novedades: Irán eleva a cinco los petroleros incendiados cerca de Ormuz, sin confirmación independiente, y arde un buque de vehículos frente a Emiratos. El Brent cae un 2,2 % pese a los ataques, así que el precio ya parece recoger casi todo.",
+ "noticias": [
+  {
+   "titular": "Irán eleva a cinco los petroleros incendiados cerca de Ormuz; es una afirmación de su Armada, sin confirmar",
+   "pais": "IRN",
+   "categoria": "ruta_cerrada",
+   "gravedad": 4,
+   "sorpresa": 0.12
+  },
+  {
+   "titular": "Incendio en un buque de transporte de vehículos frente a Emiratos; causa sin confirmar",
+   "pais": "ARE",
+   "categoria": "ataque_buque",
+   "gravedad": 2,
+   "sorpresa": 0.12
+  },
+  {
+   "titular": "Medios informan de un marinero indio muerto por un dron en el estrecho de Ormuz",
+   "pais": "OMN",
+   "categoria": "ataque_buque",
+   "gravedad": 3,
+   "sorpresa": 0.1
+  },
+  {
+   "titular": "Ataques rusos a la red eléctrica ucraniana dejan 223 mineros atrapados horas antes de una breve tregua",
+   "pais": "UKR",
+   "categoria": "ataque_red",
+   "gravedad": 3,
+   "sorpresa": 0.1
+  },
+  {
+   "titular": "Metaneros cambian de rumbo tras los ataques de EE. UU. sobre Cuba",
+   "pais": "USA",
+   "categoria": "guerra",
+   "gravedad": 2,
+   "sorpresa": 0.08
+  },
+  {
+   "titular": "La coalición liderada por Riad difunde la interceptación de dos misiles hutíes y promete actuar contra su origen",
+   "pais": "SAU",
+   "categoria": "guerra",
+   "gravedad": 3,
+   "sorpresa": 0.05
+  },
+  {
+   "titular": "Petrolero alcanzado por un proyectil en la refinería saudí de Jazán; tripulación a salvo",
+   "pais": "SAU",
+   "categoria": "ataque_buque",
+   "gravedad": 3,
+   "sorpresa": 0.02
+  },
+  {
+   "titular": "La Liga Árabe propone un alto el fuego regional en Ramadán, desde el 8 de febrero",
+   "pais": "YEM",
+   "categoria": "negociacion",
+   "gravedad": 2,
+   "sorpresa": 0.03
+  },
+  {
+   "titular": "El Brent cae cerca de un 2 % tras el fuerte aumento de inventarios de crudo en EE. UU.",
+   "pais": "USA",
+   "categoria": "inventario_sube",
+   "gravedad": 3,
+   "sorpresa": 0.03
+  }
+ ]
+}
