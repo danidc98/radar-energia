@@ -1,7 +1,41 @@
-{"t":"2026-12-31T13:41:58+00:00","resumen":"Nada nuevo de peso en la última hora: el Brent ronda los 89 dólares por el temor a nuevos ataques de EE. UU. a Irán y las minas en Ormuz. El precio ya lo ha recogido.","noticias":[
-{"titular":"Irán afirma que siete petroleros ardieron tras chocar con minas en Ormuz; ya conocido y sin verificar","pais":"IRN","categoria":"ataque_buque","gravedad":4,"sorpresa":0.03},
-{"titular":"Trump sopesa nuevos ataques contra Irán, según medios; sin decisión tomada","pais":"IRN","categoria":"guerra","gravedad":4,"sorpresa":0.02},
-{"titular":"El Brent se mantiene cerca de 89 dólares tras subir por el temor a ataques a Irán","pais":"IRN","categoria":"precio_sube","gravedad":3,"sorpresa":0.02},
-{"titular":"Un petrolero en una refinería saudí, alcanzado por drones, según un titular de prensa sin confirmar","pais":"SAU","categoria":"ataque_buque","gravedad":3,"sorpresa":0.05},
-{"titular":"Los inventarios de crudo de EE. UU. subieron unos 5 millones de barriles; dato ya conocido","pais":"USA","categoria":"inventario_sube","gravedad":2,"sorpresa":0.02},
-{"titular":"Rusia ataca infraestructura energética de Ucrania antes de un alto el fuego, según un titular de prensa","pais":"UKR","categoria":"ataque_red","gravedad":2,"sorpresa":0.04}]}
+{
+ "t": "2026-12-31T14:41:56+00:00",
+ "resumen": "No he encontrado hechos nuevos en las últimas dos horas: siguen dominando la posible reanudación de ataques a Irán y los barcos incendiados en Ormuz. El Brent ya lo recoge, con una subida superior al 5 % hasta unos 89 dólares.",
+ "noticias": [
+  {
+   "titular": "Irán afirma que 13 barcos chocaron con minas en Ormuz en dos noches; publicado de madrugada y sin verificar",
+   "pais": "IRN",
+   "categoria": "ataque_buque",
+   "gravedad": 4,
+   "sorpresa": 0.03
+  },
+  {
+   "titular": "Trump sopesa nuevos ataques contra Irán, según medios; no consta ninguna decisión",
+   "pais": "IRN",
+   "categoria": "guerra",
+   "gravedad": 4,
+   "sorpresa": 0.02
+  },
+  {
+   "titular": "Irán amenaza con responder si Estados Unidos reanuda los ataques; advertencia ya conocida",
+   "pais": "IRN",
+   "categoria": "guerra",
+   "gravedad": 3,
+   "sorpresa": 0.03
+  },
+  {
+   "titular": "El Brent ronda los 89 dólares, con una subida superior al 5 % por el temor a ataques a Irán",
+   "pais": "IRN",
+   "categoria": "precio_sube",
+   "gravedad": 3,
+   "sorpresa": 0.02
+  },
+  {
+   "titular": "La UE prohíbe importar gas licuado ruso desde el 1 de enero; medida ya prevista",
+   "pais": "RUS",
+   "categoria": "sancion_nueva",
+   "gravedad": 3,
+   "sorpresa": 0.02
+  }
+ ]
+}
