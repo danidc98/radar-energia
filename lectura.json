@@ -1,37 +1,30 @@
 {
- "t": "2026-12-31T17:41:57+00:00",
- "resumen": "Sin novedades claras en la última hora: siguen el temor a ataques de EE. UU. a Irán y las minas en Ormuz y el mar Rojo. El Brent, cerca de 90 dólares (+6,7 %), ya lo ha recogido en gran parte.",
+ "t": "2026-12-31T18:42:11+00:00",
+ "resumen": "Sin novedades claras en la última hora: siguen dominando los posibles ataques de Trump a Irán y las minas en Ormuz y el mar Rojo. El Brent, cerca de 89,5 dólares (+6 %), ya lo ha recogido.",
  "noticias": [
+  {
+   "titular": "Un segundo petrolero, alcanzado en el puerto saudí de Jazán, según Maritime Executive; hora sin confirmar",
+   "pais": "SAU",
+   "categoria": "ataque_buque",
+   "gravedad": 3,
+   "sorpresa": 0.08
+  },
   {
    "titular": "La coalición saudí afirma haber retirado 26 minas hutíes de rutas del mar Rojo",
    "pais": "YEM",
    "categoria": "ruta_cerrada",
    "gravedad": 4,
-   "sorpresa": 0.08
+   "sorpresa": 0.03
   },
   {
-   "titular": "Explosión oída en Riad tras una alerta aérea, según Gulf News; los hutíes amenazan una torre comercial",
+   "titular": "Los hutíes piden evacuar siete puertos saudíes del mar Rojo y dicen haber atacado instalaciones energéticas",
    "pais": "SAU",
-   "categoria": "guerra",
-   "gravedad": 3,
-   "sorpresa": 0.06
+   "categoria": "ataque_instalacion",
+   "gravedad": 4,
+   "sorpresa": 0.03
   },
   {
-   "titular": "El almacenamiento de gas de EE. UU. baja poco y crece el exceso, según NGI; fecha del dato sin confirmar",
-   "pais": "USA",
-   "categoria": "inventario_sube",
-   "gravedad": 2,
-   "sorpresa": 0.05
-  },
-  {
-   "titular": "Entra en vigor la tregua de Año Nuevo entre Rusia y Ucrania; Moscú acusa a Kiev de violarla",
-   "pais": "UKR",
-   "categoria": "alto_fuego",
-   "gravedad": 2,
-   "sorpresa": 0.04
-  },
-  {
-   "titular": "Trump sopesa nuevos ataques contra Irán, según Axios y NYT; sin decisión anunciada",
+   "titular": "Trump sopesa nuevos ataques contra Irán, según Axios; Teherán dice estar listo para la guerra",
    "pais": "IRN",
    "categoria": "guerra",
    "gravedad": 4,
@@ -42,14 +35,21 @@
    "pais": "IRN",
    "categoria": "ataque_buque",
    "gravedad": 4,
-   "sorpresa": 0.02
+   "sorpresa": 0.01
   },
   {
-   "titular": "El Brent sube cerca de un 7 % y ronda los 90 dólares por el temor a ataques a Irán",
+   "titular": "El Brent sube cerca de un 6 % y ronda los 89,5 dólares por el temor a ataques a Irán",
    "pais": "IRN",
    "categoria": "precio_sube",
    "gravedad": 3,
-   "sorpresa": 0.02
+   "sorpresa": 0.01
+  },
+  {
+   "titular": "La UE veta el GNL ruso desde el 1 de enero, con almacenes de gas en mínimos de cinco años",
+   "pais": "RUS",
+   "categoria": "sancion_nueva",
+   "gravedad": 3,
+   "sorpresa": 0.03
   }
  ]
 }
