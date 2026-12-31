@@ -1,0 +1,23 @@
+name: Laboratorio
+# Descarga datos públicos para los estudios. Se lanza al subir cambios a la rama «laboratorio» y deja el resultado en «lab-datos».
+on:
+  push: {branches: [laboratorio]}
+permissions: {contents: write}
+concurrency: {group: laboratorio, cancel-in-progress: true}
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy pandas eccodes requests xlrd
+      - run: python lab/tarea.py
+      - name: Guardar
+        if: always()
+        run: |
+          [ -d salida ] && [ -n "$(ls -A salida)" ] || exit 0
+          cd salida; git init -q -b lab-datos; git add -A
+          git -c user.name=radar -c user.email=radar@users.noreply.github.com commit -qm "datos de laboratorio $(date -u +%FT%H:%M)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" lab-datos
