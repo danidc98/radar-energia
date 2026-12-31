@@ -1,9 +1,48 @@
-{"t": "2026-12-31T07:41:58+00:00", "resumen": "Los ataques hutíes a Riad y la información de Axios de que Trump sopesa reanudar los ataques a Irán hicieron subir el Brent casi un 4 % de madrugada, tras caer un 3 % el miércoles. El crudo ya lo ha recogido en buena parte; las bolsas estaban cerradas y aún no.", "noticias": [
-{"titular": "Trump sopesa reanudar los ataques a gran escala contra Irán, según Axios; no hay decisión anunciada", "pais": "IRN", "categoria": "guerra", "gravedad": 4, "sorpresa": 0.35},
-{"titular": "Los hutíes afirman haber atacado cuatro objetivos saudíes y amenazan una torre de Riad; hubo alerta en la capital", "pais": "SAU", "categoria": "guerra", "gravedad": 4, "sorpresa": 0.3},
-{"titular": "El Brent sube casi un 4 % por los ataques a Riad y la posible ofensiva de EE. UU. contra Irán", "pais": "SAU", "categoria": "precio_sube", "gravedad": 3, "sorpresa": 0.25},
-{"titular": "Los hutíes afirman haber atacado instalaciones energéticas en Najrán y Jazán y una estación de bombeo de Aramco", "pais": "SAU", "categoria": "ataque_instalacion", "gravedad": 4, "sorpresa": 0.08},
-{"titular": "Irán afirma que un sexto petrolero arde tras chocar con una mina en Ormuz; UKMTO no lo confirma", "pais": "IRN", "categoria": "ataque_buque", "gravedad": 4, "sorpresa": 0.07},
-{"titular": "Incendio en varios tanques de crudo en el condado de Brazos, Texas, obliga a evacuar la zona", "pais": "USA", "categoria": "parada", "gravedad": 1, "sorpresa": 0.1},
-{"titular": "La EIA informó el miércoles de una subida inesperada del crudo almacenado en EE. UU.; ya está en precio", "pais": "USA", "categoria": "inventario_sube", "gravedad": 3, "sorpresa": 0.02}
-]}
+{
+ "t": "2026-12-31T08:42:09+00:00",
+ "resumen": "Lo único nuevo es que Irán eleva a siete los petroleros incendiados por minas en Ormuz, sin confirmación independiente conocida. El Brent ya había subido más de un 3 % de madrugada por Riad y la posible ofensiva de EE. UU., así que casi todo parece recogido.",
+ "noticias": [
+  {
+   "titular": "Irán afirma que ya son siete los petroleros incendiados tras chocar con minas en Ormuz",
+   "pais": "IRN",
+   "categoria": "ataque_buque",
+   "gravedad": 4,
+   "sorpresa": 0.15
+  },
+  {
+   "titular": "Trump sopesa reanudar los ataques a gran escala contra Irán, según Axios; sigue sin decisión anunciada",
+   "pais": "IRN",
+   "categoria": "guerra",
+   "gravedad": 4,
+   "sorpresa": 0.08
+  },
+  {
+   "titular": "Los hutíes afirman haber atacado cuatro objetivos saudíes; Riad dio por pasado el peligro tras la alerta",
+   "pais": "SAU",
+   "categoria": "guerra",
+   "gravedad": 4,
+   "sorpresa": 0.07
+  },
+  {
+   "titular": "El Brent sube más de un 3 % en la última sesión del año por Riad e Irán",
+   "pais": "SAU",
+   "categoria": "precio_sube",
+   "gravedad": 3,
+   "sorpresa": 0.05
+  },
+  {
+   "titular": "Enviados de EE. UU. plantearon a Europa recuperar gas ruso un 30 % más barato, según el WSJ",
+   "pais": "RUS",
+   "categoria": "negociacion",
+   "gravedad": 3,
+   "sorpresa": 0.05
+  },
+  {
+   "titular": "La EIA informó el miércoles de una subida inesperada del crudo almacenado; ya está en precio",
+   "pais": "USA",
+   "categoria": "inventario_sube",
+   "gravedad": 3,
+   "sorpresa": 0.02
+  }
+ ]
+}
