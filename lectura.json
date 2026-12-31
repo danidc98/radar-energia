@@ -1,55 +1,41 @@
 {
- "t": "2026-12-31T11:42:13+00:00",
- "resumen": "Sin hechos nuevos de peso en la última hora: el Brent sigue cerca de 89 dólares tras llegar a subir un 6 % por los posibles ataques de EE. UU. a Irán. El precio ya lo ha recogido, con poca negociación por fin de año.",
+ "t": "2026-12-31T12:42:05+00:00",
+ "resumen": "Sin novedades confirmadas en la última hora: siguen dominando los posibles nuevos ataques de EE. UU. a Irán y las minas en Ormuz. El Brent, en torno a 89,4 dólares, ya lo ha recogido.",
  "noticias": [
   {
-   "titular": "El Brent llegó a subir un 6 %, hasta 89,4 dólares, por el temor a nuevos ataques a Irán",
+   "titular": "Irán afirma que 13 barcos chocaron con minas cerca de Ormuz en dos noches; sin verificar",
    "pais": "IRN",
-   "categoria": "precio_sube",
-   "gravedad": 3,
+   "categoria": "ataque_buque",
+   "gravedad": 4,
    "sorpresa": 0.06
-  },
-  {
-   "titular": "El ministro de Exteriores iraní dice que el país está listo para la guerra",
-   "pais": "IRN",
-   "categoria": "guerra",
-   "gravedad": 3,
-   "sorpresa": 0.07
   },
   {
    "titular": "Trump sopesa nuevos ataques contra Irán, según NYT y Axios; sin decisión final",
    "pais": "IRN",
    "categoria": "guerra",
    "gravedad": 4,
-   "sorpresa": 0.03
+   "sorpresa": 0.02
   },
   {
-   "titular": "Irán afirma que siete petroleros ardieron por minas en Ormuz; sin verificar",
+   "titular": "El Brent se mantiene cerca de 89,4 dólares por el temor a nuevos ataques a Irán",
    "pais": "IRN",
-   "categoria": "ataque_buque",
-   "gravedad": 4,
+   "categoria": "precio_sube",
+   "gravedad": 3,
    "sorpresa": 0.03
   },
   {
-   "titular": "Los hutíes afirman haber atacado instalaciones energéticas saudíes, incluida una estación de bombeo de Aramco; ya conocido",
+   "titular": "Los hutíes afirman haber atacado instalaciones energéticas saudíes; ya conocido",
    "pais": "SAU",
    "categoria": "ataque_instalacion",
    "gravedad": 4,
-   "sorpresa": 0.03
-  },
-  {
-   "titular": "Las reservas de crudo de EE. UU. subieron 5 millones de barriles; se esperaba una bajada",
-   "pais": "USA",
-   "categoria": "inventario_sube",
-   "gravedad": 2,
-   "sorpresa": 0.04
-  },
-  {
-   "titular": "Sigue en vigor la tregua de Año Nuevo de dos días entre Rusia y Ucrania",
-   "pais": "UKR",
-   "categoria": "alto_fuego",
-   "gravedad": 2,
    "sorpresa": 0.02
+  },
+  {
+   "titular": "La UE deja de recibir gas ruso por barco y prepara el fin del suministro por tubería; medida ya prevista",
+   "pais": "RUS",
+   "categoria": "sancion_nueva",
+   "gravedad": 2,
+   "sorpresa": 0.03
   }
  ]
 }
