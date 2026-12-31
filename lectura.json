@@ -1,13 +1,13 @@
 {
- "t": "2026-12-31T14:41:56+00:00",
- "resumen": "No he encontrado hechos nuevos en las últimas dos horas: siguen dominando la posible reanudación de ataques a Irán y los barcos incendiados en Ormuz. El Brent ya lo recoge, con una subida superior al 5 % hasta unos 89 dólares.",
+ "t": "2026-12-31T15:42:09+00:00",
+ "resumen": "Poco nuevo: Irán afirma que otros dos petroleros chocaron con minas en Ormuz, sin verificar y sin hora de publicación confirmada. El Brent, cerca de 89 dólares (+5,5 %), ya recoge el temor a nuevos ataques de Estados Unidos.",
  "noticias": [
   {
-   "titular": "Irán afirma que 13 barcos chocaron con minas en Ormuz en dos noches; publicado de madrugada y sin verificar",
+   "titular": "La marina iraní afirma que otros dos petroleros chocaron con minas en el este de Ormuz; sin verificar",
    "pais": "IRN",
    "categoria": "ataque_buque",
    "gravedad": 4,
-   "sorpresa": 0.03
+   "sorpresa": 0.08
   },
   {
    "titular": "Trump sopesa nuevos ataques contra Irán, según medios; no consta ninguna decisión",
@@ -17,25 +17,32 @@
    "sorpresa": 0.02
   },
   {
-   "titular": "Irán amenaza con responder si Estados Unidos reanuda los ataques; advertencia ya conocida",
-   "pais": "IRN",
-   "categoria": "guerra",
-   "gravedad": 3,
-   "sorpresa": 0.03
-  },
-  {
-   "titular": "El Brent ronda los 89 dólares, con una subida superior al 5 % por el temor a ataques a Irán",
+   "titular": "El Brent sube más del 5 % y ronda los 89 dólares por el temor a ataques a Irán",
    "pais": "IRN",
    "categoria": "precio_sube",
    "gravedad": 3,
    "sorpresa": 0.02
   },
   {
-   "titular": "La UE prohíbe importar gas licuado ruso desde el 1 de enero; medida ya prevista",
-   "pais": "RUS",
-   "categoria": "sancion_nueva",
-   "gravedad": 3,
+   "titular": "La coalición liderada por Arabia Saudí retira 26 minas de rutas del mar Rojo, según Khaleej Times",
+   "pais": "YEM",
+   "categoria": "ruta_abierta",
+   "gravedad": 2,
+   "sorpresa": 0.06
+  },
+  {
+   "titular": "Los inventarios de crudo de Estados Unidos subieron 5 millones de barriles; dato publicado ayer",
+   "pais": "USA",
+   "categoria": "inventario_sube",
+   "gravedad": 2,
    "sorpresa": 0.02
+  },
+  {
+   "titular": "El tiempo cálido lleva el gas de Estados Unidos a mínimos de dos meses",
+   "pais": "USA",
+   "categoria": "clima",
+   "gravedad": 2,
+   "sorpresa": 0.04
   }
  ]
 }
