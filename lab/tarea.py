@@ -83,11 +83,36 @@ def precios():
             x=yahoo(f"NG{m}{a}.NYM","10y","1d")
             if x is not None and len(x): dd.append(x); n+=1
     print("contratos sueltos",n); pd.concat(dd).to_csv(S/"diario.csv.gz",index=False); pd.concat(hh).to_csv(S/"horario.csv.gz",index=False); print(pd.concat(dd).groupby("s").t.agg(["min","max","size"]).to_string()); print(pd.concat(hh).groupby("s").t.agg(["min","max","size"]).to_string())
-def otros():
-    for n,u in(("ngshistory.xls","https://ir.eia.gov/ngs/ngshistory.xls"),("wngsr.json","https://ir.eia.gov/ngs/wngsr.json"),("RNGC1d.xls","https://www.eia.gov/dnav/ng/hist_xls/RNGC1d.xls"),("RNGC2d.xls","https://www.eia.gov/dnav/ng/hist_xls/RNGC2d.xls"),("RNGWHHDd.xls","https://www.eia.gov/dnav/ng/hist_xls/RNGWHHDd.xls"),("iip.html","https://iip.gie.eu"),("gassco.html","https://umm.gassco.no/"),
-      ("ecmwf_gcs.index","https://storage.googleapis.com/ecmwf-open-data/20240401/00z/ifs/0p25/oper/20240401000000-24h-oper-fc.index"),("ecmwf_gcs2.index","https://storage.googleapis.com/ecmwf-open-data/20230201/00z/0p4-beta/oper/20230201000000-24h-oper-fc.index")):
-        b=pide(u); print(n,len(b) if b else b)
-        if b: (S/n).write_bytes(b)
+def publicacion(ini):
+    """Hora a la que NOAA publicó cada archivo (LastModified en su almacén público)"""
+    from concurrent.futures import ThreadPoolExecutor
+    from datetime import date
+    def uno(a):
+        m,d,c=a; ds=d.strftime("%Y%m%d"); f=[]
+        if m=="gefs": b,pre="noaa-gefs-pds",f"gefs.{ds}/{c:02d}/atmos/pgrb2ap5/geavg.t{c:02d}z.pgrb2a.0p50.f"
+        else: b,pre="noaa-gfs-bdp-pds",f"gfs.{ds}/{c:02d}/atmos/gfs.t{c:02d}z.pgrb2.1p00.f"
+        x=pide(f"https://{b}.s3.amazonaws.com/?list-type=2&max-keys=1000&prefix={pre}")
+        if x:
+            for k,t in re.findall(r"<Key>([^<]+)</Key><LastModified>([^<]+)</LastModified>",x.decode()):
+                if k.endswith(".idx"): continue
+                l=k.rsplit(".f",1)[-1]
+                if l.isdigit() and int(l)%12==0: f.append((m,ds,c,int(l),t[:19]))
+        return f
+    T=[(m,d,c) for m in("gefs","gfs") for d in pd.date_range(ini,datetime.now(timezone.utc).date()) for c in(0,6,12,18)]
+    with ThreadPoolExecutor(24) as ex: r=[y for x in ex.map(uno,T) for y in x]
+    p=pd.DataFrame(r,columns=["m","dia","ciclo","lead","t"]); p.to_csv(S/"publicacion.csv.gz",index=False); print("publicación",len(p)); print(p[p.dia==p.dia.max()].groupby(["m","ciclo"]).t.agg(["min","max","size"]))
+def minutos():
+    ah=int(time.time()); o=[]
+    for s in ("NG=F","UNG","TTF=F","EQT","BOIL"):
+        for i,dias,paso in(("5m",59,20),("1m",28,7)):
+            for k in range(0,dias,paso):
+                b=ah-86400*k; a=max(b-86400*paso,ah-86400*dias)
+                for e in range(3):
+                    try:
+                        x=http().request("GET",f"{Y}{s}?period1={a}&period2={b}&interval={i}",headers={"User-Agent":"Mozilla/5.0"}); j=json.loads(x.data)["chart"]["result"][0]; q=j["indicators"]["quote"][0]; o.append(pd.DataFrame(dict(s=s,i=i,t=j["timestamp"],o=q["open"],h=q["high"],l=q["low"],c=q["close"],v=q["volume"])).dropna(subset=["c"])); break
+                    except Exception as e_: err=e_; time.sleep(2)
+                else: print("minutos",s,i,k,repr(err)[:90])
+    p=pd.concat(o).drop_duplicates(["s","i","t"]); p.to_csv(S/"minutos.csv.gz",index=False); print(p.groupby(["s","i"]).t.agg(["min","max","size"]))
 if __name__=="__main__":
-    otros(); precios(); fin=(datetime.now(timezone.utc)-timedelta(days=1)).strftime("%Y-%m-%d")
-    modelo("gefs","2020-10-01",[0,6,12],fin); modelo("gfs","2021-01-15",[0,6,12],fin)
+    publicacion("2024-02-01"); minutos(); fin=(datetime.now(timezone.utc)-timedelta(days=1)).strftime("%Y-%m-%d")
+    for m,ini in(("gefs","2020-10-01"),("gfs","2021-03-23")): modelo(m,ini,[18],fin); (S/f"tiempo_{m}.npz").rename(S/f"tiempo_{m}18.npz")
