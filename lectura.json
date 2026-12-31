@@ -1,55 +1,9 @@
-{
- "t": "2026-12-30T18:42:02+00:00",
- "resumen": "Sin noticias de fondo nuevas en la última hora: el crudo sigue cayendo por el aumento de reservas en EE. UU. y el WTI suma cinco días de bajadas. El precio ya recoge ese dato y los ataques a petroleros de esta madrugada.",
- "noticias": [
-  {
-   "titular": "El WTI cae por quinto día seguido tras el fuerte aumento de las reservas de crudo de EE. UU.",
-   "pais": "USA",
-   "categoria": "precio_baja",
-   "gravedad": 2,
-   "sorpresa": 0.06
-  },
-  {
-   "titular": "Un petrolero es alcanzado en la refinería de Aramco en Jazán; UKMTO dice que la tripulación está a salvo",
-   "pais": "SAU",
-   "categoria": "ataque_buque",
-   "gravedad": 3,
-   "sorpresa": 0.04
-  },
-  {
-   "titular": "La EIA informó de una gran subida del crudo almacenado en EE. UU.; el precio ya lo recoge",
-   "pais": "USA",
-   "categoria": "inventario_sube",
-   "gravedad": 3,
-   "sorpresa": 0.03
-  },
-  {
-   "titular": "Los hutíes afirman haber atacado instalaciones energéticas saudíes; Riad no lo ha confirmado",
-   "pais": "SAU",
-   "categoria": "ataque_instalacion",
-   "gravedad": 4,
-   "sorpresa": 0.03
-  },
-  {
-   "titular": "Un petrolero es alcanzado por un proyectil en Ormuz, según UKMTO; tripulación a salvo",
-   "pais": "OMN",
-   "categoria": "ataque_buque",
-   "gravedad": 3,
-   "sorpresa": 0.02
-  },
-  {
-   "titular": "Irán afirma que petroleros chocaron con minas y arden en Ormuz; sin confirmación independiente",
-   "pais": "IRN",
-   "categoria": "ataque_buque",
-   "gravedad": 4,
-   "sorpresa": 0.02
-  },
-  {
-   "titular": "Rusia ataca la red eléctrica ucraniana horas antes de la tregua de Año Nuevo",
-   "pais": "UKR",
-   "categoria": "ataque_red",
-   "gravedad": 3,
-   "sorpresa": 0.01
-  }
- ]
-}
+{"t": "2026-12-31T07:41:58+00:00", "resumen": "Los ataques hutíes a Riad y la información de Axios de que Trump sopesa reanudar los ataques a Irán hicieron subir el Brent casi un 4 % de madrugada, tras caer un 3 % el miércoles. El crudo ya lo ha recogido en buena parte; las bolsas estaban cerradas y aún no.", "noticias": [
+{"titular": "Trump sopesa reanudar los ataques a gran escala contra Irán, según Axios; no hay decisión anunciada", "pais": "IRN", "categoria": "guerra", "gravedad": 4, "sorpresa": 0.35},
+{"titular": "Los hutíes afirman haber atacado cuatro objetivos saudíes y amenazan una torre de Riad; hubo alerta en la capital", "pais": "SAU", "categoria": "guerra", "gravedad": 4, "sorpresa": 0.3},
+{"titular": "El Brent sube casi un 4 % por los ataques a Riad y la posible ofensiva de EE. UU. contra Irán", "pais": "SAU", "categoria": "precio_sube", "gravedad": 3, "sorpresa": 0.25},
+{"titular": "Los hutíes afirman haber atacado instalaciones energéticas en Najrán y Jazán y una estación de bombeo de Aramco", "pais": "SAU", "categoria": "ataque_instalacion", "gravedad": 4, "sorpresa": 0.08},
+{"titular": "Irán afirma que un sexto petrolero arde tras chocar con una mina en Ormuz; UKMTO no lo confirma", "pais": "IRN", "categoria": "ataque_buque", "gravedad": 4, "sorpresa": 0.07},
+{"titular": "Incendio en varios tanques de crudo en el condado de Brazos, Texas, obliga a evacuar la zona", "pais": "USA", "categoria": "parada", "gravedad": 1, "sorpresa": 0.1},
+{"titular": "La EIA informó el miércoles de una subida inesperada del crudo almacenado en EE. UU.; ya está en precio", "pais": "USA", "categoria": "inventario_sube", "gravedad": 3, "sorpresa": 0.02}
+]}
