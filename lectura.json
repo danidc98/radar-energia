@@ -1,48 +1,48 @@
 {
- "t": "2026-12-31T15:42:09+00:00",
- "resumen": "Poco nuevo: Irán afirma que otros dos petroleros chocaron con minas en Ormuz, sin verificar y sin hora de publicación confirmada. El Brent, cerca de 89 dólares (+5,5 %), ya recoge el temor a nuevos ataques de Estados Unidos.",
+ "t": "2026-12-31T16:42:10+00:00",
+ "resumen": "Lo más nuevo es que el ejército saudí acusa a los hutíes de minar el sur del mar Rojo, sin hora de publicación comprobada. El Brent sube un 6,6 % y ya recoge casi todo el temor a nuevos ataques contra Irán.",
  "noticias": [
   {
-   "titular": "La marina iraní afirma que otros dos petroleros chocaron con minas en el este de Ormuz; sin verificar",
+   "titular": "El ejército saudí afirma que los hutíes han colocado minas en el sur del mar Rojo, según CNBC",
+   "pais": "YEM",
+   "categoria": "ruta_cerrada",
+   "gravedad": 4,
+   "sorpresa": 0.12
+  },
+  {
+   "titular": "Rusia ataca la red eléctrica de Ucrania horas antes de la tregua de Año Nuevo, según Oilprice",
+   "pais": "UKR",
+   "categoria": "ataque_red",
+   "gravedad": 2,
+   "sorpresa": 0.06
+  },
+  {
+   "titular": "Irán afirma que varios petroleros chocaron con minas en Ormuz; sin verificar",
    "pais": "IRN",
    "categoria": "ataque_buque",
    "gravedad": 4,
-   "sorpresa": 0.08
+   "sorpresa": 0.03
   },
   {
-   "titular": "Trump sopesa nuevos ataques contra Irán, según medios; no consta ninguna decisión",
+   "titular": "Trump sopesa nuevos ataques contra Irán, según medios; Teherán dice estar listo para la guerra",
    "pais": "IRN",
    "categoria": "guerra",
    "gravedad": 4,
    "sorpresa": 0.02
   },
   {
-   "titular": "El Brent sube más del 5 % y ronda los 89 dólares por el temor a ataques a Irán",
+   "titular": "El Brent sube un 6,6 % y ronda los 90 dólares por el temor a ataques a Irán",
    "pais": "IRN",
    "categoria": "precio_sube",
    "gravedad": 3,
-   "sorpresa": 0.02
+   "sorpresa": 0.03
   },
   {
-   "titular": "La coalición liderada por Arabia Saudí retira 26 minas de rutas del mar Rojo, según Khaleej Times",
-   "pais": "YEM",
-   "categoria": "ruta_abierta",
-   "gravedad": 2,
-   "sorpresa": 0.06
-  },
-  {
-   "titular": "Los inventarios de crudo de Estados Unidos subieron 5 millones de barriles; dato publicado ayer",
-   "pais": "USA",
-   "categoria": "inventario_sube",
-   "gravedad": 2,
-   "sorpresa": 0.02
-  },
-  {
-   "titular": "El tiempo cálido lleva el gas de Estados Unidos a mínimos de dos meses",
+   "titular": "El tiempo cálido sigue presionando a la baja el gas de Estados Unidos",
    "pais": "USA",
    "categoria": "clima",
    "gravedad": 2,
-   "sorpresa": 0.04
+   "sorpresa": 0.02
   }
  ]
 }
