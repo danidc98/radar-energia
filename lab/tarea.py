@@ -113,6 +113,27 @@ def minutos():
                     except Exception as e_: err=e_; time.sleep(2)
                 else: print("minutos",s,i,k,repr(err)[:90])
     p=pd.concat(o).drop_duplicates(["s","i","t"]); p.to_csv(S/"minutos.csv.gz",index=False); print(p.groupby(["s","i"]).t.agg(["min","max","size"]))
+def dukascopy(ini,s="GASCMDUSD"):
+    """Velas de un minuto (compra y venta) del archivo histórico gratuito de Dukascopy"""
+    import lzma,struct
+    H=urllib3.PoolManager(maxsize=8,block=True,retries=False,timeout=urllib3.Timeout(10,40)); cod={}
+    def uno(a):
+        d,l=a
+        for i in range(5):
+            try:
+                x=H.request("GET",f"https://datafeed.dukascopy.com/datafeed/{s}/{d.year}/{d.month-1:02d}/{d.day:02d}/{l}_candles_min_1.bi5"); cod[x.status]=cod.get(x.status,0)+1
+                if x.status==404 or (x.status==200 and not x.data): return None
+                if x.status==200:
+                    b=lzma.decompress(x.data); r=np.frombuffer(b,dtype=np.dtype([("t",">i4"),("o",">i4"),("c",">i4"),("l",">i4"),("h",">i4"),("v",">f4")])); t0=int(datetime(d.year,d.month,d.day,tzinfo=timezone.utc).timestamp())
+                    return pd.DataFrame({"t":t0+r["t"].astype(np.int64),"l":l,"o":r["o"].astype(np.int32),"h":r["h"].astype(np.int32),"lo":r["l"].astype(np.int32),"c":r["c"].astype(np.int32),"v":r["v"].astype(np.float32)})
+                if x.status in(401,403): return None
+            except Exception as e: cod[type(e).__name__]=cod.get(type(e).__name__,0)+1
+            time.sleep(2*(i+1))
+        return None
+    T=[(d,l) for d in pd.date_range(ini,datetime.now(timezone.utc).date()) if d.dayofweek!=5 for l in("BID","ASK")]; t0=time.time()
+    with ThreadPoolExecutor(8) as ex: r=[x for x in ex.map(uno,T) if x is not None]
+    print("dukascopy",s,"respuestas",cod,"archivos",len(r),"de",len(T),f"{time.time()-t0:.0f}s")
+    if r:
+        q=pd.concat(r); q=q[q.v>0]; q.to_parquet(S/f"{s}.parquet",index=False,compression="zstd"); print(q.groupby("l").t.agg(["min","max","size"])); print(q.head(3).to_string()); print(q.tail(3).to_string())
 if __name__=="__main__":
-    publicacion("2024-02-01"); minutos(); fin=(datetime.now(timezone.utc)-timedelta(days=1)).strftime("%Y-%m-%d")
-    for m,ini in(("gefs","2020-10-01"),("gfs","2021-03-23")): modelo(m,ini,[18],fin); (S/f"tiempo_{m}.npz").rename(S/f"tiempo_{m}18.npz")
+    dukascopy("2020-10-01"); publicacion("2020-10-01")
