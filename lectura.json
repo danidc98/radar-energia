@@ -1,8 +1,55 @@
-{"t": "2026-12-31T10:42:00+00:00", "resumen": "Sin hechos nuevos relevantes en la última hora: siguen mandando el posible ataque de EE. UU. a Irán y las minas que Irán denuncia en Ormuz. El Brent ronda los 88,9 dólares y ya recoge en gran parte ambas noticias.", "noticias": [
-{"titular": "Irán afirma que siete petroleros ardieron por minas en Ormuz; sin verificar, EE. UU. negó afirmaciones similares anteriores", "pais": "IRN", "categoria": "ataque_buque", "gravedad": 4, "sorpresa": 0.06},
-{"titular": "El Brent se mantiene cerca de 88,9 dólares, con poca negociación por fin de año", "pais": "IRN", "categoria": "precio_sube", "gravedad": 3, "sorpresa": 0.06},
-{"titular": "Trump sopesa nuevos ataques contra Irán, según Axios y NYT; sin decisión final", "pais": "IRN", "categoria": "guerra", "gravedad": 4, "sorpresa": 0.04},
-{"titular": "Los hutíes afirman haber atacado cuatro objetivos en Arabia Saudí; ya conocido", "pais": "SAU", "categoria": "guerra", "gravedad": 4, "sorpresa": 0.02},
-{"titular": "Entra en vigor la tregua de Año Nuevo entre Rusia y Ucrania, tras ataques mortales previos", "pais": "UKR", "categoria": "alto_fuego", "gravedad": 2, "sorpresa": 0.04},
-{"titular": "Rusia atacó la red energética de Ucrania antes de la tregua y dejó a decenas de miles sin luz", "pais": "UKR", "categoria": "ataque_red", "gravedad": 3, "sorpresa": 0.02}
-]}
+{
+ "t": "2026-12-31T11:42:13+00:00",
+ "resumen": "Sin hechos nuevos de peso en la última hora: el Brent sigue cerca de 89 dólares tras llegar a subir un 6 % por los posibles ataques de EE. UU. a Irán. El precio ya lo ha recogido, con poca negociación por fin de año.",
+ "noticias": [
+  {
+   "titular": "El Brent llegó a subir un 6 %, hasta 89,4 dólares, por el temor a nuevos ataques a Irán",
+   "pais": "IRN",
+   "categoria": "precio_sube",
+   "gravedad": 3,
+   "sorpresa": 0.06
+  },
+  {
+   "titular": "El ministro de Exteriores iraní dice que el país está listo para la guerra",
+   "pais": "IRN",
+   "categoria": "guerra",
+   "gravedad": 3,
+   "sorpresa": 0.07
+  },
+  {
+   "titular": "Trump sopesa nuevos ataques contra Irán, según NYT y Axios; sin decisión final",
+   "pais": "IRN",
+   "categoria": "guerra",
+   "gravedad": 4,
+   "sorpresa": 0.03
+  },
+  {
+   "titular": "Irán afirma que siete petroleros ardieron por minas en Ormuz; sin verificar",
+   "pais": "IRN",
+   "categoria": "ataque_buque",
+   "gravedad": 4,
+   "sorpresa": 0.03
+  },
+  {
+   "titular": "Los hutíes afirman haber atacado instalaciones energéticas saudíes, incluida una estación de bombeo de Aramco; ya conocido",
+   "pais": "SAU",
+   "categoria": "ataque_instalacion",
+   "gravedad": 4,
+   "sorpresa": 0.03
+  },
+  {
+   "titular": "Las reservas de crudo de EE. UU. subieron 5 millones de barriles; se esperaba una bajada",
+   "pais": "USA",
+   "categoria": "inventario_sube",
+   "gravedad": 2,
+   "sorpresa": 0.04
+  },
+  {
+   "titular": "Sigue en vigor la tregua de Año Nuevo de dos días entre Rusia y Ucrania",
+   "pais": "UKR",
+   "categoria": "alto_fuego",
+   "gravedad": 2,
+   "sorpresa": 0.02
+  }
+ ]
+}
