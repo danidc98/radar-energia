@@ -135,5 +135,25 @@ def dukascopy(ini,s="GASCMDUSD"):
     print("dukascopy",s,"respuestas",cod,"archivos",len(r),"de",len(T),f"{time.time()-t0:.0f}s")
     if r:
         q=pd.concat(r); q=q[q.v>0]; q.to_parquet(S/f"{s}.parquet",index=False,compression="zstd"); print(q.groupby("l").t.agg(["min","max","size"])); print(q.head(3).to_string()); print(q.tail(3).to_string())
-if __name__=="__main__":
-    dukascopy("2020-10-01"); publicacion("2020-10-01")
+def baja(s,**k):
+    q="&".join(f"{a}={b}" for a,b in k.items())
+    for e in range(3):
+        try:
+            x=http().request("GET",f"{Y}{s}?{q}",headers={"User-Agent":"Mozilla/5.0"}); j=json.loads(x.data)["chart"]["result"][0]; q_=j["indicators"]["quote"][0]; return pd.DataFrame(dict(s=s,t=j["timestamp"],o=q_["open"],h=q_["high"],l=q_["low"],c=q_["close"],v=q_["volume"])).dropna(subset=["c"])
+        except Exception as e_: err=e_; time.sleep(2)
+    print("sin datos",s,k,repr(err)[:80])
+def acciones():
+    ah=int(time.time()); L=[]
+    for s in "UNG EQT AR RRC EXE SPY XLE NG=F CRK CNX GPOR SM NFG EXPE WMB KMI LNG".split():
+        x=baja(s,period1=0,period2=ah,interval="1d")
+        if x is not None: L.append(x)
+    x=pd.concat(L); x.to_csv(S/"diario_largo.csv.gz",index=False); print(x.groupby("s").t.agg(["min","max","size"])); M=[]
+    for s in "EQT AR RRC EXE UNG CRK CNX SPY".split():
+        for i,dias,paso in(("1m",28,7),("5m",59,20)):
+            for k in range(0,dias,paso):
+                b=ah-86400*k; x=baja(s,period1=max(b-86400*paso,ah-86400*dias),period2=b,interval=i,includePrePost="true")
+                if x is not None: x["i"]=i; M.append(x)
+        x=baja(s,range="730d",interval="1h",includePrePost="true")
+        if x is not None: x["i"]="1h"; M.append(x)
+    x=pd.concat(M).drop_duplicates(["s","i","t"]); x.to_csv(S/"acciones_min.csv.gz",index=False); print(x.groupby(["s","i"]).t.agg(["min","max","size"]))
+if __name__=="__main__": acciones()
