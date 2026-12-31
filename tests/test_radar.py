@@ -166,6 +166,45 @@ def test_minutos():
     a=U.analiza(*crea(.006)); assert a["eventos"]==2*len(dd) and a["superado"] and a["metodos"]["texto"]["superado"] and a["metodos"]["ola"]["superado"],a["metodos"]
     b=U.analiza(*crea(0)); assert not b["superado"],b["metodos"]            # si el salto ya ocurrió entero, no hay ventaja
     json.dumps(a,default=float)
+def mundo_gas(der,n=1100,seed=5):
+    """Gas y productoras ficticios. der = parte del movimiento nocturno del gas que las productoras recogen DESPUÉS de abrir."""
+    from radar import gas as Z
+    g=np.random.default_rng(seed); dd=pd.bdate_range("2021-01-01",periods=n).strftime("%Y-%m-%d"); no=g.normal(0,.025,n); fil=[]; c=10.
+    for d,x in zip(dd,no): o=c*np.exp(x); c=o*np.exp(g.normal(0,.02)); fil.append((d,o,c,Z.GAS))
+    for s in Z.PROD:
+        c=50.
+        for d,x in zip(dd,no): o=c*np.exp(.3*x+g.normal(0,.01)); c=o*np.exp(der*x+g.normal(0,.018)); fil.append((d,o,c,s))
+    return pd.DataFrame(fil,columns=["fecha","o","c","s"])
+def test_gas():
+    from radar import gas as Z,precios as P
+    tmp=Path(tempfile.mkdtemp()); Z.EXAMEN,Z.REG,Z.WEB=tmp/"e.json",tmp/"v.json",tmp
+    for der in(0,.15):
+        d=mundo_gas(der); t=Z.tabla(d); r=Z.nota(t,"2021-01-01","2026-12-31"); print(f"  sintético gas retraso={der}: {r}"); assert r["aprueba"]==(der>0)
+    # sin futuro: cambiar lo posterior no cambia la señal de ese día, y la señal no usa el cierre del propio día
+    f=t.index[700]; d2=d.copy(); m=d2.fecha>f; d2.loc[m,["o","c"]]*=3; d2.loc[d2.fecha==f,"c"]*=2; assert np.allclose(Z.tabla(d2).z.loc[:f],t.z.loc[:f],equal_nan=True)
+    # los límites publicados la víspera son los que aplica la regla al día siguiente
+    n=Z.niveles(Z.tabla(d[d.fecha<=f])); sig=t.index[701]
+    for k,señal in((n["sube"]*1.002,1),(n["sube"]*.998,0),(n["baja"]*1.002,0),(n["baja"]*.998,-1)):
+        q=d[d.fecha<=sig].copy(); q.loc[(q.fecha==sig)&(q.s==Z.GAS),"o"]=k; op=Z.operaciones(Z.tabla(q)); assert (int(op.lado.get(sig,0)))==señal,(k,señal)
+    # ventas: gana si la cesta baja, siempre después de costes
+    x=Z.operaciones(t); y=x.iloc[5]; assert abs(y.neta-(y.lado*t.dia[x.index[5]]-Z.COSTE))<1e-9
+    # el marcador anota una vez y no reescribe
+    ini,Z.INICIO=Z.INICIO,t.index[1000]; a=Z.en_vivo(t); t2=t.copy(); t2["dia"]*=-1; b=Z.en_vivo(t2); assert a["n"]>5 and a["lista"]==b["lista"] and a["sesiones"]==100; Z.INICIO=ini
+    # fases del mercado: preapertura provisional, apertura definitiva
+    import time; ah=time.time(); gr,P.grafica=P.grafica,None
+    def falsa(ini,velas): return lambda s,q,i=1: dict(timestamp=[v[0] for v in velas],indicators=dict(quote=[dict(open=[v[1]*(1 if s==Z.GAS else 5) for v in velas],close=[v[2]*(1 if s==Z.GAS else 5) for v in velas])]),meta=dict(currentTradingPeriod=dict(regular=dict(start=ini,end=ini+23400))))
+    n=dict(cierre=10.,sd=2.); P.grafica=falsa(ah+600,[(ah-900,10.,10.1),(ah-300,10.2,10.5)]); q=Z.ahora(n); assert q["fase"]=="previa" and q["lado"]==1 and q["p"]==10.5 and q["dia"] is None
+    P.grafica=falsa(ah-3600,[(ah-4000,10.5,10.6),(ah-3600,9.7,9.6),(ah-300,9.5,9.4)]); q=Z.ahora(n); assert q["fase"]=="abierta" and q["lado"]==-1 and q["p"]==9.7 and abs(q["dia"]-100*(1-9.4/9.7))<.01,q
+    P.grafica=falsa(ah-90000,[(ah-90000,10.,10.)]); assert Z.ahora(n)["fase"]=="cerrada"; P.grafica=lambda *a,**k:None; assert Z.ahora(n)["fase"]=="cerrada"; P.grafica=gr
+def test_tiempo():
+    from radar import tiempo as W
+    h,c=W.grados(np.full(len(W.P),0.)); assert abs(h-33)<1e-9 and c==0; h,c=W.grados(np.full(len(W.P),30.)); assert h==0 and abs(c-21)<1e-9
+    # malla de medio grado con temperatura = latitud + longitud/10: la interpolación la devuelve exacta, empiece en 0 o en 180
+    la=90-np.arange(361)*.5; lo=np.arange(720)*.5; m=la[:,None]+(lo[None]/10); e=W.P[:,0]+(W.P[:,1]%360)/10; assert np.allclose(W.interpola(m,720,361),e) and np.allclose(W.interpola(np.roll(m,360,axis=1),720,361,180),e)
+    # el cambio compara las mismas horas de validez
+    u=timezone.utc; r0=datetime(2026,12,28,0,tzinfo=u); dem=lambda t:20+10*np.sin(t.timestamp()/2e5); corr=lambda r,x:dict(h=[(dem(r+W.H12*(i+1))+x)/W.KH for i in range(32)],c=[0.]*32); R={r0+W.H12*k:corr(r0+W.H12*k,.5*k) for k in range(6)}
+    assert abs(W.cambio(R,r0+W.H12*5,r0+W.H12*3)-1.*30/2)<1e-6 and W.cambio(R,r0,r0) is None and W.cambio(R,r0+W.H12*9,r0) is None
+    q=W.resumen(R); assert len(q["dias"])==14 and q["t"].startswith("2026-12-30T12") and q["grados_normal"]>300 and abs(q["cambio"]-15)<.1 and len(q["historia"])==6
 def test_calendario():
     import run; tmp=Path(tempfile.mkdtemp()); C.DATOS=tmp; u=timezone.utc; run.config.DATOS=tmp
     from radar import motor as Q; Q.ESTADO=tmp/"m.npz"

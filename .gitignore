@@ -19,3 +19,7 @@ datos/marcas.json
 /lectura.json
 /candidata.json
 datos/recorrido.json
+datos/tiempo.json
+datos/gas_examen.json
+datos/gas_vivo.json
+site/data/gas.json

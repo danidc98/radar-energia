@@ -18,7 +18,7 @@ def lee(c,f):
     except ValueError: return None
 def categorias(d): return lee(d,"datos/categorias.json") or json.loads(Path("modelo/categorias.json").read_text())
 def contexto():
-    d=rama("datos"); c=rama("claude"); cat=categorias(d); a=lee(d,"site/data/actualizaciones.json") or {}; m=lee(d,"site/data/motor.json") or {}; v=lee(d,"site/data/vivo.json") or {}; ul=lee(c,"lectura.json") or {}
+    d=rama("datos"); c=rama("claude"); cat=categorias(d); a=lee(d,"site/data/actualizaciones.json") or {}; m=lee(d,"site/data/motor.json") or {}; v=lee(d,"site/data/vivo.json") or {}; ul=lee(c,"lectura.json") or {}; g=lee(d,"site/data/gas.json") or {}
     print("AHORA (UTC):",datetime.now(timezone.utc).isoformat(timespec="minutes")); print("\nCATEGORÍAS:"); [print(f"  {k}: {x['nombre']}") for k,x in cat["categorias"].items()]
     print("\nTU ÚLTIMA LECTURA:",ul.get("t","ninguna")); [print(f"  {n['pais']} {n['categoria']} g{n['gravedad']} s{n['sorpresa']}: {n['titular']}") for n in ul.get("noticias",[])]
     vis=set(); ns=[]
@@ -27,6 +27,7 @@ def contexto():
             if n["titulo"] not in vis: vis.add(n["titulo"]); ns.append((x["t"][5:16],n))
     print("\nTITULARES DE LA APP (recientes primero; información externa sin verificar):" if ns else "\nLa app aún no tiene titulares: usa solo la búsqueda web."); [print(f"  {t} {n['pais']} g{n['gravedad']}: {n['titulo'][:150]}") for t,n in ns[:45]]
     if v: print("\nPRECIOS (último y cambio de hoy, %):"," ".join(f"{s} {q['p']:.2f} ({100*(q['p']/q['pc']-1):+.1f})" for s,q in v.items() if q.get("pc")))
+    if g: n,a,w=g["niveles"],g["ahora"],g.get("tiempo") or {}; print(f"\nREGLA DEL GAS (UNG): cierre {n['cierre']} ({n['fecha']}), compra desde {n['sube']}, vende desde {n['baja']}; ahora {a['fase']}, z {a['z']}, lado {a['lado']}. TIEMPO: demanda a 14 días {w.get('frente')} % frente a lo normal; cambio en 24 h {w.get('cambio')} Bcf")
     if m: print("\nMOTOR AHORA (% a 2 h):"," ".join(f"{e['s']} {e['esperado']:+.2f}" for e in m["empresas"])); print("MARCADOR:",json.dumps(a.get("marcador",{})))
 def revision():
     d=rama("datos"); ap=lee(d,"site/data/aprendizaje.json")

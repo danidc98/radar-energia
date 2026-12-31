@@ -21,7 +21,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid
 nav button{flex:1 0 auto;border:0;background:none;border-radius:0;padding:10px 12px;border-bottom:3px solid transparent;font-weight:500}nav button[aria-selected=true]{border-color:var(--hotf)}
 </style>
 <header class="w"><h1>Radar energía</h1><span id="cab" class="s"></span></header>
-<nav aria-label="Secciones"><div class="w" role="tablist"><button role="tab" data-v="mapa">Mapa</button><button role="tab" data-v="bolsa">Bolsa</button><button role="tab" data-v="analisis">Mi análisis</button><button role="tab" data-v="prediccion">Predicción</button><button role="tab" data-v="estudio">Dos años</button></div></nav>
+<nav aria-label="Secciones"><div class="w" role="tablist"><button role="tab" data-v="mapa">Mapa</button><button role="tab" data-v="bolsa">Bolsa</button><button role="tab" data-v="gas">Gas</button><button role="tab" data-v="analisis">Mi análisis</button><button role="tab" data-v="prediccion">Predicción</button><button role="tab" data-v="estudio">Dos años</button></div></nav>
 <main>
 <section id="mapa">
 <style>
@@ -49,6 +49,16 @@ nav button{flex:1 0 auto;border:0;background:none;border-radius:0;padding:10px 1
 <div id="bcon"><h3>Conectar el tiempo real</h3><p>Usa una clave gratuita y personal de <a href="https://finnhub.io/register" target="_blank" rel="noopener">Finnhub</a>. Se guarda solo en este navegador: no la subas al repositorio ni la compartas.</p>
 <form id="bf" style="display:block"><label for="bk">Clave de Finnhub</label><div class="con"><input id="bk" type="password" autocomplete="off" spellcheck="false" required><button class="p">Conectar</button><button type="button" id="bx" hidden>Quitar clave</button></div></form>
 <h3 style="margin-top:28px">Qué es directo y qué no</h3><p><strong>En directo:</strong> las empresas de EE. UU. y la cotización en Nueva York de Shell, BP, TotalEnergies, Eni y Equinor, en dólares. Su mercado abre normalmente de 15:30 a 22:00, hora de Madrid.</p><p><strong>Con retraso:</strong> Repsol, Iberdrola, Engie, RWE y el futuro del Brent. El directo de las bolsas europeas es de pago.</p></div></div>
+</section>
+<section id="gas" hidden>
+<style>
+.ley{position:relative;height:74px;margin:20px 0 8px}.ley.sin{margin-top:-10px}.ley i{position:absolute;top:26px;height:14px}.ley .v{background:var(--baj)}.ley .n{background:var(--lin)}.ley .c{background:var(--hotf)}.ley b{position:absolute;top:18px;width:4px;height:30px;margin-left:-2px;background:var(--ink)}
+.ley span{position:absolute;font-size:14px;transform:translateX(-50%);white-space:nowrap}.ley .ar{top:0;font-weight:600}.ley .ab{top:50px;color:var(--sua)}
+#gas ol,#gas ul{padding-left:20px;margin:.5em 0;max-width:68ch}#gas li{margin:6px 0}#gas h3{margin-top:32px}#gas .dos>div>h3:first-child{margin-top:0}.exa td:nth-child(n+2){white-space:nowrap}.exa small{display:block}
+#gan{height:210px}#gtl{height:230px}.sen{font-size:18px;font-weight:600}
+</style>
+<div class="w"><div class="bl" id="ghoy" aria-live="polite"></div></div>
+<div class="w dos"><div id="gre"></div><div id="gti"></div></div>
 </section>
 <section id="analisis" hidden>
 <style>

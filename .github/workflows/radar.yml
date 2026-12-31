@@ -36,6 +36,8 @@ jobs:
         if: env.MODO == 'historico'
         run: python run.py historico 290
       - run: python run.py escuchar
+      - name: Tiempo y regla del gas
+        run: python run.py gas || echo "Sin lectura nueva del gas"
       - name: Estudio de los primeros minutos (claves de Alpaca)
         if: env.MODO == 'minutos'
         env: {ALPACA_KEY: "${{ secrets.ALPACA_KEY }}", ALPACA_SECRET: "${{ secrets.ALPACA_SECRET }}"}
@@ -53,7 +55,7 @@ jobs:
         run: |
           T=$(mktemp -d); mkdir -p $T/datos $T/site
           cp -r site/data $T/site/
-          for f in agregados bloques titulares motor.npz categorias.json intentos.json marcas.json recorrido.json velas.csv actualizaciones.json intradia.txt estado.json precios.csv predicciones.json brent.csv; do [ -e datos/$f ] && cp -r datos/$f $T/datos/; done
+          for f in agregados bloques titulares motor.npz categorias.json intentos.json marcas.json recorrido.json velas.csv actualizaciones.json intradia.txt estado.json precios.csv predicciones.json brent.csv tiempo.json gas_examen.json gas_vivo.json; do [ -e datos/$f ] && cp -r datos/$f $T/datos/; done
           cd $T; git init -q -b datos; git add -A
           git -c user.name=radar -c user.email=radar@users.noreply.github.com commit -qm "datos $(date -u +%FT%H:%M)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" datos

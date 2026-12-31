@@ -26,7 +26,17 @@ Las categorías y los pesos iniciales se escribieron conociendo parte de 2025-20
 
 **Lectura por API (opcional, se cobra aparte):** guarda `ANTHROPIC_API_KEY` en Settings → Secrets and variables → Actions. Lee de lunes a viernes, de 05 a 20 UTC, si hay noticias de gravedad 3 o más, hasta 24 veces al día (`MAX_CONSULTAS_DIA`).
 
-## Por qué no acertaba la dirección, y qué sí predice
+## Gas: del tiempo a la bolsa (la única regla de dirección que ha aprobado)
+`superordenador de NOAA → demanda de gas → precio del gas → productoras`
+
+- **Tiempo (`radar/tiempo.py`):** baja la media del conjunto GEFS a las 00 y las 12 UTC, calcula los grados-día de 42 ciudades según el gas que gastan y compara cada previsión con la anterior. En invierno, ese cambio explica el 22 % de lo que se mueve el gas de un día a otro.
+- **Regla (`radar/gas.py`):** si UNG abre a más de una desviación típica de su cierre anterior, se entra en EQT, AR, RRC y EXE en la dirección del gas y se sale en el cierre. Neto por operación: +0,41 % (examen 2007-2016) y +0,37 % (examen 2025-2026). Los límites de cada sesión se conocen desde el cierre anterior.
+- **Marcador:** `datos/gas_vivo.json`, con dinero ficticio desde el 31-12-2026. Cada operación se anota una vez y no se reescribe.
+- **No toques sus números** (90 sesiones, 1 desviación, cuatro empresas, apertura y cierre): si los cambias, los exámenes dejan de valer.
+
+Todo lo probado, también lo que suspendió, está en [estudios/gas.md](estudios/gas.md).
+
+## Por qué no acertaba la dirección con noticias, y qué sí predice
 - **La fuente llega tarde.** Un modelo de texto entrenado con los titulares de GDELT sabe qué hizo el Brent 6-12 horas ANTES (correlación 0,09 en desarrollo, t=7; 0,14 en el examen final, t=6) y nada de las 2 horas siguientes (−0,01 y 0,02).
 - **Recorrido (`radar/recorrido.py`):** cuánto se moverá cada acción en 2 horas. R² 0,53 con datos no vistos, frente a 0,29 de la media reciente. Usa solo precios: las noticias no lo mejoran.
 - **Primeros minutos (`radar/minutos.py`):** estudio con noticias de hora exacta y velas de un minuto. Guarda `ALPACA_KEY` y `ALPACA_SECRET` en Settings → Secrets and variables → Actions y lanza Radar en modo `minutos`. Las reglas de aprobado están escritas en el archivo y se fijaron antes de ver los datos.
@@ -39,6 +49,7 @@ El directo sirve para seguir precios y tus análisis; no alimenta al modelo.
 ## En tu ordenador
     pip install -r requirements.txt
     python run.py historico && python run.py precios && python run.py estudiar
+    python run.py gas
     python run.py escuchar --siempre     # en otra terminal, cada 15 minutos
     python run.py servir                 # http://localhost:8000
 
@@ -52,6 +63,7 @@ El directo sirve para seguir precios y tus análisis; no alimenta al modelo.
 | `radar/modelo.py` | LightGBM con validación hacia delante, comparado con «solo precios» y «comprar siempre» |
 | `radar/motor.py`, `modelo/categorias.json` | El motor de Claude |
 | `radar/intradia.py` | Registra y puntúa cada actualización, e incluye dos métodos de comparación: modelo intradía y reglas. Aprende de las noticias en bloques de 30 min, las velas de una hora (hasta 730 días) y el histórico diario (3 años), y publica la reacción media de cada empresa por tipo de noticia y los días cubiertos |
+| `radar/tiempo.py`, `radar/gas.py`, `modelo/gas_normal.json` | Previsión del tiempo, regla de las productoras de gas y demanda normal por fecha |
 | `radar/simulador.py` | Stop, objetivo, cierre del día, tamaño, límites y costes |
 | `radar/estudio_brent.py`, `datos/catalogo.py` | Estudio de 42 sucesos sobre el Brent |
 | `tests/test_radar.py` | Pruebas con datos sintéticos, incluida la de no mirar al futuro |

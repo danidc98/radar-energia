@@ -5,6 +5,7 @@
   python run.py precios             actualiza cotizaciones
   python run.py estudiar            estudio de dos años y validación del modelo
   python run.py aprender            el motor de Claude reaprende sus pesos
+  python run.py gas                 tiempo en EE. UU., regla de las productoras de gas y su marcador
   python run.py minutos             ¿queda algo en los primeros minutos? (necesita claves de Alpaca)
   python run.py predecir            predicción de hoy (solo antes de abrir) y puntuación de las anteriores
   python run.py servir              abre la app en http://localhost:8000
@@ -41,12 +42,18 @@ def main(a):
     elif o=="precios":
         from radar import precios; precios.actualizar()
     elif o=="estudiar":
-        from radar import modelo,intradia,motor,estudio_brent; estudio_brent.main(True); 
-        for n,f in(("diario",modelo.estudiar),("intradía",intradia.estudiar),("motor de Claude",motor.aprende)):
+        from radar import modelo,intradia,motor,estudio_brent,gas; estudio_brent.main(True); 
+        for n,f in(("diario",modelo.estudiar),("intradía",intradia.estudiar),("motor de Claude",motor.aprende),("gas",gas.estudia)):
             try: f()
             except (SystemExit,Exception) as e: print("Pendiente,",n+":",e)
     elif o=="aprender":
         from radar import motor; motor.aprende()
+    elif o=="gas":
+        from radar import gas
+        if not gas.EXAMEN.exists():
+            try: gas.estudia()
+            except (SystemExit,Exception) as e: print("Pendiente, historia del gas:",e)
+        gas.actualizar()
     elif o=="minutos":
         from radar import minutos; minutos.estudiar()
     elif o=="predecir":
