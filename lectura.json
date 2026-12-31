@@ -1,48 +1,48 @@
 {
- "t": "2026-12-31T08:42:09+00:00",
- "resumen": "Lo único nuevo es que Irán eleva a siete los petroleros incendiados por minas en Ormuz, sin confirmación independiente conocida. El Brent ya había subido más de un 3 % de madrugada por Riad y la posible ofensiva de EE. UU., así que casi todo parece recogido.",
+ "t": "2026-12-31T09:42:12+00:00",
+ "resumen": "Irán eleva a 13 los buques que, según afirma, chocaron con minas junto a Ormuz en dos noches, sin verificación independiente. El Brent ya sube más de un 4 % y ronda los 88 dólares, así que el precio lo recoge en gran parte.",
  "noticias": [
   {
-   "titular": "Irán afirma que ya son siete los petroleros incendiados tras chocar con minas en Ormuz",
+   "titular": "Irán afirma que 13 buques chocaron con minas junto a Ormuz en dos noches; sin verificación independiente",
    "pais": "IRN",
    "categoria": "ataque_buque",
    "gravedad": 4,
-   "sorpresa": 0.15
+   "sorpresa": 0.12
   },
   {
-   "titular": "Trump sopesa reanudar los ataques a gran escala contra Irán, según Axios; sigue sin decisión anunciada",
+   "titular": "El Brent amplía la subida a más del 4 % y ronda los 88 dólares, según medios",
    "pais": "IRN",
-   "categoria": "guerra",
-   "gravedad": 4,
+   "categoria": "precio_sube",
+   "gravedad": 3,
    "sorpresa": 0.08
   },
   {
-   "titular": "Los hutíes afirman haber atacado cuatro objetivos saudíes; Riad dio por pasado el peligro tras la alerta",
+   "titular": "Trump sopesa nuevos ataques a gran escala contra Irán, según Axios; sin decisión anunciada",
+   "pais": "IRN",
+   "categoria": "guerra",
+   "gravedad": 4,
+   "sorpresa": 0.05
+  },
+  {
+   "titular": "Los hutíes afirman haber atacado objetivos saudíes, incluido Riad; ya estaba en la lectura anterior",
    "pais": "SAU",
    "categoria": "guerra",
    "gravedad": 4,
-   "sorpresa": 0.07
+   "sorpresa": 0.03
   },
   {
-   "titular": "El Brent sube más de un 3 % en la última sesión del año por Riad e Irán",
-   "pais": "SAU",
-   "categoria": "precio_sube",
-   "gravedad": 3,
-   "sorpresa": 0.05
-  },
-  {
-   "titular": "Enviados de EE. UU. plantearon a Europa recuperar gas ruso un 30 % más barato, según el WSJ",
+   "titular": "Enviados de EE. UU. plantearon a Europa recuperar gas ruso más barato, según el WSJ",
    "pais": "RUS",
    "categoria": "negociacion",
    "gravedad": 3,
-   "sorpresa": 0.05
+   "sorpresa": 0.02
   },
   {
-   "titular": "La EIA informó el miércoles de una subida inesperada del crudo almacenado; ya está en precio",
+   "titular": "Subida de los inventarios de crudo de EE. UU. publicada el miércoles; ya está en precio",
    "pais": "USA",
    "categoria": "inventario_sube",
    "gravedad": 3,
-   "sorpresa": 0.02
+   "sorpresa": 0.01
   }
  ]
 }
