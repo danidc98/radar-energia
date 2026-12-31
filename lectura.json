@@ -1,48 +1,8 @@
-{
- "t": "2026-12-31T09:42:12+00:00",
- "resumen": "Irán eleva a 13 los buques que, según afirma, chocaron con minas junto a Ormuz en dos noches, sin verificación independiente. El Brent ya sube más de un 4 % y ronda los 88 dólares, así que el precio lo recoge en gran parte.",
- "noticias": [
-  {
-   "titular": "Irán afirma que 13 buques chocaron con minas junto a Ormuz en dos noches; sin verificación independiente",
-   "pais": "IRN",
-   "categoria": "ataque_buque",
-   "gravedad": 4,
-   "sorpresa": 0.12
-  },
-  {
-   "titular": "El Brent amplía la subida a más del 4 % y ronda los 88 dólares, según medios",
-   "pais": "IRN",
-   "categoria": "precio_sube",
-   "gravedad": 3,
-   "sorpresa": 0.08
-  },
-  {
-   "titular": "Trump sopesa nuevos ataques a gran escala contra Irán, según Axios; sin decisión anunciada",
-   "pais": "IRN",
-   "categoria": "guerra",
-   "gravedad": 4,
-   "sorpresa": 0.05
-  },
-  {
-   "titular": "Los hutíes afirman haber atacado objetivos saudíes, incluido Riad; ya estaba en la lectura anterior",
-   "pais": "SAU",
-   "categoria": "guerra",
-   "gravedad": 4,
-   "sorpresa": 0.03
-  },
-  {
-   "titular": "Enviados de EE. UU. plantearon a Europa recuperar gas ruso más barato, según el WSJ",
-   "pais": "RUS",
-   "categoria": "negociacion",
-   "gravedad": 3,
-   "sorpresa": 0.02
-  },
-  {
-   "titular": "Subida de los inventarios de crudo de EE. UU. publicada el miércoles; ya está en precio",
-   "pais": "USA",
-   "categoria": "inventario_sube",
-   "gravedad": 3,
-   "sorpresa": 0.01
-  }
- ]
-}
+{"t": "2026-12-31T10:42:00+00:00", "resumen": "Sin hechos nuevos relevantes en la última hora: siguen mandando el posible ataque de EE. UU. a Irán y las minas que Irán denuncia en Ormuz. El Brent ronda los 88,9 dólares y ya recoge en gran parte ambas noticias.", "noticias": [
+{"titular": "Irán afirma que siete petroleros ardieron por minas en Ormuz; sin verificar, EE. UU. negó afirmaciones similares anteriores", "pais": "IRN", "categoria": "ataque_buque", "gravedad": 4, "sorpresa": 0.06},
+{"titular": "El Brent se mantiene cerca de 88,9 dólares, con poca negociación por fin de año", "pais": "IRN", "categoria": "precio_sube", "gravedad": 3, "sorpresa": 0.06},
+{"titular": "Trump sopesa nuevos ataques contra Irán, según Axios y NYT; sin decisión final", "pais": "IRN", "categoria": "guerra", "gravedad": 4, "sorpresa": 0.04},
+{"titular": "Los hutíes afirman haber atacado cuatro objetivos en Arabia Saudí; ya conocido", "pais": "SAU", "categoria": "guerra", "gravedad": 4, "sorpresa": 0.02},
+{"titular": "Entra en vigor la tregua de Año Nuevo entre Rusia y Ucrania, tras ataques mortales previos", "pais": "UKR", "categoria": "alto_fuego", "gravedad": 2, "sorpresa": 0.04},
+{"titular": "Rusia atacó la red energética de Ucrania antes de la tregua y dejó a decenas de miles sin luz", "pais": "UKR", "categoria": "ataque_red", "gravedad": 3, "sorpresa": 0.02}
+]}
