@@ -142,18 +142,14 @@ def baja(s,**k):
             x=http().request("GET",f"{Y}{s}?{q}",headers={"User-Agent":"Mozilla/5.0"}); j=json.loads(x.data)["chart"]["result"][0]; q_=j["indicators"]["quote"][0]; return pd.DataFrame(dict(s=s,t=j["timestamp"],o=q_["open"],h=q_["high"],l=q_["low"],c=q_["close"],v=q_["volume"])).dropna(subset=["c"])
         except Exception as e_: err=e_; time.sleep(2)
     print("sin datos",s,k,repr(err)[:80])
-def acciones():
+def otras():
     ah=int(time.time()); L=[]
-    for s in "UNG EQT AR RRC EXE SPY XLE NG=F CRK CNX GPOR SM NFG EXPE WMB KMI LNG".split():
+    for s in "USO BNO COP EOG OXY DVN APA FANG XOP XOM CVX GLD NEM B AEM KGC GDX SLV PAAS AG HL CPER FCX SCCO SPY".split():
         x=baja(s,period1=0,period2=ah,interval="1d")
         if x is not None: L.append(x)
-    x=pd.concat(L); x.to_csv(S/"diario_largo.csv.gz",index=False); print(x.groupby("s").t.agg(["min","max","size"])); M=[]
-    for s in "EQT AR RRC EXE UNG CRK CNX SPY".split():
-        for i,dias,paso in(("1m",28,7),("5m",59,20)):
-            for k in range(0,dias,paso):
-                b=ah-86400*k; x=baja(s,period1=max(b-86400*paso,ah-86400*dias),period2=b,interval=i,includePrePost="true")
-                if x is not None: x["i"]=i; M.append(x)
-        x=baja(s,range="730d",interval="1h",includePrePost="true")
-        if x is not None: x["i"]="1h"; M.append(x)
-    x=pd.concat(M).drop_duplicates(["s","i","t"]); x.to_csv(S/"acciones_min.csv.gz",index=False); print(x.groupby(["s","i"]).t.agg(["min","max","size"]))
-if __name__=="__main__": acciones()
+    x=pd.concat(L); x.to_csv(S/"otras_diario.csv.gz",index=False); print(x.groupby("s").t.agg(["min","max","size"])); M=[]
+    for s in "BZ=F CL=F NG=F SHEL.L BP.L TTE.PA EQNR.OL REP.MC ENI.MI AKRBP.OL VAR.OL GALP.LS OMV.VI ENG.MC NTGY.MC ^STOXX50E".split():
+        x=baja(s,range="730d",interval="1h")
+        if x is not None: M.append(x)
+    x=pd.concat(M).drop_duplicates(["s","t"]); x.to_csv(S/"europa_horas.csv.gz",index=False); print(x.groupby("s").t.agg(["min","max","size"]))
+if __name__=="__main__": otras()

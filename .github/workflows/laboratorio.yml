@@ -18,6 +18,6 @@ jobs:
         if: always()
         run: |
           [ -d salida ] && [ -n "$(ls -A salida)" ] || exit 0
-          cd salida; git init -q -b lab-datos-2; git add -A
+          cd salida; git init -q -b lab-datos-3; git add -A
           git -c user.name=radar -c user.email=radar@users.noreply.github.com commit -qm "datos de laboratorio $(date -u +%FT%H:%M)"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" lab-datos-2
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" lab-datos-3
