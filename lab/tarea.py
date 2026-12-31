@@ -152,4 +152,12 @@ def otras():
         x=baja(s,range="730d",interval="1h")
         if x is not None: M.append(x)
     x=pd.concat(M).drop_duplicates(["s","t"]); x.to_csv(S/"europa_horas.csv.gz",index=False); print(x.groupby("s").t.agg(["min","max","size"]))
-if __name__=="__main__": otras()
+def sonda():
+    H=urllib3.PoolManager(retries=False,timeout=urllib3.Timeout(10,30)); n=0
+    for s in("GASCMDUSD","EQTUSUSD","ARUSUSD","RRCUSUSD"):
+        for d,l in((datetime(2026,12,14),"BID"),(datetime(2026,12,14),"ASK"),(datetime(2025,1,15),"BID"),(datetime(2022,1,19),"BID")):
+            t=time.time()
+            try: x=H.request("GET",f"https://datafeed.dukascopy.com/datafeed/{s}/{d.year}/{d.month-1:02d}/{d.day:02d}/{l}_candles_min_1.bi5"); print(s,d.date(),l,x.status,len(x.data),f"{time.time()-t:.1f}s",dict(x.headers).get("Retry-After"),flush=True)
+            except Exception as e: print(s,d.date(),l,"ERROR",repr(e)[:120],f"{time.time()-t:.1f}s",flush=True)
+            time.sleep(1)
+if __name__=="__main__": sonda()
