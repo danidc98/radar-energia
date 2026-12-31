@@ -1,0 +1,13 @@
+"""Ciudades y pesos. calor: consumo anual aproximado de gas en hogares y comercios de su zona (EE. UU. en Bcf, Europa en TWh).
+frio: peso aproximado en la generación eléctrica con gas para aire acondicionado. Son estimaciones redondeadas."""
+US=[("Boston",42.36,-71.06,290,2),("Hartford",41.76,-72.67,110,1),("New York",40.71,-74.01,480,5),("Buffalo",42.89,-78.88,330,1),("Newark",40.74,-74.17,400,3),("Philadelphia",39.95,-75.17,220,3),("Pittsburgh",40.44,-79.99,235,2),
+("Washington",38.90,-77.04,290,4),("Richmond",37.54,-77.44,60,3),("Charlotte",35.23,-80.84,185,6),("Atlanta",33.75,-84.39,190,6),("Cleveland",41.50,-81.69,240,1),("Columbus",39.96,-83.00,240,3),("Detroit",42.33,-83.05,500,3),("Indianapolis",39.77,-86.16,230,2),
+("Chicago",41.88,-87.63,660,3),("Milwaukee",43.04,-87.91,240,1),("Minneapolis",44.98,-93.27,310,1),("Des Moines",41.59,-93.62,205,1),("St Louis",38.63,-90.20,100,2),("Kansas City",39.10,-94.58,180,2),("Louisville",38.25,-85.76,95,2),("Nashville",36.16,-86.78,135,3),
+("Little Rock",34.75,-92.29,75,2),("Oklahoma City",35.47,-97.52,110,4),("Dallas",32.78,-96.80,220,8),("Houston",29.76,-95.37,170,8),("San Antonio",29.42,-98.49,60,5),("New Orleans",29.95,-90.07,70,5),("Birmingham",33.52,-86.80,110,6),("Denver",39.74,-104.99,235,1),
+("Salt Lake City",40.76,-111.89,180,1),("Phoenix",33.45,-112.07,75,6),("Albuquerque",35.08,-106.65,60,1),("Las Vegas",36.17,-115.14,85,3),("Los Angeles",34.05,-118.24,400,5),("Sacramento",38.58,-121.49,280,3),("Portland",45.52,-122.68,80,1),("Seattle",47.61,-122.33,160,0),
+("Billings",45.78,-108.50,45,0),("Miami",25.76,-80.19,30,8),("Tampa",27.95,-82.46,50,9)]
+EU=[("Berlin",52.52,13.40,70,0),("Hamburgo",53.55,9.99,60,0),("Essen",51.46,7.01,110,0),("Frankfurt",50.11,8.68,70,0),("Munich",48.14,11.58,70,0),("Leipzig",51.34,12.37,30,0),("Londres",51.51,-0.13,140,0),("Birmingham UK",52.48,-1.90,80,0),("Manchester",53.48,-2.24,90,0),("Glasgow",55.86,-4.25,40,0),
+("Milan",45.46,9.19,130,0),("Bolonia",44.49,11.34,50,0),("Roma",41.90,12.50,50,0),("Napoles",40.85,14.27,20,0),("Turin",45.07,7.69,30,0),("Paris",48.86,2.35,110,0),("Lyon",45.76,4.84,50,0),("Lille",50.63,3.06,40,0),("Toulouse",43.60,1.44,20,0),("Amsterdam",52.37,4.90,130,0),("Bruselas",50.85,4.35,70,0),
+("Varsovia",52.23,21.01,45,0),("Cracovia",50.06,19.94,35,0),("Viena",48.21,16.37,35,0),("Praga",50.08,14.44,40,0),("Budapest",47.50,19.04,55,0),("Bucarest",44.43,26.10,45,0),("Bratislava",48.15,17.11,20,0),("Madrid",40.42,-3.70,30,0),("Barcelona",41.39,2.17,20,0),("Bilbao",43.26,-2.93,10,0),
+("Copenhague",55.68,12.57,10,0),("Zurich",47.38,8.54,15,0),("Dublin",53.35,-6.26,10,0)]
+TODOS=US+EU
