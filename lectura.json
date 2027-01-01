@@ -1,55 +1,69 @@
 {
- "t": "2026-12-31T18:42:11+00:00",
- "resumen": "Sin novedades claras en la última hora: siguen dominando los posibles ataques de Trump a Irán y las minas en Ormuz y el mar Rojo. El Brent, cerca de 89,5 dólares (+6 %), ya lo ha recogido.",
+ "t": "2027-01-01T07:42:14+00:00",
+ "resumen": "Trump rebaja la urgencia de un ataque a Irán, mientras se informa de explosiones en el sur del país, aunque ambos gobiernos niegan que hubiera ataques. El Brent ya recogió el temor a la guerra con un alza del 7 %, pero quizá no este matiz, porque hoy es festivo y la hora exacta no está confirmada.",
  "noticias": [
   {
-   "titular": "Un segundo petrolero, alcanzado en el puerto saudí de Jazán, según Maritime Executive; hora sin confirmar",
-   "pais": "SAU",
+   "titular": "Trump dice que no hay ataques inminentes contra Irán, aunque asegura que «se porta mal»",
+   "pais": "IRN",
+   "categoria": "negociacion",
+   "gravedad": 4,
+   "sorpresa": 0.35
+  },
+  {
+   "titular": "Medios informan de explosiones en Bandar Abbas y Qeshm; EE. UU. e Irán niegan que haya habido ataques",
+   "pais": "IRN",
+   "categoria": "guerra",
+   "gravedad": 3,
+   "sorpresa": 0.15
+  },
+  {
+   "titular": "Un petrolero sufre una explosión frente a Omán, según Gulf News; causa y hora sin confirmar",
+   "pais": "OMN",
    "categoria": "ataque_buque",
+   "gravedad": 3,
+   "sorpresa": 0.2
+  },
+  {
+   "titular": "Ministros de Exteriores de cinco países visitan Irán para evitar que se reanude la guerra, según prensa árabe",
+   "pais": "IRN",
+   "categoria": "negociacion",
+   "gravedad": 3,
+   "sorpresa": 0.15
+  },
+  {
+   "titular": "Petronet renueva la fuerza mayor por el bloqueo del GNL de Catar, según Data Portuaria; hora sin confirmar",
+   "pais": "QAT",
+   "categoria": "parada",
    "gravedad": 3,
    "sorpresa": 0.08
   },
   {
-   "titular": "La coalición saudí afirma haber retirado 26 minas hutíes de rutas del mar Rojo",
-   "pais": "YEM",
-   "categoria": "ruta_cerrada",
-   "gravedad": 4,
-   "sorpresa": 0.03
-  },
-  {
-   "titular": "Los hutíes piden evacuar siete puertos saudíes del mar Rojo y dicen haber atacado instalaciones energéticas",
-   "pais": "SAU",
-   "categoria": "ataque_instalacion",
-   "gravedad": 4,
-   "sorpresa": 0.03
-  },
-  {
-   "titular": "Trump sopesa nuevos ataques contra Irán, según Axios; Teherán dice estar listo para la guerra",
+   "titular": "Dos marinos indios desaparecidos tras el ataque a un petrolero de bandera liberiana en Ormuz",
    "pais": "IRN",
-   "categoria": "guerra",
-   "gravedad": 4,
-   "sorpresa": 0.02
+   "categoria": "ataque_buque",
+   "gravedad": 3,
+   "sorpresa": 0.04
   },
   {
-   "titular": "Irán afirma que siete petroleros ardieron tras chocar con minas en Ormuz; sin verificar",
+   "titular": "Irán afirma que más petroleros han chocado con minas cerca de Ormuz; ninguna autoridad marítima lo confirma",
    "pais": "IRN",
    "categoria": "ataque_buque",
    "gravedad": 4,
-   "sorpresa": 0.01
+   "sorpresa": 0.03
   },
   {
-   "titular": "El Brent sube cerca de un 6 % y ronda los 89,5 dólares por el temor a ataques a Irán",
+   "titular": "Entra en vigor el veto de la UE al GNL ruso, ya previsto por el mercado",
+   "pais": "RUS",
+   "categoria": "sancion_nueva",
+   "gravedad": 3,
+   "sorpresa": 0.02
+  },
+  {
+   "titular": "El Brent cierra 2026 en 90,26 dólares, un 7 % más en el día, por el temor a ataques a Irán",
    "pais": "IRN",
    "categoria": "precio_sube",
    "gravedad": 3,
    "sorpresa": 0.01
-  },
-  {
-   "titular": "La UE veta el GNL ruso desde el 1 de enero, con almacenes de gas en mínimos de cinco años",
-   "pais": "RUS",
-   "categoria": "sancion_nueva",
-   "gravedad": 3,
-   "sorpresa": 0.03
   }
  ]
 }
