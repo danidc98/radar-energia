@@ -1,69 +1,9 @@
-{
- "t": "2027-01-01T07:42:14+00:00",
- "resumen": "Trump rebaja la urgencia de un ataque a Irán, mientras se informa de explosiones en el sur del país, aunque ambos gobiernos niegan que hubiera ataques. El Brent ya recogió el temor a la guerra con un alza del 7 %, pero quizá no este matiz, porque hoy es festivo y la hora exacta no está confirmada.",
- "noticias": [
-  {
-   "titular": "Trump dice que no hay ataques inminentes contra Irán, aunque asegura que «se porta mal»",
-   "pais": "IRN",
-   "categoria": "negociacion",
-   "gravedad": 4,
-   "sorpresa": 0.35
-  },
-  {
-   "titular": "Medios informan de explosiones en Bandar Abbas y Qeshm; EE. UU. e Irán niegan que haya habido ataques",
-   "pais": "IRN",
-   "categoria": "guerra",
-   "gravedad": 3,
-   "sorpresa": 0.15
-  },
-  {
-   "titular": "Un petrolero sufre una explosión frente a Omán, según Gulf News; causa y hora sin confirmar",
-   "pais": "OMN",
-   "categoria": "ataque_buque",
-   "gravedad": 3,
-   "sorpresa": 0.2
-  },
-  {
-   "titular": "Ministros de Exteriores de cinco países visitan Irán para evitar que se reanude la guerra, según prensa árabe",
-   "pais": "IRN",
-   "categoria": "negociacion",
-   "gravedad": 3,
-   "sorpresa": 0.15
-  },
-  {
-   "titular": "Petronet renueva la fuerza mayor por el bloqueo del GNL de Catar, según Data Portuaria; hora sin confirmar",
-   "pais": "QAT",
-   "categoria": "parada",
-   "gravedad": 3,
-   "sorpresa": 0.08
-  },
-  {
-   "titular": "Dos marinos indios desaparecidos tras el ataque a un petrolero de bandera liberiana en Ormuz",
-   "pais": "IRN",
-   "categoria": "ataque_buque",
-   "gravedad": 3,
-   "sorpresa": 0.04
-  },
-  {
-   "titular": "Irán afirma que más petroleros han chocado con minas cerca de Ormuz; ninguna autoridad marítima lo confirma",
-   "pais": "IRN",
-   "categoria": "ataque_buque",
-   "gravedad": 4,
-   "sorpresa": 0.03
-  },
-  {
-   "titular": "Entra en vigor el veto de la UE al GNL ruso, ya previsto por el mercado",
-   "pais": "RUS",
-   "categoria": "sancion_nueva",
-   "gravedad": 3,
-   "sorpresa": 0.02
-  },
-  {
-   "titular": "El Brent cierra 2026 en 90,26 dólares, un 7 % más en el día, por el temor a ataques a Irán",
-   "pais": "IRN",
-   "categoria": "precio_sube",
-   "gravedad": 3,
-   "sorpresa": 0.01
-  }
- ]
-}
+{"t":"2027-01-01T08:42:02+00:00","resumen":"Sin hechos nuevos confirmados en la última hora: lo principal añadido es la interceptación saudí de un ataque hutí, conocida de madrugada. El Brent cerró 2026 en 90,26 dólares y ya recoge buena parte del riesgo con Irán, aunque no el matiz posterior de Trump.","noticias":[
+{"titular":"La coalición saudí dice haber interceptado un misil de crucero, dos drones y un barco explosivo hutíes","pais":"SAU","categoria":"guerra","gravedad":3,"sorpresa":0.2},
+{"titular":"La coalición saudí dice haber retirado 26 minas a la deriva en el sur del mar Rojo","pais":"YEM","categoria":"ruta_cerrada","gravedad":3,"sorpresa":0.12},
+{"titular":"Trump dice que no hay ataques inminentes contra Irán, aunque asegura que «se porta mal»","pais":"IRN","categoria":"negociacion","gravedad":4,"sorpresa":0.09},
+{"titular":"Un petrolero informa de una explosión por un proyectil desconocido al norte de Sohar, según UKMTO; ocurrió el 31 de diciembre","pais":"OMN","categoria":"ataque_buque","gravedad":3,"sorpresa":0.08},
+{"titular":"Medios iraníes informan de explosiones en Bandar Abbas y Qeshm, sin ataque confirmado","pais":"IRN","categoria":"guerra","gravedad":3,"sorpresa":0.05},
+{"titular":"Irán afirma que siete petroleros ardieron tras chocar con minas en Ormuz; sin verificar","pais":"IRN","categoria":"ataque_buque","gravedad":4,"sorpresa":0.03},
+{"titular":"Entra en vigor el veto de la UE al GNL ruso, ya previsto por el mercado","pais":"RUS","categoria":"sancion_nueva","gravedad":3,"sorpresa":0.01}
+]}
