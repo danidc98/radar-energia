@@ -1,46 +1,53 @@
 {
- "t": "2027-01-01T14:42:04+00:00",
- "resumen": "Poco nuevo en la última hora: Irán atribuye ahora a minas los cuatro petroleros siniestrados en torno a Ormuz y la tregua de Año Nuevo en Ucrania parece mantenerse. El Brent ya recogió la tensión con la subida del 7 % de la sesión anterior y sigue cerca de 90 dólares.",
+ "t": "2027-01-01T15:42:09+00:00",
+ "resumen": "Sin cambios de fondo en la última hora: siguen los petroleros siniestrados en Ormuz y Trump sin decisión sobre Irán. El Brent, cerca de 90 dólares tras subir un 7 %, ya recoge casi todo.",
  "noticias": [
   {
-   "titular": "La marina iraní afirma que los cuatro petroleros siniestrados en torno a Ormuz chocaron con minas",
+   "titular": "Dos marineros indios desaparecidos tras el ataque a un petrolero de bandera liberiana cerca de Ormuz",
+   "pais": "ARE",
+   "categoria": "ataque_buque",
+   "gravedad": 3,
+   "sorpresa": 0.08
+  },
+  {
+   "titular": "La marina iraní afirma que cuatro petroleros chocaron con minas en torno a Ormuz; sin confirmación independiente",
    "pais": "IRN",
    "categoria": "ataque_buque",
    "gravedad": 3,
-   "sorpresa": 0.09
+   "sorpresa": 0.03
   },
   {
-   "titular": "La tregua de Año Nuevo de dos días entre Rusia y Ucrania parece mantenerse, con canje de prisioneros",
-   "pais": "UKR",
-   "categoria": "alto_fuego",
+   "titular": "El tráfico por Ormuz sigue un 75 % por debajo del nivel previo al conflicto, según Gulf News",
+   "pais": "IRN",
+   "categoria": "ruta_cerrada",
+   "gravedad": 3,
+   "sorpresa": 0.04
+  },
+  {
+   "titular": "El sector petrolero de EE. UU. reacciona al temor de que Cuba ataque rutas marítimas; es solo una preocupación",
+   "pais": "CUB",
+   "categoria": "guerra",
    "gravedad": 2,
    "sorpresa": 0.1
+  },
+  {
+   "titular": "La reserva de petróleo de EE. UU. está en su mínimo de 44 años, según un titular de prensa",
+   "pais": "USA",
+   "categoria": "inventario_baja",
+   "gravedad": 2,
+   "sorpresa": 0.05
+  },
+  {
+   "titular": "Trump sopesa nuevos ataques a Irán sin nada inminente; Teherán se dice preparado para volver a la guerra",
+   "pais": "IRN",
+   "categoria": "guerra",
+   "gravedad": 3,
+   "sorpresa": 0.04
   },
   {
    "titular": "Irán prevé reunir el domingo en Teherán a ministros de Pakistán, Turquía, Egipto, Arabia Saudí y Catar",
    "pais": "IRN",
    "categoria": "negociacion",
-   "gravedad": 3,
-   "sorpresa": 0.04
-  },
-  {
-   "titular": "Trump sopesa nuevos ataques a Irán, pero dice que no hay nada inminente; explosiones en Irán sin explicar",
-   "pais": "IRN",
-   "categoria": "guerra",
-   "gravedad": 3,
-   "sorpresa": 0.07
-  },
-  {
-   "titular": "Explosión oída en Riad tras una alerta aérea; causa y daños siguen sin confirmar",
-   "pais": "SAU",
-   "categoria": "guerra",
-   "gravedad": 3,
-   "sorpresa": 0.06
-  },
-  {
-   "titular": "El Brent sigue cerca de 90 dólares tras subir un 7 % en la sesión anterior",
-   "pais": "IRN",
-   "categoria": "precio_sube",
    "gravedad": 3,
    "sorpresa": 0.02
   },
