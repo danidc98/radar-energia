@@ -1,62 +1,41 @@
 {
- "t": "2027-01-01T11:42:25+00:00",
- "resumen": "Pocas novedades: Irán busca conversaciones regionales y se informa de dos petroleros alcanzados en Ormuz, quizá ya conocidos. El Brent, cerca de 90 dólares tras subir un 7 %, ya recoge casi toda la tensión.",
+ "t": "2027-01-01T12:42:23+00:00",
+ "resumen": "Sin novedades claras en la última hora: solo más detalles sobre los petroleros dañados cerca de Ormuz y las conversaciones previstas en Teherán. El Brent, cerca de 90 dólares tras subir un 7 %, ya recoge casi toda la tensión con Irán.",
  "noticias": [
   {
-   "titular": "Al Jazeera titula que dos petroleros habrían sido alcanzados en Ormuz; podría solaparse con ataques ya conocidos",
+   "titular": "Irán espera en Teherán esta semana a ministros de Pakistán, Turquía, Egipto, Arabia Saudí y Catar para conversaciones regionales",
    "pais": "IRN",
-   "categoria": "ataque_buque",
+   "categoria": "negociacion",
    "gravedad": 3,
    "sorpresa": 0.1
   },
   {
-   "titular": "Irán busca acoger conversaciones regionales, según Al Jazeera y Arab News; sin acuerdo anunciado",
+   "titular": "La marina iraní afirma que dos petroleros explotaron tras chocar con minas en Ormuz; sin hora ni verificación independiente",
    "pais": "IRN",
-   "categoria": "negociacion",
-   "gravedad": 3,
-   "sorpresa": 0.12
-  },
-  {
-   "titular": "Washington y Teherán niegan las informaciones sobre nuevos bombardeos en Irán, según un agregador de noticias",
-   "pais": "IRN",
-   "categoria": "negociacion",
+   "categoria": "ataque_buque",
    "gravedad": 3,
    "sorpresa": 0.08
   },
   {
-   "titular": "El Brent se mantiene cerca de 90 dólares tras subir un 7 % en la sesión anterior",
+   "titular": "UKMTO informa de un proyectil que causó una explosión en un petrolero frente a Sohar, Omán; Irán habla de mina",
+   "pais": "OMN",
+   "categoria": "ataque_buque",
+   "gravedad": 3,
+   "sorpresa": 0.08
+  },
+  {
+   "titular": "El Brent sigue cerca de 90 dólares tras subir un 7 % en la sesión anterior",
    "pais": "IRN",
    "categoria": "precio_sube",
    "gravedad": 3,
-   "sorpresa": 0.03
-  },
-  {
-   "titular": "Medios estatales iraníes afirman que siete petroleros ardieron tras chocar con minas en Ormuz; sin verificar",
-   "pais": "IRN",
-   "categoria": "ataque_buque",
-   "gravedad": 4,
-   "sorpresa": 0.03
-  },
-  {
-   "titular": "Trump dice que no hay ataques inminentes contra Irán, aunque lo acusa de portarse mal",
-   "pais": "IRN",
-   "categoria": "negociacion",
-   "gravedad": 4,
    "sorpresa": 0.02
   },
   {
-   "titular": "La coalición saudí dice haber retirado 26 minas a la deriva en el sur del mar Rojo",
-   "pais": "YEM",
+   "titular": "Trump dice que no hay nada inminente contra Irán, aunque mantiene la amenaza de nuevos ataques",
+   "pais": "IRN",
    "categoria": "guerra",
-   "gravedad": 3,
-   "sorpresa": 0.05
-  },
-  {
-   "titular": "La tregua de Año Nuevo entre Rusia y Ucrania parece mantenerse, con acusaciones mutuas de violaciones",
-   "pais": "UKR",
-   "categoria": "alto_fuego",
-   "gravedad": 2,
-   "sorpresa": 0.06
+   "gravedad": 4,
+   "sorpresa": 0.02
   },
   {
    "titular": "Entra en vigor el veto de la UE al GNL ruso, medida ya prevista",
