@@ -1,7 +1,55 @@
-{"t":"2027-01-01T13:42:16+00:00","resumen":"Lo nuevo son explosiones sin explicar en Irán y una detonación oída en Riad tras una alerta aérea, con origen sin confirmar. El Brent sigue cerca de 90 dólares y ya recogía buena parte de la tensión tras subir un 7 % en la última sesión.","noticias":[
-{"titular":"Explosiones sin explicar en Irán en Nochevieja; Trump dice que no hay nada inminente","pais":"IRN","categoria":"guerra","gravedad":3,"sorpresa":0.2},
-{"titular":"Se oye una explosión en Riad tras una alerta de amenaza aérea; causa y daños sin confirmar","pais":"SAU","categoria":"guerra","gravedad":3,"sorpresa":0.2},
-{"titular":"Irán afirma que cuatro petroleros ardieron en torno a Ormuz; dos, según su marina, por minas","pais":"IRN","categoria":"ataque_buque","gravedad":3,"sorpresa":0.1},
-{"titular":"Irán espera esta semana en Teherán a ministros de Pakistán, Turquía, Egipto, Arabia Saudí y Catar","pais":"IRN","categoria":"negociacion","gravedad":3,"sorpresa":0.05},
-{"titular":"El Brent se mantiene cerca de 90 dólares tras la subida del 7 % de la sesión anterior","pais":"IRN","categoria":"precio_sube","gravedad":3,"sorpresa":0.02},
-{"titular":"Entra en vigor el veto de la UE al GNL ruso, medida ya prevista","pais":"RUS","categoria":"sancion_nueva","gravedad":3,"sorpresa":0.02}]}
+{
+ "t": "2027-01-01T14:42:04+00:00",
+ "resumen": "Poco nuevo en la última hora: Irán atribuye ahora a minas los cuatro petroleros siniestrados en torno a Ormuz y la tregua de Año Nuevo en Ucrania parece mantenerse. El Brent ya recogió la tensión con la subida del 7 % de la sesión anterior y sigue cerca de 90 dólares.",
+ "noticias": [
+  {
+   "titular": "La marina iraní afirma que los cuatro petroleros siniestrados en torno a Ormuz chocaron con minas",
+   "pais": "IRN",
+   "categoria": "ataque_buque",
+   "gravedad": 3,
+   "sorpresa": 0.09
+  },
+  {
+   "titular": "La tregua de Año Nuevo de dos días entre Rusia y Ucrania parece mantenerse, con canje de prisioneros",
+   "pais": "UKR",
+   "categoria": "alto_fuego",
+   "gravedad": 2,
+   "sorpresa": 0.1
+  },
+  {
+   "titular": "Irán prevé reunir el domingo en Teherán a ministros de Pakistán, Turquía, Egipto, Arabia Saudí y Catar",
+   "pais": "IRN",
+   "categoria": "negociacion",
+   "gravedad": 3,
+   "sorpresa": 0.04
+  },
+  {
+   "titular": "Trump sopesa nuevos ataques a Irán, pero dice que no hay nada inminente; explosiones en Irán sin explicar",
+   "pais": "IRN",
+   "categoria": "guerra",
+   "gravedad": 3,
+   "sorpresa": 0.07
+  },
+  {
+   "titular": "Explosión oída en Riad tras una alerta aérea; causa y daños siguen sin confirmar",
+   "pais": "SAU",
+   "categoria": "guerra",
+   "gravedad": 3,
+   "sorpresa": 0.06
+  },
+  {
+   "titular": "El Brent sigue cerca de 90 dólares tras subir un 7 % en la sesión anterior",
+   "pais": "IRN",
+   "categoria": "precio_sube",
+   "gravedad": 3,
+   "sorpresa": 0.02
+  },
+  {
+   "titular": "En vigor el veto de la UE al GNL ruso, medida ya prevista",
+   "pais": "RUS",
+   "categoria": "sancion_nueva",
+   "gravedad": 3,
+   "sorpresa": 0.01
+  }
+ ]
+}
