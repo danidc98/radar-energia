@@ -1,55 +1,48 @@
 {
- "t": "2027-01-01T15:42:09+00:00",
- "resumen": "Sin cambios de fondo en la última hora: siguen los petroleros siniestrados en Ormuz y Trump sin decisión sobre Irán. El Brent, cerca de 90 dólares tras subir un 7 %, ya recoge casi todo.",
+ "t": "2027-01-01T16:42:02+00:00",
+ "resumen": "No hay hechos nuevos confirmados en la última hora: siguen los incidentes con petroleros en Ormuz y las explosiones sin explicar en Irán. El Brent, en torno a 90 dólares, ya recoge buena parte de la tensión.",
  "noticias": [
   {
-   "titular": "Dos marineros indios desaparecidos tras el ataque a un petrolero de bandera liberiana cerca de Ormuz",
-   "pais": "ARE",
+   "titular": "Medios estatales iraníes afirman que 13 buques chocaron con minas en dos noches; EE. UU. rechaza esas afirmaciones",
+   "pais": "IRN",
    "categoria": "ataque_buque",
    "gravedad": 3,
    "sorpresa": 0.08
   },
   {
-   "titular": "La marina iraní afirma que cuatro petroleros chocaron con minas en torno a Ormuz; sin confirmación independiente",
+   "titular": "Explosiones sin explicar en Irán en Nochevieja; Irán y EE. UU. niegan actividad militar",
    "pais": "IRN",
+   "categoria": "guerra",
+   "gravedad": 3,
+   "sorpresa": 0.12
+  },
+  {
+   "titular": "Siguen desaparecidos marineros tras el impacto de un proyectil en un petrolero de bandera liberiana rumbo a Fuyaira",
+   "pais": "ARE",
    "categoria": "ataque_buque",
    "gravedad": 3,
    "sorpresa": 0.03
   },
   {
-   "titular": "El tráfico por Ormuz sigue un 75 % por debajo del nivel previo al conflicto, según Gulf News",
+   "titular": "Los tránsitos por Ormuz con ayuda de EE. UU. rondan 39 al día, frente a 138 en 2025",
    "pais": "IRN",
    "categoria": "ruta_cerrada",
    "gravedad": 3,
    "sorpresa": 0.04
   },
   {
-   "titular": "El sector petrolero de EE. UU. reacciona al temor de que Cuba ataque rutas marítimas; es solo una preocupación",
-   "pais": "CUB",
-   "categoria": "guerra",
-   "gravedad": 2,
-   "sorpresa": 0.1
-  },
-  {
-   "titular": "La reserva de petróleo de EE. UU. está en su mínimo de 44 años, según un titular de prensa",
-   "pais": "USA",
-   "categoria": "inventario_baja",
-   "gravedad": 2,
-   "sorpresa": 0.05
-  },
-  {
-   "titular": "Trump sopesa nuevos ataques a Irán sin nada inminente; Teherán se dice preparado para volver a la guerra",
+   "titular": "Trump dice que no hay nada inminente contra Irán, pero lo acusa de portarse mal",
    "pais": "IRN",
    "categoria": "guerra",
-   "gravedad": 3,
-   "sorpresa": 0.04
-  },
-  {
-   "titular": "Irán prevé reunir el domingo en Teherán a ministros de Pakistán, Turquía, Egipto, Arabia Saudí y Catar",
-   "pais": "IRN",
-   "categoria": "negociacion",
    "gravedad": 3,
    "sorpresa": 0.02
+  },
+  {
+   "titular": "La tregua de Año Nuevo entre Rusia y Ucrania se mantiene en gran parte, con acusaciones mutuas de violaciones",
+   "pais": "UKR",
+   "categoria": "alto_fuego",
+   "gravedad": 2,
+   "sorpresa": 0.06
   },
   {
    "titular": "En vigor el veto de la UE al GNL ruso, medida ya prevista",
