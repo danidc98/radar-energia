@@ -1,1 +1,69 @@
-{"t": "2027-01-01T10:42:09+00:00", "resumen": "Sin hechos nuevos confirmados desde la última lectura: siguen la tensión en Ormuz y el mar Rojo, y hoy entra en vigor el veto europeo al GNL ruso, ya previsto. El Brent ronda los 90 dólares tras subir cerca de un 7 %, así que el precio ya recoge buena parte del riesgo.", "noticias": [{"titular": "Medios iraníes y paquistaníes publican que el petróleo sube un 7 %, con el Brent sobre 90 dólares", "pais": "IRN", "categoria": "precio_sube", "gravedad": 3, "sorpresa": 0.1}, {"titular": "Medios estatales iraníes afirman que siete petroleros ardieron tras chocar con minas en Ormuz; sin verificación independiente", "pais": "IRN", "categoria": "ataque_buque", "gravedad": 4, "sorpresa": 0.06}, {"titular": "Dos marineros indios, entre tres desaparecidos tras el ataque al petrolero Al Faya en Ormuz", "pais": "IRN", "categoria": "ataque_buque", "gravedad": 3, "sorpresa": 0.04}, {"titular": "Un petrolero informa de una explosión por un proyectil desconocido al norte de Sohar, según UKMTO", "pais": "OMN", "categoria": "ataque_buque", "gravedad": 3, "sorpresa": 0.02}, {"titular": "La coalición saudí dice haber interceptado un misil, dos drones y un barco explosivo hutíes", "pais": "SAU", "categoria": "guerra", "gravedad": 3, "sorpresa": 0.03}, {"titular": "Trump dice que no hay ataques inminentes contra Irán, aunque lo acusa de portarse mal", "pais": "IRN", "categoria": "negociacion", "gravedad": 4, "sorpresa": 0.02}, {"titular": "Entra en vigor el veto de la UE al GNL ruso, medida ya prevista por el mercado", "pais": "RUS", "categoria": "sancion_nueva", "gravedad": 3, "sorpresa": 0.02}]}
+{
+ "t": "2027-01-01T11:42:25+00:00",
+ "resumen": "Pocas novedades: Irán busca conversaciones regionales y se informa de dos petroleros alcanzados en Ormuz, quizá ya conocidos. El Brent, cerca de 90 dólares tras subir un 7 %, ya recoge casi toda la tensión.",
+ "noticias": [
+  {
+   "titular": "Al Jazeera titula que dos petroleros habrían sido alcanzados en Ormuz; podría solaparse con ataques ya conocidos",
+   "pais": "IRN",
+   "categoria": "ataque_buque",
+   "gravedad": 3,
+   "sorpresa": 0.1
+  },
+  {
+   "titular": "Irán busca acoger conversaciones regionales, según Al Jazeera y Arab News; sin acuerdo anunciado",
+   "pais": "IRN",
+   "categoria": "negociacion",
+   "gravedad": 3,
+   "sorpresa": 0.12
+  },
+  {
+   "titular": "Washington y Teherán niegan las informaciones sobre nuevos bombardeos en Irán, según un agregador de noticias",
+   "pais": "IRN",
+   "categoria": "negociacion",
+   "gravedad": 3,
+   "sorpresa": 0.08
+  },
+  {
+   "titular": "El Brent se mantiene cerca de 90 dólares tras subir un 7 % en la sesión anterior",
+   "pais": "IRN",
+   "categoria": "precio_sube",
+   "gravedad": 3,
+   "sorpresa": 0.03
+  },
+  {
+   "titular": "Medios estatales iraníes afirman que siete petroleros ardieron tras chocar con minas en Ormuz; sin verificar",
+   "pais": "IRN",
+   "categoria": "ataque_buque",
+   "gravedad": 4,
+   "sorpresa": 0.03
+  },
+  {
+   "titular": "Trump dice que no hay ataques inminentes contra Irán, aunque lo acusa de portarse mal",
+   "pais": "IRN",
+   "categoria": "negociacion",
+   "gravedad": 4,
+   "sorpresa": 0.02
+  },
+  {
+   "titular": "La coalición saudí dice haber retirado 26 minas a la deriva en el sur del mar Rojo",
+   "pais": "YEM",
+   "categoria": "guerra",
+   "gravedad": 3,
+   "sorpresa": 0.05
+  },
+  {
+   "titular": "La tregua de Año Nuevo entre Rusia y Ucrania parece mantenerse, con acusaciones mutuas de violaciones",
+   "pais": "UKR",
+   "categoria": "alto_fuego",
+   "gravedad": 2,
+   "sorpresa": 0.06
+  },
+  {
+   "titular": "Entra en vigor el veto de la UE al GNL ruso, medida ya prevista",
+   "pais": "RUS",
+   "categoria": "sancion_nueva",
+   "gravedad": 3,
+   "sorpresa": 0.02
+  }
+ ]
+}
